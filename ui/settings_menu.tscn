@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://keiadlvh0oey"]
+
+[ext_resource type="Script" uid="uid://cu23pykamfxy7" path="res://ui/settings_menu.gd" id="1_h6jc8"]
+[ext_resource type="Script" uid="uid://baggxxdk3uubm" path="res://ui/batik_pattern.gd" id="2_xutny"]
+[ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="3_a6yft"]
+
+[node name="SettingsMenu" type="Control" unique_id=515393706]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h6jc8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=186253472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07058824, 0.050980393, 0.14117648, 1)
+
+[node name="BatikPattern" type="Control" parent="." unique_id=1299193065]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_xutny")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1652510262]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2137298376]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1202757792]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("3_a6yft")
+theme_override_font_sizes/font_size = 40
+text = "PENGATURAN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1522102825]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_a6yft")
+text = "Volume: 80%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=80811167]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+value = 80.0
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1038894665]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_a6yft")
+text = "KEMBALI"
