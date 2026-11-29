@@ -1,6 +1,6 @@
 # NusaCafe
 
-Game simulasi kafe 2D *top-down* berbasis *point-and-click* dengan tema **Tech-Nusantara**, dikembangkan menggunakan **Godot Engine v4.7.2** (GDScript).
+Game simulasi kafe 2D *top-down* berbasis *point-and-click* dengan tema **Sci-fi-Nusantara**, dikembangkan menggunakan **Godot Engine v4.7.2** (GDScript).
 
 ## Progress Saat Ini
 

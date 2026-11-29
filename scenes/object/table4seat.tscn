@@ -1282,7 +1282,7 @@ texture = ExtResource("3_5d8y5")
 visible = false
 position = Vector2(160, 66)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TabletSpot" unique_id=33544651]
+[node name="HoloAnim" type="AnimatedSprite2D" parent="TabletSpot" unique_id=33544651]
 z_index = 1
 position = Vector2(-1.7881393e-06, -6.999999)
 scale = Vector2(1.1562499, 1.1770834)
@@ -1290,7 +1290,7 @@ sprite_frames = SubResource("SpriteFrames_h1kgk")
 frame = 1
 frame_progress = 0.45711982
 
-[node name="RequestBubble" type="AnimatedSprite2D" parent="." unique_id=615806576]
+[node name="RequestBub" type="AnimatedSprite2D" parent="." unique_id=615806576]
 visible = false
 z_index = 1
 position = Vector2(162.00002, 49)
@@ -1299,7 +1299,7 @@ sprite_frames = SubResource("SpriteFrames_u6hty")
 frame = 1
 frame_progress = 0.72090906
 
-[node name="HoloClock" type="Sprite2D" parent="RequestBubble" unique_id=711483588]
+[node name="HoloClock" type="Sprite2D" parent="RequestBub" unique_id=711483588]
 z_index = 1
 position = Vector2(-0.8000145, -0.7529421)
 scale = Vector2(0.875, 0.82941175)
