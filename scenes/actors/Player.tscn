@@ -183,18 +183,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1kgk"]
-size = Vector2(20, 51)
+size = Vector2(23, 53.5)
 
 [node name="MC" type="CharacterBody2D" unique_id=752723497]
 z_index = 1
 script = ExtResource("1_5niig")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=246220110]
-position = Vector2(75, 43)
 scale = Vector2(1.1562501, 1.1874999)
 sprite_frames = SubResource("SpriteFrames_u6hty")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1824481723]
-position = Vector2(75, 40.5)
+position = Vector2(-0.5, -1.25)
 shape = SubResource("RectangleShape2D_h1kgk")
