@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb3opmhb0q1cc"
-path="res://.godot/imported/mc-walk-front.png-a41917416f6967bb53bece411130bc65.ctex"
+path="res://.godot/imported/mc-walk-front.png-bed2632187e1c9b9599b8a1bc4ca5145.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/mc-tablet/mc-walk-front.png"
-dest_files=["res://.godot/imported/mc-walk-front.png-a41917416f6967bb53bece411130bc65.ctex"]
+source_file="res://assets/characters/mc-cloche/mc-walk-front.png"
+dest_files=["res://.godot/imported/mc-walk-front.png-bed2632187e1c9b9599b8a1bc4ca5145.ctex"]
 
 [params]
 

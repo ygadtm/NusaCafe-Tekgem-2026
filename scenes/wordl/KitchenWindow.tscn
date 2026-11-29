@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://bk3x6dkcuttdx"]
+
+[ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="1_dm60u"]
+[ext_resource type="Texture2D" uid="uid://dltdy14aoxy5t" path="res://assets/characters/robot/robot_masak.png" id="2_qjy0h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enecu"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmyny"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6gtr"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvt8r"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sj4x"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25j1m"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rf2p"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e447w"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsnsr"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(256, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3a3d"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(288, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqo4b"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(320, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o57ot"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(352, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgn8a"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(384, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gh6lw"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(416, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pjko"]
+atlas = ExtResource("2_qjy0h")
+region = Rect2(448, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h1kgk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enecu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmyny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6gtr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvt8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sj4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25j1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7rf2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e447w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsnsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3a3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqo4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o57ot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgn8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gh6lw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pjko")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6hty"]
+bg_color = Color(0.101960786, 0.101960786, 0.18039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_51gau"]
+bg_color = Color(0, 0.9607843, 0.83137256, 1)
+
+[node name="KitchenWindow" type="Node2D" unique_id=1183693210]
+
+[node name="frame" type="Sprite2D" parent="." unique_id=733713659]
+texture = ExtResource("1_dm60u")
+region_enabled = true
+region_rect = Rect2(2.084156, 97.10706, 487.3637, 131.21286)
+
+[node name="chefbot" type="AnimatedSprite2D" parent="." unique_id=91456219]
+position = Vector2(186, 11)
+scale = Vector2(1.6132811, 1.6041667)
+sprite_frames = SubResource("SpriteFrames_h1kgk")
+frame = 1
+frame_progress = 0.7940388
+
+[node name="progresbar" type="Node2D" parent="." unique_id=1412104748]
+
+[node name="bar1" type="ProgressBar" parent="progresbar" unique_id=472537488]
+visible = false
+offset_left = 162.0
+offset_top = -55.0
+offset_right = 210.0
+offset_bottom = -46.0
+theme_override_styles/background = SubResource("StyleBoxFlat_u6hty")
+theme_override_styles/fill = SubResource("StyleBoxFlat_51gau")
+show_percentage = false
+
+[node name="bar2" type="ProgressBar" parent="progresbar" unique_id=1667774742]
+visible = false
+offset_left = 162.0
+offset_top = -28.0
+offset_right = 210.0
+offset_bottom = -19.0
+theme_override_styles/background = SubResource("StyleBoxFlat_u6hty")
+theme_override_styles/fill = SubResource("StyleBoxFlat_51gau")
+show_percentage = false
+
+[node name="bar3" type="ProgressBar" parent="progresbar" unique_id=2140382557]
+visible = false
+offset_left = 162.0
+offset_top = -41.0
+offset_right = 210.0
+offset_bottom = -32.0
+theme_override_styles/background = SubResource("StyleBoxFlat_u6hty")
+theme_override_styles/fill = SubResource("StyleBoxFlat_51gau")
+show_percentage = false

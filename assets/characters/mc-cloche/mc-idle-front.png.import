@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0mmyqbel2eku"
-path="res://.godot/imported/mc-idle-front.png-2b131e531802807e6d390567bf1ce87f.ctex"
+path="res://.godot/imported/mc-idle-front.png-7bd4a496bc42af8ef1328df384b1c60d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/mc-tablet/mc-idle-front.png"
-dest_files=["res://.godot/imported/mc-idle-front.png-2b131e531802807e6d390567bf1ce87f.ctex"]
+source_file="res://assets/characters/mc-cloche/mc-idle-front.png"
+dest_files=["res://.godot/imported/mc-idle-front.png-7bd4a496bc42af8ef1328df384b1c60d.ctex"]
 
 [params]
 

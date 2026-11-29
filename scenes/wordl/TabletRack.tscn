@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dyin05ercnk1y"]
+
+[ext_resource type="Texture2D" uid="uid://cki37yev7dxcc" path="res://assets/items/Tablet.png" id="1_kex7e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mtyb"]
+atlas = ExtResource("1_kex7e")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_512ic"]
+atlas = ExtResource("1_kex7e")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s31n5"]
+atlas = ExtResource("1_kex7e")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lv4u"]
+atlas = ExtResource("1_kex7e")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h1kgk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mtyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_512ic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s31n5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lv4u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1kgk"]
+size = Vector2(75, 75)
+
+[node name="TabletRack" type="Node2D" unique_id=2133340982]
+
+[node name="TabletIcon" type="AnimatedSprite2D" parent="." unique_id=1094562046]
+position = Vector2(2.3841858e-07, 9.536743e-07)
+scale = Vector2(1.21875, 1.1875)
+sprite_frames = SubResource("SpriteFrames_h1kgk")
+
+[node name="StandPoint" type="Marker2D" parent="." unique_id=570803511]
+visible = false
+position = Vector2(0, 57)
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=1745753618]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=587491086]
+position = Vector2(5.5, 11.5)
+shape = SubResource("RectangleShape2D_h1kgk")
