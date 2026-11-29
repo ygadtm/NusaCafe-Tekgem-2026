@@ -1,8 +1,12 @@
 [gd_scene format=4 uid="uid://b1r3q1uytt2vy"]
 
 [ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="1_6ylc6"]
+[ext_resource type="Script" uid="uid://ctkhi8jef3uue" path="res://scripts/table.gd" id="1_6ywkt"]
 [ext_resource type="Texture2D" uid="uid://c5mhm5qm56r8e" path="res://assets/environtment/furniture/platesheet.png" id="2_ta52k"]
 [ext_resource type="Texture2D" uid="uid://8270duy0g28x" path="res://assets/environtment/furniture/DirtyIcon.png" id="3_5d8y5"]
+[ext_resource type="Texture2D" uid="uid://4duv6cwy5nfp" path="res://assets/items/TabletPelanggan.png" id="4_mhakb"]
+[ext_resource type="Texture2D" uid="uid://myp4p0tgfniq" path="res://assets/items/bubble_tab.png" id="5_6ywkt"]
+[ext_resource type="Texture2D" uid="uid://ce3l70l1e5fyj" path="res://assets/items/Clock.png" id="6_63kry"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wx6ed"]
 texture = ExtResource("1_6ylc6")
@@ -1119,7 +1123,97 @@ texture = ExtResource("1_6ylc6")
 [sub_resource type="TileSet" id="TileSet_ldvtq"]
 sources/0 = SubResource("TileSetAtlasSource_ldvtq")
 
-[node name="table2seat" type="Node2D" unique_id=605681612]
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8fsr"]
+atlas = ExtResource("4_mhakb")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfs78"]
+atlas = ExtResource("4_mhakb")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_teqb8"]
+atlas = ExtResource("4_mhakb")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohag2"]
+atlas = ExtResource("4_mhakb")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h1kgk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8fsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfs78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_teqb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohag2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa0qy"]
+atlas = ExtResource("5_6ywkt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7bhi"]
+atlas = ExtResource("5_6ywkt")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wqh2"]
+atlas = ExtResource("5_6ywkt")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qjbo"]
+atlas = ExtResource("5_6ywkt")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_185y2"]
+atlas = ExtResource("5_6ywkt")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv4hj"]
+atlas = ExtResource("5_6ywkt")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u6hty"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aa0qy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7bhi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wqh2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qjbo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_185y2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv4hj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1kgk"]
+size = Vector2(95.5, 68.5)
+
+[node name="table4seat" type="Node2D" unique_id=605681612]
+script = ExtResource("1_6ywkt")
 
 [node name="meja" type="TileMapLayer" parent="." unique_id=1207071179]
 z_index = 1
@@ -1131,6 +1225,7 @@ tile_map_data = PackedByteArray("AAAHAAMAAAACABgAAAAHAAYAAAACABsAAAAIAAYAAAADABs
 tile_set = SubResource("TileSet_ldvtq")
 
 [node name="seats" type="Node2D" parent="." unique_id=261931173]
+visible = false
 
 [node name="seat1" type="Marker2D" parent="seats" unique_id=1398929071]
 position = Vector2(131, 70)
@@ -1145,10 +1240,10 @@ position = Vector2(190, 70)
 position = Vector2(190, 91)
 
 [node name="plate" type="Node2D" parent="." unique_id=18987366]
+visible = false
 position = Vector2(82, 34)
 
 [node name="plate1" type="Sprite2D" parent="plate" unique_id=270450661]
-visible = false
 z_index = 1
 position = Vector2(67, 31)
 scale = Vector2(0.5, 0.53125)
@@ -1156,7 +1251,6 @@ texture = ExtResource("2_ta52k")
 hframes = 4
 
 [node name="plate2" type="Sprite2D" parent="plate" unique_id=1182762986]
-visible = false
 z_index = 1
 position = Vector2(68, 47)
 scale = Vector2(0.5, 0.53125)
@@ -1164,7 +1258,6 @@ texture = ExtResource("2_ta52k")
 hframes = 4
 
 [node name="plate3" type="Sprite2D" parent="plate" unique_id=1346751361]
-visible = false
 z_index = 1
 position = Vector2(89, 31)
 scale = Vector2(0.5, 0.53125)
@@ -1172,7 +1265,6 @@ texture = ExtResource("2_ta52k")
 hframes = 4
 
 [node name="plate4" type="Sprite2D" parent="plate" unique_id=1988731934]
-visible = false
 z_index = 1
 position = Vector2(89, 47)
 scale = Vector2(0.5, 0.53125)
@@ -1185,3 +1277,44 @@ z_index = 1
 position = Vector2(159.99998, 71)
 scale = Vector2(0.56811523, 0.59887695)
 texture = ExtResource("3_5d8y5")
+
+[node name="TabletSpot" type="Marker2D" parent="." unique_id=707951169]
+visible = false
+position = Vector2(160, 66)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TabletSpot" unique_id=33544651]
+z_index = 1
+position = Vector2(-1.7881393e-06, -6.999999)
+scale = Vector2(1.1562499, 1.1770834)
+sprite_frames = SubResource("SpriteFrames_h1kgk")
+frame = 1
+frame_progress = 0.45711982
+
+[node name="RequestBubble" type="AnimatedSprite2D" parent="." unique_id=615806576]
+visible = false
+z_index = 1
+position = Vector2(162.00002, 49)
+scale = Vector2(1.25, 1.328125)
+sprite_frames = SubResource("SpriteFrames_u6hty")
+frame = 1
+frame_progress = 0.72090906
+
+[node name="HoloClock" type="Sprite2D" parent="RequestBubble" unique_id=711483588]
+z_index = 1
+position = Vector2(-0.8000145, -0.7529421)
+scale = Vector2(0.875, 0.82941175)
+texture = ExtResource("6_63kry")
+hframes = 5
+
+[node name="StandPoint" type="Marker2D" parent="." unique_id=1770817973]
+visible = false
+position = Vector2(159, 41)
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=195928367]
+visible = false
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=1075133446]
+position = Vector2(160, 77)
+shape = SubResource("RectangleShape2D_h1kgk")
