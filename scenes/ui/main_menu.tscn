@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b530uwj76cuk3"]
 
-[ext_resource type="Script" uid="uid://deqoiioqfp2fy" path="res://ui/main_menu.gd" id="1_t7e0r"]
-[ext_resource type="Script" uid="uid://baggxxdk3uubm" path="res://ui/batik_pattern.gd" id="2_0dkrt"]
-[ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="3_wk0pr"]
+[ext_resource type="Script" uid="uid://deqoiioqfp2fy" path="res://scripts/ui/main_menu.gd" id="1_1g8jr"]
+[ext_resource type="Script" uid="uid://baggxxdk3uubm" path="res://scripts/ui/batik_pattern.gd" id="2_m1kxf"]
+[ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="3_x2yvf"]
 
 [node name="MainMenu" type="Control" unique_id=1333493076]
 layout_mode = 3
@@ -11,8 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_t7e0r")
-game_scene_path = "uid://dbqyl17vpgg1y"
+script = ExtResource("1_1g8jr")
 
 [node name="Background" type="ColorRect" parent="." unique_id=408637312]
 layout_mode = 1
@@ -30,9 +29,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_0dkrt")
-pattern_color = Color(0.65509, 0.39760193, 0.78827006, 0.14117648)
-gold = Color(0.9490196, 0.70980394, 0.1882353, 1)
+script = ExtResource("2_m1kxf")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1143216352]
 layout_mode = 1
@@ -49,7 +46,7 @@ theme_override_constants/separation = 16
 [node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1236126239]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
-theme_override_fonts/font = ExtResource("3_wk0pr")
+theme_override_fonts/font = ExtResource("3_x2yvf")
 theme_override_font_sizes/font_size = 56
 text = "NUSA CAFE"
 horizontal_alignment = 1
@@ -58,7 +55,7 @@ vertical_alignment = 1
 [node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2012313791]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8784314, 0.1882353, 0.61960787, 1)
-theme_override_fonts/font = ExtResource("3_wk0pr")
+theme_override_fonts/font = ExtResource("3_x2yvf")
 theme_override_font_sizes/font_size = 18
 text = "Kafe Nusantara Futuristik"
 horizontal_alignment = 1
@@ -67,15 +64,15 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_wk0pr")
-text = "MULAI
+theme_override_fonts/font = ExtResource("3_x2yvf")
+text = "MULAI ULANG
 "
 
 [node name="LoadGame" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1159083338]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_wk0pr")
+theme_override_fonts/font = ExtResource("3_x2yvf")
 theme_override_font_sizes/font_size = 16
 text = "LANJUTKAN"
 
@@ -83,12 +80,12 @@ text = "LANJUTKAN"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_wk0pr")
+theme_override_fonts/font = ExtResource("3_x2yvf")
 text = "Pengaturan"
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=764487123]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_wk0pr")
+theme_override_fonts/font = ExtResource("3_x2yvf")
 text = "Keluar"

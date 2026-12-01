@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://keiadlvh0oey"]
 
-[ext_resource type="Script" uid="uid://cu23pykamfxy7" path="res://ui/settings_menu.gd" id="1_h6jc8"]
-[ext_resource type="Script" uid="uid://baggxxdk3uubm" path="res://ui/batik_pattern.gd" id="2_xutny"]
+[ext_resource type="Script" uid="uid://cu23pykamfxy7" path="res://scripts/ui/settings_menu.gd" id="1_h6jc8"]
+[ext_resource type="Script" uid="uid://baggxxdk3uubm" path="res://scripts/ui/batik_pattern.gd" id="2_xutny"]
 [ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="3_a6yft"]
 
 [node name="SettingsMenu" type="Control" unique_id=515393706]

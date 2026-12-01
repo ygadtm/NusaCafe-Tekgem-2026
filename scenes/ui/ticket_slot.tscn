@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b4fxkouv58vhu"]
+
+[ext_resource type="Script" uid="uid://dtpkvsh7tbcpt" path="res://scripts/ui/ticket_slot.gd" id="1_rm87b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_id6wp"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07058824, 0.078431375, 0.14901961, 0.34509805)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.43529412, 0.5254902, 0.627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_22fg4"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukqnv"]
+bg_color = Color(0.97176737, 0.2693894, 0.723212, 1)
+
+[node name="TicketSlot" type="PanelContainer" unique_id=134943883]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_id6wp")
+script = ExtResource("1_rm87b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1182581417]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1014996421]
+layout_mode = 2
+
+[node name="TableLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1813488972]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StateLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1406780181]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="ItemLabel" type="Label" parent="VBoxContainer" unique_id=2081557116]
+unique_name_in_owner = true
+layout_mode = 2
+text_overrun_behavior = 5
+
+[node name="Bottom" type="HBoxContainer" parent="VBoxContainer" unique_id=501648351]
+layout_mode = 2
+
+[node name="TimerBar" type="ProgressBar" parent="VBoxContainer/Bottom" unique_id=64796515]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_22fg4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ukqnv")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="TimeLabel" type="Label" parent="VBoxContainer/Bottom" unique_id=489531061]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+horizontal_alignment = 2

@@ -1,9 +1,9 @@
 extends Control
 
 ## Scene gameplay yang dibuka saat tombol MULAI ditekan.
-@export_file("*.tscn") var game_scene_path: String = "res://scenes/cafe.tscn"
+@export_file("*.tscn") var game_scene_path: String = "res://scenes/main/Main.tscn"
 
-const SETTINGS_SCENE := "res://ui/settings_menu.tscn"
+const SETTINGS_SCENE := "res://scenes/ui/settings_menu.tscn"
 const SETTINGS_PATH := "user://settings.cfg"
 
 @onready var _new_button: Button = %NewGame

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbqyl17vpgg1y"]
 
 [ext_resource type="PackedScene" uid="uid://wpu3and3xeca" path="res://scenes/actors/Player.tscn" id="1_elqb8"]
+[ext_resource type="PackedScene" uid="uid://6d0gls8ie8hq" path="res://scenes/ui/hud.tscn" id="1_gyg6b"]
 [ext_resource type="PackedScene" uid="uid://kiknhfedlmli" path="res://scenes/wordl/wordl.tscn" id="3_q24mn"]
 [ext_resource type="PackedScene" uid="uid://bcthqdowmvgw7" path="res://scenes/object/object.tscn" id="4_gyg6b"]
 
@@ -8,6 +9,8 @@
 glow_enabled = true
 
 [node name="Main" type="Node2D" unique_id=702149438]
+
+[node name="HUD" parent="." unique_id=773526092 instance=ExtResource("1_gyg6b")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=518910393]
 position = Vector2(580, 326)

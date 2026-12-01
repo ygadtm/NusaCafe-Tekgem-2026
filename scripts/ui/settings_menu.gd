@@ -1,6 +1,6 @@
 extends Control
 
-const MENU_SCENE := "res://ui/main_menu.tscn"
+const MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 const SETTINGS_PATH := "user://settings.cfg"
 
 const COLOR_CYAN := Color(0.29, 0.94, 0.91)
