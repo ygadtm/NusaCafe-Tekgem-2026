@@ -29,7 +29,7 @@ func _draw_truntum() -> void:
 
 func _draw_star(center: Vector2, radius: float) -> void:
 	for i in 4:
-		var angle := i * PI / 4.0
+		var angle := i * PI / 3.0
 		var dir := Vector2(cos(angle), sin(angle)) * radius
 		draw_line(center - dir, center + dir, pattern_color, 2.0)
 	draw_circle(center, 2.5, pattern_color)

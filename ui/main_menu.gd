@@ -6,18 +6,20 @@ extends Control
 const SETTINGS_SCENE := "res://ui/settings_menu.tscn"
 const SETTINGS_PATH := "user://settings.cfg"
 
-@onready var _start_button: Button = %StartButton
+@onready var _new_button: Button = %NewGame
 @onready var _settings_button: Button = %SettingsButton
 @onready var _quit_button: Button = %QuitButton
+@onready var _load_button: Button = %LoadGame
 
 
 func _ready() -> void:
 	_style_buttons()
-	_start_button.pressed.connect(_on_start_pressed)
+	_new_button.pressed.connect(_on_start_pressed)
+	_load_button.pressed.connect(_on_start_pressed)
 	_settings_button.pressed.connect(_on_settings_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
 	_apply_saved_volume()
-	_start_button.grab_focus()
+	_new_button.grab_focus()
 
 
 func _on_start_pressed() -> void:
@@ -52,7 +54,7 @@ func _style_buttons() -> void:
 	hover.bg_color = Color(0.15, 0.22, 0.48)
 	hover.border_color = Color(0.29, 0.94, 0.91)    # cyan
 
-	for button in [_start_button, _settings_button, _quit_button]:
+	for button in [_new_button, _load_button, _settings_button, _quit_button]:
 		button.add_theme_stylebox_override("normal", normal)
 		button.add_theme_stylebox_override("hover", hover)
 		button.add_theme_stylebox_override("pressed", hover)
