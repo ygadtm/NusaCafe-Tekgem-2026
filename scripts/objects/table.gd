@@ -193,7 +193,7 @@ func _aksi_pemain(player: Node) -> void:
 				var carried: Order = player.membawa
 				if carried == pesanan_aktif or carried.table == self:
 					player.taruh_benda()
-					_sajikan_makanan(carried, player)
+					_sajikan_makanan(carried)
 				else:
 					Events.toast_tampil.emit("Pesanan ini untuk Meja %d!" % carried.table_number, Color("ff9a3d"))
 			else:
@@ -292,12 +292,16 @@ func _kirim_pesanan_otomatis() -> void:
 	if holo_anim:
 		holo_anim.visible = false
 		holo_anim.stop()
+	if tablet_spot:
+		tablet_spot.visible = false
+	# Pelanggan selesai memesan: tablet langsung diambil kembali.
+	_kembalikan_tablet_ke_pemain(get_tree().get_first_node_in_group("player"))
 	_update_jam_holo(1.0)
 
 	Events.pesanan_dibuat.emit(order)
 
 
-func _sajikan_makanan(order: Order, player: Node = null) -> void:
+func _sajikan_makanan(order: Order) -> void:
 	if state != State.MENUNGGU_MAKANAN:
 		return
 	bintang_akhir = order.hitung_bintang()
@@ -319,14 +323,6 @@ func _sajikan_makanan(order: Order, player: Node = null) -> void:
 		holo_clock.visible = false
 	if request_bub:
 		request_bub.visible = false
-
-	# Tablet diambil otomatis saat makanan disajikan dan langsung kembali ke tangan pemain.
-	if tablet_spot:
-		tablet_spot.visible = false
-	if holo_anim:
-		holo_anim.visible = false
-		holo_anim.stop()
-	_kembalikan_tablet_ke_pemain(player)
 
 	state = State.MAKAN
 	_sub_timer = EAT_DURATION
