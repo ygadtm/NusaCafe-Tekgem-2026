@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c8tut0r1al123"]
+
+[ext_resource type="Script" path="res://scripts/ui/tutorial.gd" id="1_tut"]
+[ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="2_font"]
+
+[sub_resource type="Theme" id="Theme_tut"]
+default_font = ExtResource("2_font")
+default_font_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.07058824, 0.078431375, 0.14901961, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+
+[node name="Tutorial" type="Control" unique_id=916001001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_tut")
+script = ExtResource("1_tut")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=916001002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.08, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=916001003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=916001004]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=916001005]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/VBox" unique_id=916001006]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
+theme_override_font_sizes/font_size = 22
+text = "PANDUAN CEPAT NUSA CAFE"
+horizontal_alignment = 1
+
+[node name="Steps" type="Label" parent="CenterContainer/Panel/VBox" unique_id=916001007]
+layout_mode = 2
+text = "1. Klik kiri lantai atau objek untuk bergerak (tahan Shift untuk Sprint).
+2. Saat pelanggan meminta tablet, klik Rak Tablet di konter lalu klik Meja tujuan.
+3. Pesanan Nasi Goreng Neon otomatis dimasak Robot Koki (15 detik).
+4. Setelah matang, klik makanan di Konter lalu antar ke Meja yang sesuai!
+5. Setelah pelanggan selesai makan (ikon koin emas), klik Meja untuk ambil bayaran.
+6. Klik Meja kotor untuk dibersihkan (atau beli Robot Pelayan di Toko).
+   * Jaga rata-rata bintang >= 2.5 ★ (3 Bad Day berturut-turut = Game Over)."
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/Panel/VBox" unique_id=916001008]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "MULAI HARI 1"

@@ -27,6 +27,7 @@ func _ready() -> void:
 	config.load(SETTINGS_PATH)
 	_volume_slider.value = float(config.get_value("audio", "volume", 80.0))
 	_apply_volume(_volume_slider.value)
+	AudioManager.play_bgm("menu")
 	_back_button.grab_focus()
 
 

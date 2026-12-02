@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"robot"
+nama = "Robot Pelayan Lv. 1"
+deskripsi = "Otomatis membersihkan meja kotor setelah pelanggan pulang (kecepatan 70 px/s)."
+harga = 100000
+level = 1

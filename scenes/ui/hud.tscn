@@ -61,10 +61,11 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 76.0
+offset_left = -266.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 96.0
 grow_horizontal = 0
-offset_transform_enabled = true
 theme_override_constants/separation = 8
 
 [node name="StatusPanel" type="PanelContainer" parent="Root/TopRight" unique_id=1578170881]
@@ -135,34 +136,36 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
+offset_left = -220.0
+offset_top = -52.0
+offset_right = 220.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
-pivot_offset = Vector2(0, -12)
 theme_override_styles/panel = SubResource("StyleBoxFlat_vmx7s")
 
 [node name="PromptLabel" type="Label" parent="Root/PromptPanel" unique_id=1923030805]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+horizontal_alignment = 1
 
 [node name="ToastLabel" type="Label" parent="Root" unique_id=1196876443]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(600, 0)
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -300.0
-offset_top = -23.0
+offset_top = -96.0
 offset_right = 300.0
+offset_bottom = -60.0
 grow_horizontal = 2
 grow_vertical = 0
-pivot_offset = Vector2(0, -90)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1

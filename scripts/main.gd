@@ -1,0 +1,166 @@
+extends Node2D
+
+const ROBOT_SCENE := preload("res://scenes/actors/Robot.tscn")
+
+@onready var nav_region: NavigationRegion2D = $Wordl/NavigationRegion2D
+@onready var objects_container: Node2D = $Object
+@onready var robot_home_point: Marker2D = $Markers/RobotHomePoint
+
+@onready var click_manager: ClickManager = $Managers/ClickManager
+@onready var task_board: TaskBoard = $Managers/TaskBoard
+@onready var day_manager: DayManager = $Managers/DayManager
+
+@onready var daily_summary: Control = $UI/DailySummary
+@onready var shop_panel: Control = $UI/Shop
+@onready var game_over_panel: Control = $UI/GameOver
+@onready var demo_complete_panel: Control = $UI/DemoComplete
+@onready var tutorial_panel: Control = $UI/Tutorial
+@onready var pause_menu: Control = $UI/PauseMenu
+
+var _robot_instance: Robot = null
+
+
+func _ready() -> void:
+	_bake_navigation_mesh()
+	_hubungkan_sinyal()
+	_sembunyikan_semua_panel()
+	_cek_dan_spawn_robot()
+	AudioManager.play_bgm("gameplay")
+
+	if not GameManager.tutorial_selesai and GameManager.hari_sekarang == 1:
+		click_manager.input_blocked = true
+		tutorial_panel.visible = true
+	else:
+		day_manager.mulai_hari()
+
+
+func _bake_navigation_mesh() -> void:
+	if nav_region == null:
+		return
+	var poly := NavigationPolygon.new()
+	poly.agent_radius = 10.0
+
+	# Batas luar lantai yang dapat dilewati + celah pintu masuk
+	var outer := PackedVector2Array([
+		Vector2(24, 174),
+		Vector2(166, 174),
+		Vector2(166, 132),
+		Vector2(220, 132),
+		Vector2(220, 174),
+		Vector2(1128, 174),
+		Vector2(1128, 632),
+		Vector2(24, 632),
+	])
+	var source_geom := NavigationMeshSourceGeometryData2D.new()
+	source_geom.add_traversable_outline(outer)
+	source_geom.add_obstruction_outline(PackedVector2Array([
+		Vector2(440, 174),
+		Vector2(936, 174),
+		Vector2(936, 266),
+		Vector2(440, 266),
+	]))
+
+	# Lubang halangan semua Meja (meja tile local: 128..192, 48..112)
+	for node in get_tree().get_nodes_in_group("tables"):
+		if node is Table:
+			var tbl := node as Table
+			var p: Vector2 = tbl.global_position
+			source_geom.add_obstruction_outline(PackedVector2Array([
+				p + Vector2(120, 40),
+				p + Vector2(200, 40),
+				p + Vector2(200, 120),
+				p + Vector2(120, 120),
+			]))
+
+	NavigationServer2D.bake_from_source_geometry_data(poly, source_geom)
+	nav_region.navigation_polygon = poly
+	get_tree().physics_frame.connect(_sync_navigation_map, CONNECT_ONE_SHOT)
+
+
+func _sync_navigation_map() -> void:
+	if nav_region and is_inside_tree():
+		NavigationServer2D.map_force_update(nav_region.get_navigation_map())
+
+
+func _hubungkan_sinyal() -> void:
+	Events.hari_selesai.connect(_on_hari_selesai)
+	Events.game_over.connect(_on_game_over)
+	Events.demo_selesai.connect(_on_demo_selesai)
+	Events.upgrade_dibeli.connect(_on_upgrade_dibeli)
+
+	if tutorial_panel.has_signal("tutorial_selesai"):
+		tutorial_panel.tutorial_selesai.connect(_on_tutorial_selesai)
+	if daily_summary.has_signal("buka_shop"):
+		daily_summary.buka_shop.connect(_on_buka_shop)
+	if daily_summary.has_signal("lanjut_hari"):
+		daily_summary.lanjut_hari.connect(_on_lanjut_hari)
+	if shop_panel.has_signal("shop_ditutup"):
+		shop_panel.shop_ditutup.connect(_on_shop_ditutup)
+
+
+func _sembunyikan_semua_panel() -> void:
+	daily_summary.visible = false
+	shop_panel.visible = false
+	game_over_panel.visible = false
+	demo_complete_panel.visible = false
+	tutorial_panel.visible = false
+	pause_menu.visible = false
+
+
+func _cek_dan_spawn_robot() -> void:
+	if GameManager.get_level_upgrade(&"robot") >= 1 and _robot_instance == null:
+		_robot_instance = ROBOT_SCENE.instantiate() as Robot
+		objects_container.add_child(_robot_instance)
+		_robot_instance.setup(task_board, robot_home_point.global_position)
+
+
+func _on_upgrade_dibeli(upgrade: Upgrade) -> void:
+	if upgrade and upgrade.id == &"robot":
+		_cek_dan_spawn_robot()
+
+
+func _on_tutorial_selesai() -> void:
+	GameManager.tutorial_selesai = true
+	tutorial_panel.visible = false
+	click_manager.input_blocked = false
+	day_manager.mulai_hari()
+
+
+func _on_hari_selesai(ringkasan: Dictionary) -> void:
+	click_manager.input_blocked = true
+	daily_summary.tampilkan(ringkasan)
+
+
+func _on_buka_shop() -> void:
+	daily_summary.visible = false
+	shop_panel.buka()
+
+
+func _on_shop_ditutup() -> void:
+	shop_panel.visible = false
+	daily_summary.tampilkan(GameManager.ringkasan_terakhir)
+
+
+func _on_lanjut_hari() -> void:
+	daily_summary.visible = false
+	GameManager.lanjut_hari_berikutnya()
+	click_manager.input_blocked = false
+	day_manager.mulai_hari()
+
+
+func _on_game_over() -> void:
+	click_manager.input_blocked = true
+	game_over_panel.tampilkan(GameManager.ringkasan_terakhir)
+
+
+func _on_demo_selesai() -> void:
+	click_manager.input_blocked = true
+	demo_complete_panel.tampilkan(GameManager.ringkasan_terakhir)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if tutorial_panel.visible or daily_summary.visible or shop_panel.visible or game_over_panel.visible or demo_complete_panel.visible:
+			return
+		pause_menu.toggle_pause()
+		get_viewport().set_input_as_handled()

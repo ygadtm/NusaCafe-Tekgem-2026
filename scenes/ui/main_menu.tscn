@@ -65,8 +65,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 56)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_x2yvf")
-text = "MULAI ULANG
-"
+text = "MULAI BARU"
 
 [node name="LoadGame" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1159083338]
 unique_name_in_owner = true

@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://c8da1ly5ummry"]
+
+[ext_resource type="Script" path="res://scripts/ui/daily_summary.gd" id="1_ds"]
+[ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="2_font"]
+
+[sub_resource type="Theme" id="Theme_ds"]
+default_font = ExtResource("2_font")
+default_font_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.07058824, 0.078431375, 0.14901961, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.11, 0.16, 0.36, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.16, 0.24, 0.5, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+
+[node name="DailySummary" type="Control" unique_id=911001001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ds")
+script = ExtResource("1_ds")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=911001002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.08, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=911001003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=911001004]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=911001005]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001006]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
+theme_override_font_sizes/font_size = 24
+text = "RINGKASAN HARI 1"
+horizontal_alignment = 1
+
+[node name="ServedLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001007]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pelanggan Dilayani: 0"
+
+[node name="GaveUpLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001008]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pelanggan Menyerah: 0"
+
+[node name="IncomeLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001009]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3647059, 1, 0.6039216, 1)
+text = "Pendapatan Hari Ini: Rp 0"
+
+[node name="StarLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001010]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+text = "Rata-rata Rating: 5.0 ★"
+
+[node name="TotalMoneyLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001011]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Saldo Kas: Rp 0"
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001012]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Status Kafe: NORMAL DAY"
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/Panel/VBox" unique_id=911001013]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShopButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=911001014]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "TOKO (SHOP)"
+
+[node name="NextDayButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=911001015]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "LANJUT HARI"

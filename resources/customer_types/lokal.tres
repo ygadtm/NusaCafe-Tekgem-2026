@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CustomerType" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/customer_type.gd" id="1_ct"]
+[ext_resource type="SpriteFrames" path="res://resources/customer_types/lokal_frames.tres" id="2_skin"]
+
+[resource]
+script = ExtResource("1_ct")
+nama = "Warga Lokal"
+skin = ExtResource("2_skin")
+kesabaran = 35.0
+pengali_bayar = 1.0
+bobot_muncul = 1.5

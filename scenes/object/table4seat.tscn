@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b1r3q1uytt2vy"]
 
 [ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="1_6ylc6"]
-[ext_resource type="Script" uid="uid://ctkhi8jef3uue" path="res://scripts/table.gd" id="1_6ywkt"]
+[ext_resource type="Script" path="res://scripts/objects/table.gd" id="1_6ywkt"]
 [ext_resource type="Texture2D" uid="uid://c5mhm5qm56r8e" path="res://assets/environtment/furniture/platesheet.png" id="2_ta52k"]
 [ext_resource type="Texture2D" uid="uid://8270duy0g28x" path="res://assets/environtment/furniture/DirtyIcon.png" id="3_5d8y5"]
 [ext_resource type="Texture2D" uid="uid://4duv6cwy5nfp" path="res://assets/items/TabletPelanggan.png" id="4_mhakb"]
@@ -1209,6 +1209,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_holo"]
+blend_mode = 1
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1kgk"]
 size = Vector2(95.5, 68.5)
 
@@ -1216,7 +1219,7 @@ size = Vector2(95.5, 68.5)
 script = ExtResource("1_6ywkt")
 
 [node name="meja" type="TileMapLayer" parent="." unique_id=1207071179]
-z_index = 1
+z_index = 2
 tile_map_data = PackedByteArray("AAAIAAMAAAAEABgAAAAIAAQAAAAEABkAAAAIAAUAAAAEABoAAAAIAAYAAAAEABsAAAAJAAMAAAAFABgAAAAJAAQAAAAFABkAAAAJAAUAAAAFABoAAAAJAAYAAAAFABsAAAAKAAMAAAAGABgAAAAKAAQAAAAGABkAAAAKAAUAAAAGABoAAAAKAAYAAAAGABsAAAALAAMAAAAHABgAAAALAAQAAAAHABkAAAALAAUAAAAHABoAAAALAAYAAAAHABsAAAA=")
 tile_set = SubResource("TileSet_wx6ed")
 
@@ -1228,44 +1231,43 @@ tile_set = SubResource("TileSet_ldvtq")
 visible = false
 
 [node name="seat1" type="Marker2D" parent="seats" unique_id=1398929071]
-position = Vector2(131, 70)
+position = Vector2(132, 53)
 
 [node name="seat2" type="Marker2D" parent="seats" unique_id=839938397]
-position = Vector2(130, 92)
+position = Vector2(132, 77)
 
 [node name="seat3" type="Marker2D" parent="seats" unique_id=556185979]
-position = Vector2(190, 70)
+position = Vector2(188, 53)
 
 [node name="seat4" type="Marker2D" parent="seats" unique_id=1452470579]
-position = Vector2(190, 91)
+position = Vector2(188, 77)
 
 [node name="plate" type="Node2D" parent="." unique_id=18987366]
-visible = false
 position = Vector2(82, 34)
 
 [node name="plate1" type="Sprite2D" parent="plate" unique_id=270450661]
-z_index = 1
+z_index = 4
 position = Vector2(67, 31)
 scale = Vector2(0.5, 0.53125)
 texture = ExtResource("2_ta52k")
 hframes = 4
 
 [node name="plate2" type="Sprite2D" parent="plate" unique_id=1182762986]
-z_index = 1
+z_index = 4
 position = Vector2(68, 47)
 scale = Vector2(0.5, 0.53125)
 texture = ExtResource("2_ta52k")
 hframes = 4
 
 [node name="plate3" type="Sprite2D" parent="plate" unique_id=1346751361]
-z_index = 1
+z_index = 4
 position = Vector2(89, 31)
 scale = Vector2(0.5, 0.53125)
 texture = ExtResource("2_ta52k")
 hframes = 4
 
 [node name="plate4" type="Sprite2D" parent="plate" unique_id=1988731934]
-z_index = 1
+z_index = 4
 position = Vector2(89, 47)
 scale = Vector2(0.5, 0.53125)
 texture = ExtResource("2_ta52k")
@@ -1273,7 +1275,7 @@ hframes = 4
 
 [node name="dirtiicon" type="Sprite2D" parent="." unique_id=1050861095]
 visible = false
-z_index = 1
+z_index = 4
 position = Vector2(159.99998, 71)
 scale = Vector2(0.56811523, 0.59887695)
 texture = ExtResource("3_5d8y5")
@@ -1283,7 +1285,8 @@ visible = false
 position = Vector2(160, 66)
 
 [node name="HoloAnim" type="AnimatedSprite2D" parent="TabletSpot" unique_id=33544651]
-z_index = 1
+z_index = 4
+material = SubResource("CanvasItemMaterial_holo")
 position = Vector2(-1.7881393e-06, -6.999999)
 scale = Vector2(1.1562499, 1.1770834)
 sprite_frames = SubResource("SpriteFrames_h1kgk")
@@ -1292,26 +1295,24 @@ frame_progress = 0.45711982
 
 [node name="RequestBub" type="AnimatedSprite2D" parent="." unique_id=615806576]
 visible = false
-z_index = 1
-position = Vector2(162.00002, 49)
-scale = Vector2(1.25, 1.328125)
+z_index = 4
+position = Vector2(160, 34)
+scale = Vector2(1.25, 1.25)
 sprite_frames = SubResource("SpriteFrames_u6hty")
 frame = 1
 frame_progress = 0.72090906
 
 [node name="HoloClock" type="Sprite2D" parent="RequestBub" unique_id=711483588]
-z_index = 1
-position = Vector2(-0.8000145, -0.7529421)
-scale = Vector2(0.875, 0.82941175)
+z_index = 4
+position = Vector2(12, -9)
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("6_63kry")
 hframes = 5
 
 [node name="StandPoint" type="Marker2D" parent="." unique_id=1770817973]
-visible = false
-position = Vector2(159, 41)
+position = Vector2(159, 24)
 
 [node name="ClickArea" type="Area2D" parent="." unique_id=195928367]
-visible = false
 collision_layer = 8
 collision_mask = 0
 

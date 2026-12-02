@@ -1,6 +1,5 @@
 extends Control
 
-## Scene gameplay yang dibuka saat tombol MULAI ditekan.
 @export_file("*.tscn") var game_scene_path: String = "res://scenes/main/Main.tscn"
 
 const SETTINGS_SCENE := "res://scenes/ui/settings_menu.tscn"
@@ -14,15 +13,28 @@ const SETTINGS_PATH := "user://settings.cfg"
 
 func _ready() -> void:
 	_style_buttons()
-	_new_button.pressed.connect(_on_start_pressed)
-	_load_button.pressed.connect(_on_start_pressed)
+	_new_button.pressed.connect(_on_new_game_pressed)
+	_load_button.pressed.connect(_on_load_game_pressed)
 	_settings_button.pressed.connect(_on_settings_pressed)
 	_quit_button.pressed.connect(_on_quit_pressed)
+
+	_load_button.disabled = not GameManager.ada_save()
 	_apply_saved_volume()
+	AudioManager.play_bgm("menu")
 	_new_button.grab_focus()
 
 
-func _on_start_pressed() -> void:
+func _on_new_game_pressed() -> void:
+	GameManager.reset_game()
+	_open_game()
+
+
+func _on_load_game_pressed() -> void:
+	GameManager.muat_game()
+	_open_game()
+
+
+func _open_game() -> void:
 	if not ResourceLoader.exists(game_scene_path):
 		push_warning("Scene gameplay tidak ditemukan: " + game_scene_path)
 		return
@@ -47,12 +59,12 @@ func _apply_saved_volume() -> void:
 func _style_buttons() -> void:
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color(0.11, 0.16, 0.36)
-	normal.border_color = Color(0.95, 0.71, 0.19)   # emas
+	normal.border_color = Color(0.95, 0.71, 0.19)
 	normal.set_border_width_all(4)
 
 	var hover: StyleBoxFlat = normal.duplicate()
 	hover.bg_color = Color(0.15, 0.22, 0.48)
-	hover.border_color = Color(0.29, 0.94, 0.91)    # cyan
+	hover.border_color = Color(0.29, 0.94, 0.91)
 
 	for button in [_new_button, _load_button, _settings_button, _quit_button]:
 		button.add_theme_stylebox_override("normal", normal)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="1_dm60u"]
 [ext_resource type="Texture2D" uid="uid://dltdy14aoxy5t" path="res://assets/characters/robot/robot_masak.png" id="2_qjy0h"]
+[ext_resource type="Script" path="res://scripts/objects/kitchen_window.gd" id="3_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_enecu"]
 atlas = ExtResource("2_qjy0h")
@@ -123,6 +124,7 @@ bg_color = Color(0.101960786, 0.101960786, 0.18039216, 1)
 bg_color = Color(0, 0.9607843, 0.83137256, 1)
 
 [node name="KitchenWindow" type="Node2D" unique_id=1183693210]
+script = ExtResource("3_script")
 
 [node name="frame" type="Sprite2D" parent="." unique_id=733713659]
 texture = ExtResource("1_dm60u")
@@ -167,3 +169,28 @@ offset_bottom = -32.0
 theme_override_styles/background = SubResource("StyleBoxFlat_u6hty")
 theme_override_styles/fill = SubResource("StyleBoxFlat_51gau")
 show_percentage = false
+
+[node name="Glass" type="ColorRect" parent="." unique_id=190244001]
+offset_left = 132.0
+offset_top = -48.0
+offset_right = 238.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.3019608, 0.9411765, 0.9019608, 0.16)
+
+[node name="Steam" type="CPUParticles2D" parent="." unique_id=190244002]
+position = Vector2(186, 16)
+emitting = false
+amount = 14
+lifetime = 1.2
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 12.0
+initial_velocity_max = 26.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.45, 0.96, 0.95, 0.65)
+
+[node name="PickupPoint" type="Marker2D" parent="." unique_id=190244003]
+position = Vector2(128, 120)

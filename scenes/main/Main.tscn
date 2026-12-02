@@ -1,27 +1,116 @@
 [gd_scene format=3 uid="uid://dbqyl17vpgg1y"]
 
-[ext_resource type="PackedScene" uid="uid://wpu3and3xeca" path="res://scenes/actors/Player.tscn" id="1_elqb8"]
-[ext_resource type="PackedScene" uid="uid://6d0gls8ie8hq" path="res://scenes/ui/hud.tscn" id="1_gyg6b"]
-[ext_resource type="PackedScene" uid="uid://kiknhfedlmli" path="res://scenes/wordl/wordl.tscn" id="3_q24mn"]
-[ext_resource type="PackedScene" uid="uid://bcthqdowmvgw7" path="res://scenes/object/object.tscn" id="4_gyg6b"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://wpu3and3xeca" path="res://scenes/actors/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://6d0gls8ie8hq" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" uid="uid://kiknhfedlmli" path="res://scenes/wordl/wordl.tscn" id="4_wordl"]
+[ext_resource type="PackedScene" uid="uid://bcthqdowmvgw7" path="res://scenes/object/object.tscn" id="5_object"]
+[ext_resource type="Script" path="res://scripts/managers/click_manager.gd" id="6_click"]
+[ext_resource type="Script" path="res://scripts/managers/seating_manager.gd" id="7_seating"]
+[ext_resource type="Script" path="res://scripts/managers/order_manager.gd" id="8_order"]
+[ext_resource type="Script" path="res://scripts/managers/task_board.gd" id="9_task"]
+[ext_resource type="Script" path="res://scripts/managers/day_manager.gd" id="10_day"]
+[ext_resource type="PackedScene" uid="uid://c8da1ly5ummry" path="res://scenes/ui/daily_summary.tscn" id="11_summary"]
+[ext_resource type="PackedScene" uid="uid://c8sh0p5c3ne12" path="res://scenes/ui/shop.tscn" id="12_shop"]
+[ext_resource type="PackedScene" uid="uid://c8g4me0v3r123" path="res://scenes/ui/game_over.tscn" id="13_gameover"]
+[ext_resource type="PackedScene" uid="uid://c8d3m0c0mpl3t" path="res://scenes/ui/demo_complete.tscn" id="14_demo"]
+[ext_resource type="PackedScene" uid="uid://c8tut0r1al123" path="res://scenes/ui/tutorial.tscn" id="15_tutorial"]
+[ext_resource type="PackedScene" uid="uid://dh7hm38i6mc5p" path="res://scenes/ui/main_menu_in_game.tscn" id="16_pause"]
 
 [sub_resource type="Environment" id="Environment_mm1bc"]
 glow_enabled = true
 
 [node name="Main" type="Node2D" unique_id=702149438]
+script = ExtResource("1_main")
 
-[node name="HUD" parent="." unique_id=773526092 instance=ExtResource("1_gyg6b")]
+[node name="Wordl" parent="." unique_id=657847810 instance=ExtResource("4_wordl")]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=518910393]
-position = Vector2(580, 326)
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Wordl" unique_id=702149501]
 
-[node name="Wordl" parent="." unique_id=657847810 instance=ExtResource("3_q24mn")]
+[node name="Object" parent="." unique_id=1112189555 instance=ExtResource("5_object")]
+position = Vector2(-2, 5)
+
+[node name="MC" parent="Object" unique_id=752723497 instance=ExtResource("2_player")]
+position = Vector2(195, 224)
+
+[node name="Markers" type="Node2D" parent="." unique_id=702149502]
+
+[node name="SpawnPoint" type="Marker2D" parent="Markers" unique_id=702149503]
+position = Vector2(193, 138)
+
+[node name="DoorPoint" type="Marker2D" parent="Markers" unique_id=702149504]
+position = Vector2(193, 192)
+
+[node name="QueueSlot1" type="Marker2D" parent="Markers" unique_id=702149505]
+position = Vector2(72, 232)
+
+[node name="QueueSlot2" type="Marker2D" parent="Markers" unique_id=702149506]
+position = Vector2(72, 276)
+
+[node name="QueueSlot3" type="Marker2D" parent="Markers" unique_id=702149507]
+position = Vector2(72, 320)
+
+[node name="ExitPoint" type="Marker2D" parent="Markers" unique_id=702149508]
+position = Vector2(193, 138)
+
+[node name="RobotHomePoint" type="Marker2D" parent="Markers" unique_id=702149509]
+position = Vector2(965, 285)
+
+[node name="Managers" type="Node" parent="." unique_id=702149510]
+
+[node name="ClickManager" type="Node2D" parent="Managers" unique_id=702149511]
+script = ExtResource("6_click")
+
+[node name="SeatingManager" type="Node" parent="Managers" unique_id=702149512]
+script = ExtResource("7_seating")
+actors_container_path = NodePath("../../Object")
+spawn_point_path = NodePath("../../Markers/SpawnPoint")
+door_point_path = NodePath("../../Markers/DoorPoint")
+exit_point_path = NodePath("../../Markers/ExitPoint")
+queue_slot_paths = Array[NodePath]([NodePath("../../Markers/QueueSlot1"), NodePath("../../Markers/QueueSlot2"), NodePath("../../Markers/QueueSlot3")])
+
+[node name="OrderManager" type="Node" parent="Managers" unique_id=702149513]
+script = ExtResource("8_order")
+
+[node name="TaskBoard" type="Node" parent="Managers" unique_id=702149514]
+script = ExtResource("9_task")
+
+[node name="DayManager" type="Node" parent="Managers" unique_id=702149515]
+script = ExtResource("10_day")
+spawn_timer_path = NodePath("../../SpawnTimer")
+day_timer_path = NodePath("../../DayTimer")
+seating_manager_path = NodePath("../SeatingManager")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=702149516]
+
+[node name="DayTimer" type="Timer" parent="." unique_id=702149517]
+one_shot = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1322380155]
 environment = SubResource("Environment_mm1bc")
 
-[node name="Object" parent="." unique_id=1112189555 instance=ExtResource("4_gyg6b")]
-position = Vector2(-2, 5)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=518910393]
+position = Vector2(580, 326)
 
-[node name="MC" parent="." unique_id=752723497 instance=ExtResource("1_elqb8")]
-position = Vector2(52, 224)
+[node name="HUD" parent="." unique_id=773526092 instance=ExtResource("3_hud")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=702149520]
+layer = 20
+
+[node name="DailySummary" parent="UI" unique_id=702149521 instance=ExtResource("11_summary")]
+visible = false
+
+[node name="Shop" parent="UI" unique_id=702149522 instance=ExtResource("12_shop")]
+visible = false
+
+[node name="GameOver" parent="UI" unique_id=702149523 instance=ExtResource("13_gameover")]
+visible = false
+
+[node name="DemoComplete" parent="UI" unique_id=702149524 instance=ExtResource("14_demo")]
+visible = false
+
+[node name="Tutorial" parent="UI" unique_id=702149525 instance=ExtResource("15_tutorial")]
+visible = false
+
+[node name="PauseMenu" parent="UI" unique_id=702149526 instance=ExtResource("16_pause")]
+visible = false

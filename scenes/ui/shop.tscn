@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://c8sh0p5c3ne12"]
+
+[ext_resource type="Script" path="res://scripts/ui/shop.gd" id="1_shop"]
+[ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="2_font"]
+
+[sub_resource type="Theme" id="Theme_shop"]
+default_font = ExtResource("2_font")
+default_font_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.07058824, 0.078431375, 0.14901961, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8784314, 0.1882353, 0.61960787, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.11, 0.16, 0.36, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+
+[node name="Shop" type="Control" unique_id=913001001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_shop")
+script = ExtResource("1_shop")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=913001002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.08, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=913001003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=913001004]
+custom_minimum_size = Vector2(540, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=913001005]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/Panel/VBox" unique_id=913001006]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/VBox/Header" unique_id=913001007]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
+theme_override_font_sizes/font_size = 22
+text = "TOKO NUSA CAFE"
+
+[node name="MoneyLabel" type="Label" parent="CenterContainer/Panel/VBox/Header" unique_id=913001008]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3647059, 1, 0.6039216, 1)
+text = "Saldo: Rp 0"
+
+[node name="Tabs" type="HBoxContainer" parent="CenterContainer/Panel/VBox" unique_id=913001009]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TabRobotButton" type="Button" parent="CenterContainer/Panel/VBox/Tabs" unique_id=913001010]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "ROBOT PELAYAN"
+
+[node name="TabRecipeButton" type="Button" parent="CenterContainer/Panel/VBox/Tabs" unique_id=913001011]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "RESEP NUSANTARA"
+
+[node name="RobotList" type="VBoxContainer" parent="CenterContainer/Panel/VBox" unique_id=913001012]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="RecipeBox" type="VBoxContainer" parent="CenterContainer/Panel/VBox" unique_id=913001013]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="UnlockedDish" type="Label" parent="CenterContainer/Panel/VBox/RecipeBox" unique_id=913001014]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+text = "✓ Terbuka: Nasi Goreng Neon (Rp 35.000 • 15 detik)"
+
+[node name="ComingSoon" type="Label" parent="CenterContainer/Panel/VBox/RecipeBox" unique_id=913001015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.88, 1)
+text = "Resep Nusantara tambahan — Coming Soon (Pasca-MVP)!"
+
+[node name="CloseButton" type="Button" parent="CenterContainer/Panel/VBox" unique_id=913001016]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "KEMBALI KE RINGKASAN"

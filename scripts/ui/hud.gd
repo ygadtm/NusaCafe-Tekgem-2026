@@ -21,26 +21,44 @@ var _toast_tween: Tween
 
 
 func _ready() -> void:
-	set_money(0)
-	set_day(1)
-	set_bad_days(0)
+	set_money(GameManager.uang)
+	set_day(GameManager.hari_sekarang)
+	set_bad_days(GameManager.bad_days)
 	set_day_progress(0.0)
 	set_board([])
-	
-	set_money(150000)
-	set_day(3)
-	set_bad_days(1)
-	set_day_progress(0.4)
-	set_board([
-		{"table": 3, "item": "Jamu Galaxy", "time_left": 42.0, "state": "preparing"},
-		{"table": 5, "item": "Nasi Goreng Neon", "time_left": 8.0, "state": "ready"},
-	])
-	show_interact_prompt("Catat pesanan")
-	show_rating(4, 25000)
+	_update_prompt_benda(null)
+
+	Events.uang_berubah.connect(set_money)
+	Events.bad_day_berubah.connect(set_bad_days)
+	Events.hari_mulai.connect(func(hari: int): set_day(hari))
+	Events.hari_progress_berubah.connect(set_day_progress)
+	Events.papan_pesanan_berubah.connect(set_board)
+	Events.bintang_diterima.connect(show_rating)
+	Events.toast_tampil.connect(func(teks: String, warna: Color): show_toast(teks, warna, 2.2))
+
+	call_deferred("_hubungkan_player")
+
+
+func _hubungkan_player() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player and player.has_signal("benda_berubah"):
+		if not player.benda_berubah.is_connected(_update_prompt_benda):
+			player.benda_berubah.connect(_update_prompt_benda)
+		_update_prompt_benda(player.membawa)
+
+
+func _update_prompt_benda(membawa: Variant) -> void:
+	if membawa == null:
+		show_interact_prompt("Tangan Kosong — Klik Rak Tablet / Konter / Meja")
+	elif membawa is String and membawa == "tablet":
+		show_interact_prompt("Membawa: Tablet — Klik Meja yang menunggu tablet")
+	elif membawa is Order:
+		var ord: Order = membawa
+		show_interact_prompt("Membawa: %s (Meja %d) — Klik Meja %d" % [ord.dish.nama, ord.table_number, ord.table_number])
 
 
 func set_money(amount: int) -> void:
-	money_label.text = "Rp %s" % _format_rupiah(amount)
+	money_label.text = "Rp %s" % format_rupiah(amount)
 
 
 func set_day(day: int) -> void:
@@ -69,8 +87,8 @@ func set_board(tickets: Array) -> void:
 			slots[i].clear()
 
 
-func show_interact_prompt(text: String, key := "E") -> void:
-	prompt_label.text = "[%s]  %s" % [key, text]
+func show_interact_prompt(text: String, key := "") -> void:
+	prompt_label.text = ("[%s]  %s" % [key, text]) if key != "" else text
 	prompt_panel.visible = true
 
 
@@ -80,7 +98,7 @@ func hide_interact_prompt() -> void:
 
 func show_rating(stars: int, reward: int, late := false) -> void:
 	stars = clampi(stars, 1, 5)
-	var text := "%s   +Rp %s" % ["★".repeat(stars) + "☆".repeat(5 - stars), _format_rupiah(reward)]
+	var text := "%s   +Rp %s" % ["★".repeat(stars) + "☆".repeat(5 - stars), format_rupiah(reward)]
 	if late:
 		text += "  (TERLAMBAT -15%)"
 	show_toast(text, C_WARN if late else C_GOOD, 2.2)
@@ -98,7 +116,7 @@ func show_toast(text: String, color: Color = C_TEXT, duration := 2.0) -> void:
 	_toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.4)
 
 
-func _format_rupiah(n: int) -> String:
+static func format_rupiah(n: int) -> String:
 	var digits := str(absi(n))
 	var out := ""
 	var count := 0

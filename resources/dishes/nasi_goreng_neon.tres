@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dish" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dish.gd" id="1_dish"]
+
+[resource]
+script = ExtResource("1_dish")
+nama = "Nasi Goreng Neon"
+asal_daerah = "Umum"
+deskripsi = "Nasi goreng spesial dengan rempah Nusantara dan kilau neon futuristik."
+waktu_masak = 15.0
+harga = 35000
+bonus_bintang = 0
+butuh_bintang = 0
+harga_buka = 0

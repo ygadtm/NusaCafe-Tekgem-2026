@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://d4cust0m3rscn"]
+
+[ext_resource type="Script" path="res://scripts/actors/customer.gd" id="1_cust"]
+[ext_resource type="SpriteFrames" path="res://resources/customer_types/lokal_frames.tres" id="2_frames"]
+[ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/pay_icon.png" id="4_pay"]
+[ext_resource type="Texture2D" path="res://assets/ui/pill_capsule.png" id="5_pill"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.07, 0.08, 0.15, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.94, 0.9, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.3, 0.94, 0.9, 1)
+
+[node name="Customer" type="Node2D" unique_id=881001001]
+z_index = 3
+script = ExtResource("1_cust")
+
+[node name="Anim" type="AnimatedSprite2D" parent="." unique_id=881001002]
+scale = Vector2(1.15, 1.15)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+
+[node name="NavAgent" type="NavigationAgent2D" parent="." unique_id=881001003]
+path_desired_distance = 6.0
+target_desired_distance = 8.0
+
+[node name="StatusIcon" type="Sprite2D" parent="." unique_id=881001004]
+visible = false
+z_index = 4
+position = Vector2(0, -34)
+texture = ExtResource("4_pay")
+
+[node name="OrderLabel" type="Label" parent="." unique_id=881001005]
+visible = false
+z_index = 4
+offset_left = -64.0
+offset_top = -56.0
+offset_right = 64.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+text = "Nasi Goreng Neon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GiveUpIcon" type="Sprite2D" parent="." unique_id=881001006]
+visible = false
+z_index = 4
+position = Vector2(0, -36)
+texture = ExtResource("5_pill")
+
+[node name="TimerBar" type="ProgressBar" parent="." unique_id=881001007]
+visible = false
+z_index = 4
+offset_left = -18.0
+offset_top = -30.0
+offset_right = 18.0
+offset_bottom = -24.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 35.0
+value = 35.0
+show_percentage = false
