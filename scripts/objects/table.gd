@@ -16,7 +16,6 @@ const MENU_READ_TIME := 2.5
 const EAT_DURATION := 6.0
 const ORDER_GRACE_TIME := -15.0
 const PAY_ICON_TEX := preload("res://assets/ui/pay_icon.png")
-const CLOCK_TEX := preload("res://assets/items/Clock.png")
 const PIXEL_FONT := preload("res://assets/fonts/HS_LunaObscura.otf")
 
 @export var table_number: int = 1
@@ -30,6 +29,7 @@ const PIXEL_FONT := preload("res://assets/fonts/HS_LunaObscura.otf")
 @onready var request_bub: AnimatedSprite2D = $RequestBub
 @onready var holo_clock: Sprite2D = $RequestBub/HoloClock
 @onready var stand_point: Marker2D = $StandPoint
+@onready var _order_bar: ProgressBar = $OrderBar
 
 var state: State = State.KOSONG
 var kapasitas: int = 0
@@ -47,10 +47,7 @@ var diklaim_robot: bool = false
 
 var _pay_icon: Sprite2D
 var _table_badge: Label
-var _wait_indicator: Node2D
-var _wait_clock: Sprite2D
-var _wait_bar: ProgressBar
-var _wait_bar_fill: StyleBoxFlat
+var _order_label: Label
 
 
 func _ready() -> void:
@@ -84,35 +81,19 @@ func _setup_visual_helpers() -> void:
 	_table_badge.text = "M%d" % table_number
 	add_child(_table_badge)
 
-	_wait_indicator = Node2D.new()
-	_wait_indicator.name = "WaitIndicator"
-	_wait_indicator.position = Vector2(160, 32)
-	_wait_indicator.z_index = 4
-	_wait_indicator.visible = false
-	add_child(_wait_indicator)
-
-	_wait_clock = Sprite2D.new()
-	_wait_clock.texture = CLOCK_TEX
-	_wait_clock.hframes = 5
-	_wait_clock.position = Vector2(-18, 0)
-	_wait_clock.scale = Vector2(0.48, 0.48)
-	_wait_indicator.add_child(_wait_clock)
-
-	_wait_bar = ProgressBar.new()
-	_wait_bar.position = Vector2(-6, -4)
-	_wait_bar.size = Vector2(36, 8)
-	_wait_bar.max_value = 1.0
-	_wait_bar.value = 1.0
-	_wait_bar.show_percentage = false
-	var bg_sb := StyleBoxFlat.new()
-	bg_sb.bg_color = Color(0.07, 0.08, 0.15, 0.9)
-	bg_sb.set_border_width_all(1)
-	bg_sb.border_color = Color(0.3, 0.94, 0.9, 0.7)
-	_wait_bar_fill = StyleBoxFlat.new()
-	_wait_bar_fill.bg_color = Color("4df0e6")
-	_wait_bar.add_theme_stylebox_override("background", bg_sb)
-	_wait_bar.add_theme_stylebox_override("fill", _wait_bar_fill)
-	_wait_indicator.add_child(_wait_bar)
+	_order_label = Label.new()
+	_order_label.name = "OrderLabel"
+	_order_label.position = Vector2(96, 8)
+	_order_label.size = Vector2(128, 16)
+	_order_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_order_label.z_index = 4
+	_order_label.visible = false
+	_order_label.add_theme_font_override("font", PIXEL_FONT)
+	_order_label.add_theme_font_size_override("font_size", 10)
+	_order_label.add_theme_color_override("font_color", Color("4df0e6"))
+	_order_label.add_theme_color_override("font_outline_color", Color(0.05, 0.06, 0.12, 1))
+	_order_label.add_theme_constant_override("outline_size", 4)
+	add_child(_order_label)
 
 
 func set_table_number(num: int) -> void:
@@ -141,8 +122,10 @@ func _reset_visual() -> void:
 		holo_clock.frame = 0
 	if _pay_icon:
 		_pay_icon.visible = false
-	if _wait_indicator:
-		_wait_indicator.visible = false
+	if _order_label:
+		_order_label.visible = false
+	if _order_bar:
+		_order_bar.visible = false
 	if plates_container:
 		plates_container.visible = true
 		for piring in plates_container.get_children():
@@ -162,7 +145,10 @@ func _process(delta: float) -> void:
 				_kirim_pesanan_otomatis()
 		State.MENUNGGU_MAKANAN:
 			if pesanan_aktif != null:
-				_update_jam_holo(maxf(pesanan_aktif.time_left, 0.0) / Order.SERVICE_TIME)
+				var ratio := maxf(pesanan_aktif.time_left, 0.0) / Order.SERVICE_TIME
+				_update_jam_holo(ratio)
+				if _order_bar:
+					_order_bar.value = clampf(ratio, 0.0, 1.0)
 		State.MAKAN:
 			_sub_timer -= delta
 			var ratio := clampf(_sub_timer / EAT_DURATION, 0.0, 1.0)
@@ -187,16 +173,6 @@ func _update_jam_holo(rasio: float) -> void:
 
 	if holo_clock:
 		holo_clock.frame = frame_idx
-	if _wait_clock:
-		_wait_clock.frame = frame_idx
-	if _wait_bar and _wait_bar_fill:
-		_wait_bar.value = clampf(rasio, 0.0, 1.0)
-		if rasio > 0.50:
-			_wait_bar_fill.bg_color = Color("4df0e6")
-		elif rasio > 0.25:
-			_wait_bar_fill.bg_color = Color("ffd94d")
-		else:
-			_wait_bar_fill.bg_color = Color("ff5d7a")
 
 
 func diklik(player: Node) -> void:
@@ -252,6 +228,7 @@ func reservasi_dan_dudukkan(grup_pelanggan: Array) -> void:
 	waktu_sabar_maks = min_sabar
 
 	var kursi_list := seats_container.get_children()
+	kursi_list.shuffle()
 	for i in range(mini(pelanggan_aktif.size(), kursi_list.size())):
 		var cust = pelanggan_aktif[i]
 		if cust and cust.has_method("jalan_ke_kursi"):
@@ -270,7 +247,7 @@ func konfirmasi_duduk(customer: Node, seat_idx: int) -> void:
 			request_bub.visible = true
 			request_bub.play("default")
 		if holo_clock:
-			holo_clock.visible = true
+			holo_clock.visible = false
 			_update_jam_holo(1.0)
 
 
@@ -306,10 +283,15 @@ func _kirim_pesanan_otomatis() -> void:
 	pesanan_aktif = order
 
 	state = State.MENUNGGU_MAKANAN
-	if pelanggan_aktif.size() > 0 and is_instance_valid(pelanggan_aktif[0]):
-		pelanggan_aktif[0].tampilkan_pesanan(dish.nama)
-	if _wait_indicator:
-		_wait_indicator.visible = true
+	if _order_label:
+		_order_label.text = dish.nama
+		_order_label.visible = true
+	if _order_bar:
+		_order_bar.value = 1.0
+		_order_bar.visible = true
+	if holo_anim:
+		holo_anim.visible = false
+		holo_anim.stop()
 	_update_jam_holo(1.0)
 
 	Events.pesanan_dibuat.emit(order)
@@ -329,8 +311,10 @@ func _sajikan_makanan(order: Order) -> void:
 	for p in pelanggan_aktif:
 		if is_instance_valid(p):
 			p.sembunyikan_pesanan()
-	if _wait_indicator:
-		_wait_indicator.visible = false
+	if _order_label:
+		_order_label.visible = false
+	if _order_bar:
+		_order_bar.visible = false
 	if holo_clock:
 		holo_clock.visible = false
 	if request_bub:
@@ -371,8 +355,6 @@ func _ambil_bayaran() -> void:
 
 	if _pay_icon:
 		_pay_icon.visible = false
-	if _wait_indicator:
-		_wait_indicator.visible = false
 	if tablet_spot:
 		tablet_spot.visible = false
 	if holo_anim:

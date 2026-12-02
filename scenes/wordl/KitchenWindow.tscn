@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="1_dm60u"]
 [ext_resource type="Texture2D" uid="uid://dltdy14aoxy5t" path="res://assets/characters/robot/robot_masak.png" id="2_qjy0h"]
-[ext_resource type="Script" path="res://scripts/objects/kitchen_window.gd" id="3_script"]
+[ext_resource type="Script" uid="uid://bp3qegn5coqyd" path="res://scripts/objects/kitchen_window.gd" id="3_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_enecu"]
 atlas = ExtResource("2_qjy0h")

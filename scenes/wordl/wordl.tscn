@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://kiknhfedlmli"]
 
-[ext_resource type="Texture2D" uid="uid://bft2xyt85bn4a" path="res://assets/environtment/furniture/pixel-cyberpunk-interior.png" id="1_xrack"]
-[ext_resource type="Texture2D" uid="uid://dnxh5dqn6ermc" path="res://assets/environtment/furniture/Room_Builder_free_32x32.png" id="2_2gwyw"]
+[ext_resource type="Texture2D" uid="uid://kwgqn2xsbdfj" path="res://assets/environtment/furniture/pixel-cyberpunk-interior.png" id="1_xrack"]
+[ext_resource type="Texture2D" uid="uid://drf77o2o7oxa3" path="res://assets/environtment/furniture/Room_Builder_free_32x32.png" id="2_2gwyw"]
 [ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="3_i7kun"]
 [ext_resource type="PackedScene" uid="uid://bk3x6dkcuttdx" path="res://scenes/wordl/KitchenWindow.tscn" id="4_8o24g"]
 [ext_resource type="PackedScene" uid="uid://ct6ss07u787yp" path="res://scenes/wordl/counter.tscn" id="4_xggal"]
@@ -1475,7 +1475,7 @@ tile_map_data = PackedByteArray("AAAjAAAAAAAbAAoAAAAjAAEAAAAbAAsAAAAjAAIAAAAbAAw
 tile_set = SubResource("TileSet_8o24g")
 
 [node name="pintu" type="Sprite2D" parent="." unique_id=1033514018]
-position = Vector2(191, 133)
+position = Vector2(331, 134)
 texture = ExtResource("3_i7kun")
 region_enabled = true
 region_rect = Rect2(248.72003, 249.68001, 141.68, 121.44002)
@@ -1484,7 +1484,7 @@ region_rect = Rect2(248.72003, 249.68001, 141.68, 121.44002)
 position = Vector2(2, 40)
 
 [node name="dekor" type="Sprite2D" parent="." unique_id=476272865]
-position = Vector2(189, 43)
+position = Vector2(330, 37)
 texture = ExtResource("3_i7kun")
 region_enabled = true
 region_rect = Rect2(59.120064, 27.694778, 105.07969, 69.64381)

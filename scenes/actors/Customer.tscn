@@ -61,10 +61,10 @@ texture = ExtResource("5_pill")
 [node name="TimerBar" type="ProgressBar" parent="." unique_id=881001007]
 visible = false
 z_index = 4
-offset_left = -18.0
+offset_left = -22.0
 offset_top = -30.0
-offset_right = 18.0
-offset_bottom = -24.0
+offset_right = 22.0
+offset_bottom = -26.0
 theme_override_styles/background = SubResource("StyleBoxFlat_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
 max_value = 35.0

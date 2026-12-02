@@ -26,6 +26,7 @@ var _pelanggan_di_kafe: Array[Customer] = []
 
 func _ready() -> void:
 	add_to_group("seating_manager")
+	randomize()
 	_actors_container = get_node_or_null(actors_container_path) as Node2D
 	_spawn_point = get_node_or_null(spawn_point_path) as Marker2D
 	_door_point = get_node_or_null(door_point_path) as Marker2D
@@ -114,12 +115,13 @@ func _pilih_tipe_pelanggan() -> CustomerType:
 
 
 func _cari_meja_kosong(jumlah: int) -> Table:
-	var kandidat: Table = null
+	var kandidat: Array[Table] = []
 	for t in tables:
 		if t.state == Table.State.KOSONG and t.kapasitas >= jumlah:
-			if kandidat == null or t.kapasitas < kandidat.kapasitas:
-				kandidat = t
-	return kandidat
+			kandidat.append(t)
+	if kandidat.is_empty():
+		return null
+	return kandidat.pick_random()
 
 
 func _on_meja_bersih(_table: Node) -> void:

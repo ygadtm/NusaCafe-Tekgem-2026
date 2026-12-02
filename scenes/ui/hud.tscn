@@ -6,7 +6,7 @@
 
 [sub_resource type="Theme" id="Theme_id6wp"]
 default_font = ExtResource("2_8qguk")
-default_font_size = 14
+default_font_size = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_22fg4"]
 content_margin_left = 8.0
@@ -103,28 +103,32 @@ max_value = 1.0
 step = 0.001
 show_percentage = false
 
-[node name="BoarPanel" type="PanelContainer" parent="Root/TopRight" unique_id=241250026]
-layout_mode = 2
+[node name="BoarPanel" type="PanelContainer" parent="Root" unique_id=241250026]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 3.0
+offset_right = 255.0
+offset_bottom = 249.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ukqnv")
 
-[node name="BoardBox" type="VBoxContainer" parent="Root/TopRight/BoarPanel" unique_id=588959824]
+[node name="BoardBox" type="VBoxContainer" parent="Root/BoarPanel" unique_id=588959824]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="BoardTitle" type="Label" parent="Root/TopRight/BoarPanel/BoardBox" unique_id=499068590]
+[node name="BoardTitle" type="Label" parent="Root/BoarPanel/BoardBox" unique_id=499068590]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8784314, 0.1882353, 0.61960787, 1)
 
-[node name="Slot1" parent="Root/TopRight/BoarPanel/BoardBox" unique_id=134943883 instance=ExtResource("3_136eg")]
+[node name="Slot1" parent="Root/BoarPanel/BoardBox" unique_id=134943883 instance=ExtResource("3_136eg")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Slot2" parent="Root/TopRight/BoarPanel/BoardBox" unique_id=933612123 instance=ExtResource("3_136eg")]
+[node name="Slot2" parent="Root/BoarPanel/BoardBox" unique_id=933612123 instance=ExtResource("3_136eg")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Slot3" parent="Root/TopRight/BoarPanel/BoardBox" unique_id=715626737 instance=ExtResource("3_136eg")]
+[node name="Slot3" parent="Root/BoarPanel/BoardBox" unique_id=715626737 instance=ExtResource("3_136eg")]
 unique_name_in_owner = true
 layout_mode = 2
 

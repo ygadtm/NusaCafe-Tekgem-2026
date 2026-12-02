@@ -12,12 +12,15 @@ const C_WARN := Color("ff5d7a")
 @onready var status_label: Label = %StatusLabel
 @onready var day_bar: ProgressBar = %DayBar
 @onready var board_title: Label = %BoardTitle
+@onready var board_panel: PanelContainer = $Root/BoarPanel
 @onready var slots: Array = [%Slot1, %Slot2, %Slot3]
 @onready var prompt_panel: PanelContainer = %PromptPanel
 @onready var prompt_label: Label = %PromptLabel
 @onready var toast_label: Label = %ToastLabel
 
 var _toast_tween: Tween
+var _board_tween: Tween
+const BOARD_SHOW_TIME := 4.0
 
 
 func _ready() -> void:
@@ -26,6 +29,7 @@ func _ready() -> void:
 	set_bad_days(GameManager.bad_days)
 	set_day_progress(0.0)
 	set_board([])
+	board_panel.visible = false
 	_update_prompt_benda(null)
 
 	Events.uang_berubah.connect(set_money)
@@ -33,6 +37,8 @@ func _ready() -> void:
 	Events.hari_mulai.connect(func(hari: int): set_day(hari))
 	Events.hari_progress_berubah.connect(set_day_progress)
 	Events.papan_pesanan_berubah.connect(set_board)
+	Events.pesanan_masuk_papan.connect(func(_o): _flash_board())
+	Events.makanan_siap.connect(_on_makanan_siap)
 	Events.bintang_diterima.connect(show_rating)
 	Events.toast_tampil.connect(func(teks: String, warna: Color): show_toast(teks, warna, 2.2))
 
@@ -85,6 +91,24 @@ func set_board(tickets: Array) -> void:
 			slots[i].set_ticket(tickets[i])
 		else:
 			slots[i].clear()
+
+
+func _flash_board() -> void:
+	board_panel.visible = true
+	board_panel.modulate.a = 1.0
+	if _board_tween:
+		_board_tween.kill()
+	_board_tween = create_tween()
+	_board_tween.tween_interval(BOARD_SHOW_TIME)
+	_board_tween.tween_property(board_panel, "modulate:a", 0.0, 0.4)
+	_board_tween.tween_callback(func(): board_panel.visible = false)
+
+
+func _on_makanan_siap(order: Order) -> void:
+	if order == null:
+		return
+	_flash_board()
+	show_toast("Meja %d — %s siap diantar!" % [order.table_number, order.dish.nama], C_GOOD, 3.0)
 
 
 func show_interact_prompt(text: String, key := "") -> void:

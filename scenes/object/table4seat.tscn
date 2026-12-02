@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b1r3q1uytt2vy"]
 
 [ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="1_6ylc6"]
-[ext_resource type="Script" path="res://scripts/objects/table.gd" id="1_6ywkt"]
+[ext_resource type="Script" uid="uid://cjtgyt52lnyw8" path="res://scripts/objects/table.gd" id="1_6ywkt"]
 [ext_resource type="Texture2D" uid="uid://c5mhm5qm56r8e" path="res://assets/environtment/furniture/platesheet.png" id="2_ta52k"]
 [ext_resource type="Texture2D" uid="uid://8270duy0g28x" path="res://assets/environtment/furniture/DirtyIcon.png" id="3_5d8y5"]
 [ext_resource type="Texture2D" uid="uid://4duv6cwy5nfp" path="res://assets/items/TabletPelanggan.png" id="4_mhakb"]
@@ -1123,6 +1123,9 @@ texture = ExtResource("1_6ylc6")
 [sub_resource type="TileSet" id="TileSet_ldvtq"]
 sources/0 = SubResource("TileSetAtlasSource_ldvtq")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_holo"]
+blend_mode = 1
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_n8fsr"]
 atlas = ExtResource("4_mhakb")
 region = Rect2(0, 0, 32, 48)
@@ -1209,11 +1212,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_holo"]
-blend_mode = 1
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1kgk"]
 size = Vector2(95.5, 68.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_orderbar_bg"]
+bg_color = Color(0.101960786, 0.101960786, 0.18039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_orderbar_fill"]
+bg_color = Color(0, 0.9607843, 0.83137256, 1)
 
 [node name="table4seat" type="Node2D" unique_id=605681612]
 script = ExtResource("1_6ywkt")
@@ -1303,6 +1309,7 @@ frame = 1
 frame_progress = 0.72090906
 
 [node name="HoloClock" type="Sprite2D" parent="RequestBub" unique_id=711483588]
+visible = false
 z_index = 4
 position = Vector2(12, -9)
 scale = Vector2(0.45, 0.45)
@@ -1319,3 +1326,15 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=1075133446]
 position = Vector2(160, 77)
 shape = SubResource("RectangleShape2D_h1kgk")
+
+[node name="OrderBar" type="ProgressBar" parent="." unique_id=2404371]
+visible = false
+offset_left = 136.0
+offset_top = 20.0
+offset_right = 184.0
+offset_bottom = 29.0
+theme_override_styles/background = SubResource("StyleBoxFlat_orderbar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_orderbar_fill")
+max_value = 1.0
+value = 1.0
+show_percentage = false
