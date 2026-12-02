@@ -96,6 +96,6 @@ func _emit_papan() -> void:
 		return a.time_left < b.time_left
 	)
 	var tiket: Array = []
-	for i in range(mini(sorted.size(), 3)):
-		tiket.append(sorted[i].to_ticket_dict())
+	for ord in sorted:
+		tiket.append(ord.to_ticket_dict())
 	Events.papan_pesanan_berubah.emit(tiket)

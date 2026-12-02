@@ -1,26 +1,38 @@
 class_name GameHUD
 extends CanvasLayer
 
-const MAX_SLOTS := 3
+const MAX_QUEUE_VISIBLE := 3
 const MAX_BAD_DAYS := 3
 const C_TEXT := Color("e8f7ff")
 const C_GOOD := Color("5dff9a")
 const C_WARN := Color("ff5d7a")
 
+const TICKET_SCENE := preload("res://scenes/ui/ticket_slot.tscn")
+const CARD_WIDTH := 250.0
+const CARD_GAP := 8.0
+const QUEUE_OFFSCREEN_X := -290.0
+const SLIDE_IN_TIME := 0.35
+const SLIDE_OUT_TIME := 0.3
+const DISPLAY_TIME := 5.0
+const NOTIF_DISPLAY_TIME := 5.0
+
 @onready var day_label: Label = %DayLabel
 @onready var money_label: Label = %MoneyLabel
 @onready var status_label: Label = %StatusLabel
 @onready var day_bar: ProgressBar = %DayBar
-@onready var board_title: Label = %BoardTitle
-@onready var board_panel: PanelContainer = $Root/BoarPanel
-@onready var slots: Array = [%Slot1, %Slot2, %Slot3]
+@onready var order_queue: Control = %OrderQueue
 @onready var prompt_panel: PanelContainer = %PromptPanel
 @onready var prompt_label: Label = %PromptLabel
 @onready var toast_label: Label = %ToastLabel
 
 var _toast_tween: Tween
-var _board_tween: Tween
-const BOARD_SHOW_TIME := 4.0
+var _queue_cards: Array[Control] = []
+var _entry_by_key: Dictionary = {}
+var _known_ids: Dictionary = {}
+var _ticket_data: Dictionary = {}
+var _pending_ids: Array[int] = []
+var _reflow_tween: Tween
+var _notif_seq: int = 0
 
 
 func _ready() -> void:
@@ -29,7 +41,6 @@ func _ready() -> void:
 	set_bad_days(GameManager.bad_days)
 	set_day_progress(0.0)
 	set_board([])
-	board_panel.visible = false
 	_update_prompt_benda(null)
 
 	Events.uang_berubah.connect(set_money)
@@ -37,7 +48,6 @@ func _ready() -> void:
 	Events.hari_mulai.connect(func(hari: int): set_day(hari))
 	Events.hari_progress_berubah.connect(set_day_progress)
 	Events.papan_pesanan_berubah.connect(set_board)
-	Events.pesanan_masuk_papan.connect(func(_o): _flash_board())
 	Events.makanan_siap.connect(_on_makanan_siap)
 	Events.bintang_diterima.connect(show_rating)
 	Events.toast_tampil.connect(func(teks: String, warna: Color): show_toast(teks, warna, 2.2))
@@ -85,30 +95,199 @@ func set_day_progress(ratio: float) -> void:
 
 
 func set_board(tickets: Array) -> void:
-	board_title.text = "PAPAN PESANAN  %d/%d" % [mini(tickets.size(), MAX_SLOTS), MAX_SLOTS]
-	for i in MAX_SLOTS:
-		if i < tickets.size():
-			slots[i].set_ticket(tickets[i])
-		else:
-			slots[i].clear()
+	var active_ids := {}
+	for tk in tickets:
+		var id := int(tk.get("id", 0))
+		if id <= 0:
+			continue
+		active_ids[id] = true
+		_ticket_data[id] = tk
+
+		if _entry_by_key.has(id):
+			var wrapper: Control = _entry_by_key[id]
+			if is_instance_valid(wrapper):
+				var card: TicketSlot = wrapper.get_meta("card", null)
+				if is_instance_valid(card):
+					card.set_ticket(tk)
+		elif not _known_ids.has(id):
+			_known_ids[id] = true
+			if _queue_cards.size() < MAX_QUEUE_VISIBLE:
+				_show_ticket(id)
+			else:
+				_pending_ids.append(id)
+
+	# Tiket yang pesanannya sudah selesai/dibatalkan langsung keluar.
+	for id in _known_ids.keys():
+		if active_ids.has(id):
+			continue
+		_known_ids.erase(id)
+		_ticket_data.erase(id)
+		_pending_ids.erase(id)
+		if _entry_by_key.has(id):
+			var wrapper: Control = _entry_by_key[id]
+			if is_instance_valid(wrapper):
+				_exit_entry(wrapper)
+
+	for i in range(_pending_ids.size() - 1, -1, -1):
+		if not _ticket_data.has(_pending_ids[i]):
+			_pending_ids.remove_at(i)
 
 
-func _flash_board() -> void:
-	board_panel.visible = true
-	board_panel.modulate.a = 1.0
-	if _board_tween:
-		_board_tween.kill()
-	_board_tween = create_tween()
-	_board_tween.tween_interval(BOARD_SHOW_TIME)
-	_board_tween.tween_property(board_panel, "modulate:a", 0.0, 0.4)
-	_board_tween.tween_callback(func(): board_panel.visible = false)
+func _show_ticket(id: int) -> void:
+	if not _ticket_data.has(id):
+		return
+	var card := TICKET_SCENE.instantiate() as TicketSlot
+	_push_entry(card, id, DISPLAY_TIME, 72.0, func(): card.set_ticket(_ticket_data[id]))
+
+
+func _push_entry(card: Control, key: Variant, duration: float, min_height: float, setup: Callable = Callable()) -> void:
+	var wrapper := Control.new()
+	wrapper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrapper.set_meta("entry_key", key)
+	order_queue.add_child(wrapper)
+
+	wrapper.add_child(card)
+	wrapper.set_meta("card", card)
+	_ignore_mouse_recursive(card)
+	if setup.is_valid():
+		setup.call()
+
+	card.size = Vector2(CARD_WIDTH, maxf(card.get_combined_minimum_size().y, min_height))
+	card.position = Vector2.ZERO
+	wrapper.size = card.size
+	wrapper.custom_minimum_size = card.size
+
+	var target_y := _queue_height()
+	wrapper.position = Vector2(QUEUE_OFFSCREEN_X, target_y)
+	wrapper.modulate.a = 0.0
+
+	_queue_cards.append(wrapper)
+	_entry_by_key[key] = wrapper
+
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(wrapper, "position:x", 0.0, SLIDE_IN_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(wrapper, "modulate:a", 1.0, SLIDE_IN_TIME)
+	wrapper.set_meta("entry_tween", tw)
+
+	var timer := Timer.new()
+	timer.wait_time = duration
+	timer.one_shot = true
+	timer.autostart = true
+	wrapper.add_child(timer)
+	timer.timeout.connect(func(): _exit_entry(wrapper))
+
+	_reflow_queue()
+
+
+func _exit_entry(wrapper: Control, show_next: bool = true) -> void:
+	if not is_instance_valid(wrapper) or not _queue_cards.has(wrapper):
+		return
+
+	var key: Variant = wrapper.get_meta("entry_key", null)
+	_queue_cards.erase(wrapper)
+	_entry_by_key.erase(key)
+
+	var entry_tw: Tween = wrapper.get_meta("entry_tween", null)
+	if entry_tw and entry_tw.is_valid():
+		entry_tw.kill()
+
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(wrapper, "position:x", QUEUE_OFFSCREEN_X, SLIDE_OUT_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_property(wrapper, "modulate:a", 0.0, SLIDE_OUT_TIME)
+	tw.finished.connect(func():
+		if is_instance_valid(wrapper):
+			wrapper.queue_free()
+	)
+
+	_reflow_queue()
+	if show_next:
+		_show_next_pending()
+
+
+func push_notification(text: String, color: Color = C_TEXT) -> void:
+	_notif_seq += 1
+	var key := "notif_%d" % _notif_seq
+	var card := _build_notification_card(text, color)
+	if _queue_cards.size() >= MAX_QUEUE_VISIBLE:
+		_exit_entry(_queue_cards[0], false)
+	_push_entry(card, key, NOTIF_DISPLAY_TIME, 48.0)
+	_show_next_pending()
+
+
+func _build_notification_card(text: String, color: Color) -> Control:
+	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.07058824, 0.078431375, 0.14901961, 0.9)
+	style.set_border_width_all(2)
+	style.border_color = color
+	style.content_margin_left = 10.0
+	style.content_margin_top = 8.0
+	style.content_margin_right = 10.0
+	style.content_margin_bottom = 8.0
+	panel.add_theme_stylebox_override("panel", style)
+
+	var label := Label.new()
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 16)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color(0.05, 0.06, 0.12, 1))
+	label.add_theme_constant_override("outline_size", 3)
+	panel.add_child(label)
+	return panel
 
 
 func _on_makanan_siap(order: Order) -> void:
 	if order == null:
 		return
-	_flash_board()
-	show_toast("Meja %d — %s siap diantar!" % [order.table_number, order.dish.nama], C_GOOD, 3.0)
+	push_notification("Makanan Meja %d Siap!" % order.table_number, C_GOOD)
+
+
+func _reflow_queue() -> void:
+	if _reflow_tween and _reflow_tween.is_valid():
+		_reflow_tween.kill()
+	_reflow_tween = null
+
+	var valid_cards: Array[Control] = []
+	for card in _queue_cards:
+		if is_instance_valid(card):
+			valid_cards.append(card)
+	if valid_cards.is_empty():
+		return
+
+	_reflow_tween = create_tween()
+	_reflow_tween.set_parallel(true)
+	var y := 0.0
+	for card in valid_cards:
+		_reflow_tween.tween_property(card, "position:y", y, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		y += card.size.y + CARD_GAP
+
+
+func _queue_height() -> float:
+	var h := 0.0
+	for card in _queue_cards:
+		if is_instance_valid(card):
+			h += card.size.y + CARD_GAP
+	return h
+
+
+func _show_next_pending() -> void:
+	while _queue_cards.size() < MAX_QUEUE_VISIBLE and not _pending_ids.is_empty():
+		var id: int = _pending_ids.pop_front()
+		if _ticket_data.has(id) and not _entry_by_key.has(id):
+			_show_ticket(id)
+
+
+func _ignore_mouse_recursive(node: Node) -> void:
+	if node is Control:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for child in node.get_children():
+		_ignore_mouse_recursive(child)
 
 
 func show_interact_prompt(text: String, key := "") -> void:

@@ -1,3 +1,4 @@
+class_name TicketSlot
 extends PanelContainer
 
 const SERVICE_TIME := 60.0
