@@ -114,11 +114,11 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "1. Klik kiri lantai atau objek untuk bergerak (tahan Shift untuk Sprint).
 2. Saat pelanggan meminta tablet, klik Rak Tablet di konter lalu klik Meja tujuan.
-3. Pesanan Nasi Goreng Neon otomatis dimasak Robot Koki (15 detik).
-4. Setelah matang, klik makanan di Konter lalu antar ke Meja yang sesuai!
-5. Setelah pelanggan selesai makan (ikon koin emas), klik Meja untuk ambil bayaran.
-6. Klik Meja kotor untuk dibersihkan (atau beli Robot Pelayan di Toko).
-   * Jaga rata-rata bintang >= 2.5 ★ (3 Bad Day berturut-turut = Game Over)."
+3. Setelah pelanggan memesan, ambil manual tablet dari Meja (kembalikan ke Rak Tablet atau antar ke meja lain).
+4. Pesanan Nasi Goreng Neon dimasak Robot Koki (15 detik). Ambil di Konter lalu antar ke Meja!
+5. Setelah pelanggan selesai makan (ikon koin emas), klik Meja untuk ambil bayaran lalu bersihkan piring kotor.
+6. Beli Robot Pelayan di Toko untuk otomatis mengambil tablet, bayaran, dan membersihkan piring kotor.
+   * Jaga rata-rata bintang >= 2.5 ★ (kuota Warning Day 1 hari; gagal lagi = Game Over)."
 autowrap_mode = 2
 
 [node name="StartButton" type="Button" parent="CenterContainer/Panel/VBox" unique_id=916001008]

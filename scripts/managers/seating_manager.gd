@@ -92,9 +92,18 @@ func spawn_grup_pelanggan(jumlah: int = -1) -> bool:
 
 func _pilih_ukuran_grup() -> int:
 	var roll := randf()
+	var hari := GameManager.hari_sekarang
+	if hari <= 1:
+		return 1 if roll < 0.70 else 2
+	if hari == 2:
+		if roll < 0.50:
+			return 1
+		if roll < 0.88:
+			return 2
+		return 3
 	if roll < 0.40:
 		return 1
-	if roll < 0.80:
+	if roll < 0.78:
 		return 2
 	if roll < 0.92:
 		return 3

@@ -20,7 +20,8 @@ func _ready() -> void:
 
 func tampilkan(ringkasan: Dictionary) -> void:
 	var hari := int(ringkasan.get("hari", GameManager.hari_sekarang))
-	detail_label.text = "Rating harian di bawah 2.5 ★ selama 3 hari berturut-turut.\nBerhenti di Hari %d • Total Bintang: %d ★ • Saldo: Rp %s" % [
+	detail_label.text = "Kuota Warning Day (%d hari) habis — rating harian di bawah 2.5 ★ berturut-turut.\nBerhenti di Hari %d • Total Bintang: %d ★ • Saldo: Rp %s" % [
+		GameManager.MAX_WARNING_DAYS,
 		hari,
 		GameManager.total_bintang,
 		GameHUD.format_rupiah(GameManager.uang),

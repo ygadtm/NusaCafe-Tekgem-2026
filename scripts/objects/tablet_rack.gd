@@ -14,6 +14,10 @@ func _ready() -> void:
 	_update_visual()
 
 
+func get_stand_position() -> Vector2:
+	return stand_point.global_position
+
+
 func diklik(player: Node) -> void:
 	if player and player.has_method("pergi_ke"):
 		player.pergi_ke(stand_point.global_position, func(): _aksi_pemain(player))

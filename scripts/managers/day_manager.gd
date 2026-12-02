@@ -1,6 +1,8 @@
 class_name DayManager
 extends Node
 
+const SPAWN_INTERVAL_PER_HARI: Array[float] = [20.0, 17.5, 15.5, 13.5, 12.0]
+
 @export var durasi_hari: float = 90.0
 @export var target_hari_demo: int = 5
 @export var spawn_timer_path: NodePath
@@ -36,6 +38,14 @@ func _ready() -> void:
 		Events.pelanggan_menyerah.connect(_on_pelanggan_menyerah)
 
 
+func hitung_interval_spawn(hari: int) -> float:
+	var idx := maxi(hari, 1) - 1
+	if idx < SPAWN_INTERVAL_PER_HARI.size():
+		return SPAWN_INTERVAL_PER_HARI[idx]
+	var ekstra_hari := idx - (SPAWN_INTERVAL_PER_HARI.size() - 1)
+	return maxf(8.5, SPAWN_INTERVAL_PER_HARI.back() - float(ekstra_hari) * 1.0)
+
+
 func mulai_hari() -> void:
 	hari_aktif = true
 	menunggu_tutup = false
@@ -50,16 +60,17 @@ func mulai_hari() -> void:
 		_day_timer.start()
 
 	if _spawn_timer:
-		var interval := maxf(6.5, 13.0 - float(GameManager.hari_sekarang) * 1.2)
+		var interval := hitung_interval_spawn(GameManager.hari_sekarang)
 		_spawn_timer.one_shot = false
 		_spawn_timer.wait_time = interval
 		_spawn_timer.start()
 
 	Events.hari_mulai.emit(GameManager.hari_sekarang)
-	Events.hari_progress_berubah.emit(0.0)
+	Events.hari_progress_berubah.emit(1.0)
 
-	# Spawn pelanggan pertama lebih cepat agar tidak menunggu lama
-	get_tree().create_timer(1.5, false).timeout.connect(func():
+	# Hari awal mulai lebih santai namun pelanggan pertama tetap datang cukup cepat
+	var delay_awal := clampf(2.5 - float(GameManager.hari_sekarang - 1) * 0.2, 1.5, 2.5)
+	get_tree().create_timer(delay_awal, false).timeout.connect(func():
 		if hari_aktif and not menunggu_tutup and _seating_manager:
 			_seating_manager.spawn_grup_pelanggan()
 	)
@@ -69,10 +80,10 @@ func _process(_delta: float) -> void:
 	if not hari_aktif:
 		return
 	if _day_timer and not _day_timer.is_stopped():
-		var elapsed := durasi_hari - _day_timer.time_left
-		Events.hari_progress_berubah.emit(clampf(elapsed / maxf(durasi_hari, 1.0), 0.0, 1.0))
+		var remaining := clampf(_day_timer.time_left / maxf(durasi_hari, 1.0), 0.0, 1.0)
+		Events.hari_progress_berubah.emit(remaining)
 	elif menunggu_tutup:
-		Events.hari_progress_berubah.emit(1.0)
+		Events.hari_progress_berubah.emit(0.0)
 		if _seating_manager and _seating_manager.jumlah_pelanggan_aktif() == 0:
 			_akhiri_hari()
 

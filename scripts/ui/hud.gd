@@ -2,7 +2,6 @@ class_name GameHUD
 extends CanvasLayer
 
 const MAX_QUEUE_VISIBLE := 3
-const MAX_BAD_DAYS := 3
 const C_TEXT := Color("e8f7ff")
 const C_GOOD := Color("5dff9a")
 const C_WARN := Color("ff5d7a")
@@ -39,7 +38,7 @@ func _ready() -> void:
 	set_money(GameManager.uang)
 	set_day(GameManager.hari_sekarang)
 	set_bad_days(GameManager.bad_days)
-	set_day_progress(0.0)
+	set_day_progress(1.0)
 	set_board([])
 	_update_prompt_benda(null)
 
@@ -67,7 +66,7 @@ func _update_prompt_benda(membawa: Variant) -> void:
 	if membawa == null:
 		show_interact_prompt("Tangan Kosong — Klik Rak Tablet / Konter / Meja")
 	elif membawa is String and membawa == "tablet":
-		show_interact_prompt("Membawa: Tablet — Klik Meja yang menunggu tablet")
+		show_interact_prompt("Membawa: Tablet — Klik Meja menunggu atau kembalikan ke Rak Tablet")
 	elif membawa is Order:
 		var ord: Order = membawa
 		show_interact_prompt("Membawa: %s (Meja %d) — Klik Meja %d" % [ord.dish.nama, ord.table_number, ord.table_number])
@@ -86,7 +85,7 @@ func set_bad_days(count: int) -> void:
 		status_label.text = "NORMAL DAY"
 		status_label.add_theme_color_override("font_color", C_GOOD)
 	else:
-		status_label.text = "WARNING DAY %d/%d" % [count, MAX_BAD_DAYS]
+		status_label.text = "WARNING DAY %d/%d" % [mini(count, GameManager.MAX_WARNING_DAYS), GameManager.MAX_WARNING_DAYS]
 		status_label.add_theme_color_override("font_color", C_WARN)
 
 

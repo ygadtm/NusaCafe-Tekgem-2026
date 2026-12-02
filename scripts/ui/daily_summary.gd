@@ -39,7 +39,7 @@ func tampilkan(ringkasan: Dictionary) -> void:
 		status_label.text = "Status Kafe: NORMAL DAY (Rating >= 2.5 ★)"
 		status_label.add_theme_color_override("font_color", Color("5dff9a"))
 	else:
-		status_label.text = "WARNING DAY %d/%d — Rating di bawah 2.5 ★!" % [bad, GameManager.MAX_BAD_DAYS]
+		status_label.text = "WARNING DAY %d/%d — Rating di bawah 2.5 ★! (Kesempatan terakhir!)" % [mini(bad, GameManager.MAX_WARNING_DAYS), GameManager.MAX_WARNING_DAYS]
 		status_label.add_theme_color_override("font_color", Color("ff5d7a"))
 
 	visible = true

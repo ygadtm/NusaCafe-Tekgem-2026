@@ -1,7 +1,8 @@
 extends Node
 
 const SAVE_PATH := "user://savegame.cfg"
-const MAX_BAD_DAYS := 3
+const MAX_WARNING_DAYS := 1
+const MAX_BAD_DAYS := MAX_WARNING_DAYS + 1
 
 var menu: Array[Dish] = []
 var resep_terbuka: Array[Dish] = []

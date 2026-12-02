@@ -36,6 +36,7 @@ var kapasitas: int = 0
 var pelanggan_aktif: Array = []
 var _pelanggan_tiba: int = 0
 var tablet_terpasang: bool = false
+var tablet_siap_diambil: bool = false
 var pesanan_aktif: Order = null
 var sisa_waktu: float = 0.0
 var _sub_timer: float = 0.0
@@ -114,6 +115,7 @@ func _reset_visual() -> void:
 	if holo_anim:
 		holo_anim.visible = false
 		holo_anim.stop()
+		holo_anim.modulate = Color(1, 1, 1, 1)
 	if request_bub:
 		request_bub.visible = false
 		request_bub.stop()
@@ -159,6 +161,10 @@ func _process(delta: float) -> void:
 			if _sub_timer <= 0.0:
 				_selesai_makan()
 
+	if tablet_siap_diambil and holo_anim and holo_anim.visible:
+		var pulse := 0.65 + 0.35 * sin(float(Time.get_ticks_msec()) * 0.008)
+		holo_anim.modulate = Color(1.0, 0.92, 0.5, pulse)
+
 
 func _update_jam_holo(rasio: float) -> void:
 	var frame_idx := 0
@@ -196,8 +202,15 @@ func _aksi_pemain(player: Node) -> void:
 					_sajikan_makanan(carried)
 				else:
 					Events.toast_tampil.emit("Pesanan ini untuk Meja %d!" % carried.table_number, Color("ff9a3d"))
-			else:
+			elif player.membawa == null and tablet_siap_diambil:
+				_ambil_tablet_oleh_pemain(player)
+			elif player.membawa == null:
 				Events.toast_tampil.emit("Ambil makanan siap saji di Konter!", Color("ffd94d"))
+			else:
+				Events.toast_tampil.emit("Taruh tablet di Rak Tablet atau Meja menunggu terlebih dahulu!", Color("ffd94d"))
+		State.MAKAN:
+			if player.membawa == null and tablet_siap_diambil:
+				_ambil_tablet_oleh_pemain(player)
 		State.SIAP_BAYAR:
 			if player.membawa == null:
 				_ambil_bayaran()
@@ -205,7 +218,10 @@ func _aksi_pemain(player: Node) -> void:
 				Events.toast_tampil.emit("Kosongkan tangan untuk mengambil bayaran!", Color("ffd94d"))
 		State.KOTOR:
 			if player.membawa == null:
-				_bersihkan_meja()
+				if tablet_siap_diambil:
+					_ambil_tablet_oleh_pemain(player)
+				else:
+					_bersihkan_meja()
 			else:
 				Events.toast_tampil.emit("Kosongkan tangan untuk membersihkan meja!", Color("ffd94d"))
 
@@ -216,6 +232,7 @@ func reservasi_dan_dudukkan(grup_pelanggan: Array) -> void:
 	pelanggan_aktif = grup_pelanggan.duplicate()
 	_pelanggan_tiba = 0
 	tablet_terpasang = false
+	tablet_siap_diambil = false
 	pesanan_aktif = null
 	diklaim_robot = false
 	tagihan_akhir = 0
@@ -253,6 +270,7 @@ func konfirmasi_duduk(customer: Node, seat_idx: int) -> void:
 
 func _terima_tablet() -> void:
 	tablet_terpasang = true
+	tablet_siap_diambil = false
 	if request_bub:
 		request_bub.visible = false
 		request_bub.stop()
@@ -262,6 +280,7 @@ func _terima_tablet() -> void:
 		tablet_spot.visible = true
 	if holo_anim:
 		holo_anim.visible = true
+		holo_anim.modulate = Color(1, 1, 1, 1)
 		holo_anim.play("default")
 
 	Events.tablet_diantar.emit(self)
@@ -289,16 +308,19 @@ func _kirim_pesanan_otomatis() -> void:
 	if _order_bar:
 		_order_bar.value = 1.0
 		_order_bar.visible = true
-	if holo_anim:
-		holo_anim.visible = false
-		holo_anim.stop()
+	# Pelanggan selesai memesan: tablet tetap di meja dan perlu diambil manual oleh pemain atau robot.
+	tablet_siap_diambil = true
 	if tablet_spot:
-		tablet_spot.visible = false
-	# Pelanggan selesai memesan: tablet langsung diambil kembali.
-	_kembalikan_tablet_ke_pemain(get_tree().get_first_node_in_group("player"))
+		tablet_spot.visible = true
+	if holo_anim:
+		holo_anim.visible = true
+		holo_anim.stop()
+		holo_anim.frame = 0
+		holo_anim.modulate = Color(1.0, 0.92, 0.5, 1.0)
 	_update_jam_holo(1.0)
 
 	Events.pesanan_dibuat.emit(order)
+	Events.tablet_siap_diambil.emit(self)
 
 
 func _sajikan_makanan(order: Order) -> void:
@@ -344,6 +366,39 @@ func _selesai_makan() -> void:
 		if is_instance_valid(p):
 			p.tampilkan_siap_bayar(true)
 	AudioManager.play_sfx("done_eating")
+	Events.meja_siap_bayar.emit(self)
+
+
+func _ambil_tablet_meja() -> bool:
+	if not tablet_terpasang or not tablet_siap_diambil:
+		return false
+	tablet_terpasang = false
+	tablet_siap_diambil = false
+	if tablet_spot:
+		tablet_spot.visible = false
+	if holo_anim:
+		holo_anim.visible = false
+		holo_anim.stop()
+		holo_anim.modulate = Color(1, 1, 1, 1)
+	AudioManager.play_sfx("tablet_pickup")
+	Events.tablet_diambil.emit(self)
+	return true
+
+
+func _ambil_tablet_oleh_pemain(player: Node) -> void:
+	if _ambil_tablet_meja():
+		player.ambil_benda("tablet")
+
+
+func ambil_tablet_oleh_robot() -> bool:
+	return _ambil_tablet_meja()
+
+
+func ambil_bayaran_oleh_robot() -> bool:
+	if state != State.SIAP_BAYAR:
+		return false
+	_ambil_bayaran()
+	return true
 
 
 func _ambil_bayaran() -> void:
@@ -359,12 +414,12 @@ func _ambil_bayaran() -> void:
 
 	if _pay_icon:
 		_pay_icon.visible = false
-	if tablet_spot:
-		tablet_spot.visible = false
-	if holo_anim:
-		holo_anim.visible = false
-		holo_anim.stop()
-
+	if not tablet_siap_diambil:
+		if tablet_spot:
+			tablet_spot.visible = false
+		if holo_anim:
+			holo_anim.visible = false
+			holo_anim.stop()
 	var piring_list := plates_container.get_children()
 	for i in range(mini(pelanggan_aktif.size(), piring_list.size())):
 		piring_list[i].visible = true
@@ -385,7 +440,11 @@ func _ambil_bayaran() -> void:
 func _bersihkan_meja() -> void:
 	if state != State.KOTOR:
 		return
+	var ada_tablet := tablet_terpasang
+	tablet_siap_diambil = false
 	_kembalikan_tablet_ke_rak()
+	if ada_tablet:
+		Events.tablet_diambil.emit(self)
 	state = State.KOSONG
 	diklaim_robot = false
 	_reset_visual()
@@ -408,7 +467,11 @@ func _pelanggan_menyerah() -> void:
 			order_mgr.batalkan_pesanan(pesanan_aktif)
 		pesanan_aktif = null
 
+	var ada_tablet := tablet_terpasang
+	tablet_siap_diambil = false
 	_kembalikan_tablet_ke_rak()
+	if ada_tablet:
+		Events.tablet_diambil.emit(self)
 	for p in pelanggan_aktif:
 		if is_instance_valid(p):
 			p.menyerah()
@@ -418,20 +481,6 @@ func _pelanggan_menyerah() -> void:
 	diklaim_robot = false
 	_reset_visual()
 	Events.meja_bersih.emit(self)
-
-
-func _kembalikan_tablet_ke_pemain(player: Node) -> void:
-	if not tablet_terpasang:
-		return
-	tablet_terpasang = false
-	if player and is_instance_valid(player) and player.membawa == null and player.has_method("ambil_benda"):
-		player.ambil_benda("tablet")
-		AudioManager.play_sfx("tablet_pickup")
-	else:
-		# Tangan pemain penuh / tidak ada pemain: kembalikan ke rak.
-		var rack := get_tree().get_first_node_in_group("tablet_rack")
-		if rack and rack.has_method("kembalikan_tablet"):
-			rack.kembalikan_tablet()
 
 
 func _kembalikan_tablet_ke_rak() -> void:

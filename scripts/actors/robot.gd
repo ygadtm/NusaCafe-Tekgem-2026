@@ -1,11 +1,13 @@
 class_name Robot
 extends CharacterBody2D
 
-enum State { IDLE, MOVING_TO_TABLE, CLEANING, RETURNING_HOME }
+enum State { IDLE, MOVING_TO_TABLE, WORKING, RETURNING_TABLET, RETURNING_HOME }
 
 const SPEED := 70.0
 const CLEAN_DURATION := 2.0
+const PICKUP_DURATION := 0.5
 const ARRIVAL_DIST := 14.0
+const TABLET_SHEET := preload("res://assets/items/Tablet.png")
 
 @onready var anim: AnimatedSprite2D = $Anim
 @onready var nav_agent: NavigationAgent2D = $NavAgent
@@ -15,16 +17,26 @@ var task_board: Node = null
 var home_position: Vector2 = Vector2(960, 290)
 var state: State = State.IDLE
 var target_table: Table = null
-var _clean_timer: float = 0.0
+var current_task_type: int = -1
+var _work_timer: float = 0.0
 var _dir_name: String = "front"
 var _stuck_timer: float = 0.0
 
 
 func _ready() -> void:
 	if held_item:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = TABLET_SHEET
+		atlas.region = Rect2(64, 0, 32, 48)
+		held_item.texture = atlas
+		held_item.scale = Vector2(0.75, 0.75)
 		held_item.visible = false
-	if not Events.meja_kotor.is_connected(_on_meja_kotor):
-		Events.meja_kotor.connect(_on_meja_kotor)
+	if not Events.tablet_siap_diambil.is_connected(_on_tugas_baru):
+		Events.tablet_siap_diambil.connect(_on_tugas_baru)
+	if not Events.meja_siap_bayar.is_connected(_on_tugas_baru):
+		Events.meja_siap_bayar.connect(_on_tugas_baru)
+	if not Events.meja_kotor.is_connected(_on_tugas_baru):
+		Events.meja_kotor.connect(_on_tugas_baru)
 	_play_anim("idle")
 	call_deferred("_cek_tugas_berikutnya")
 
@@ -35,19 +47,20 @@ func setup(board: Node, home_pos: Vector2) -> void:
 	global_position = home_pos
 
 
-func _on_meja_kotor(_table: Node) -> void:
+func _on_tugas_baru(_table: Node) -> void:
 	if state == State.IDLE or state == State.RETURNING_HOME:
 		_cek_tugas_berikutnya()
 
 
 func _cek_tugas_berikutnya() -> void:
-	if state == State.CLEANING or state == State.MOVING_TO_TABLE:
+	if state == State.WORKING or state == State.MOVING_TO_TABLE or state == State.RETURNING_TABLET:
 		return
 	if task_board == null or not task_board.has_method("claim_next_task"):
 		return
-	var next_table: Table = task_board.claim_next_task(self)
-	if next_table:
-		target_table = next_table
+	var next_task: Dictionary = task_board.claim_next_task(self)
+	if not next_task.is_empty():
+		target_table = next_task["table"]
+		current_task_type = int(next_task["type"])
 		state = State.MOVING_TO_TABLE
 		_stuck_timer = 0.0
 		if nav_agent:
@@ -62,31 +75,66 @@ func _cek_tugas_berikutnya() -> void:
 		_play_anim("idle")
 
 
+func _is_current_task_valid() -> bool:
+	if target_table == null or not is_instance_valid(target_table):
+		return false
+	match current_task_type:
+		TaskBoard.TaskType.AMBIL_TABLET:
+			return target_table.tablet_terpasang and target_table.tablet_siap_diambil
+		TaskBoard.TaskType.AMBIL_UANG:
+			return target_table.state == Table.State.SIAP_BAYAR
+		TaskBoard.TaskType.BERSIHKAN_MEJA:
+			return target_table.state == Table.State.KOTOR
+	return false
+
+
+func _batal_tugas() -> void:
+	if task_board and task_board.has_method("release_task"):
+		task_board.release_task(self)
+	target_table = null
+	current_task_type = -1
+	state = State.IDLE
+
+
 func _physics_process(delta: float) -> void:
 	match state:
 		State.IDLE:
 			velocity = Vector2.ZERO
 			_play_anim("idle")
 		State.MOVING_TO_TABLE:
-			if target_table == null or not is_instance_valid(target_table) or target_table.state != Table.State.KOTOR:
-				target_table = null
-				state = State.IDLE
+			if not _is_current_task_valid():
+				_batal_tugas()
 				_cek_tugas_berikutnya()
 				return
 			var dest := target_table.get_stand_position()
 			if _move_toward(dest, delta):
-				state = State.CLEANING
-				_clean_timer = CLEAN_DURATION
+				state = State.WORKING
+				_work_timer = CLEAN_DURATION if current_task_type == TaskBoard.TaskType.BERSIHKAN_MEJA else PICKUP_DURATION
 				velocity = Vector2.ZERO
 				_play_anim("clean")
-		State.CLEANING:
+		State.WORKING:
+			if not _is_current_task_valid():
+				_batal_tugas()
+				_cek_tugas_berikutnya()
+				return
 			velocity = Vector2.ZERO
 			_play_anim("clean")
-			_clean_timer -= delta
-			if _clean_timer <= 0.0:
-				if target_table and is_instance_valid(target_table):
-					target_table.bersihkan_oleh_robot()
-				target_table = null
+			_work_timer -= delta
+			if _work_timer <= 0.0:
+				_selesaikan_tugas_di_meja()
+		State.RETURNING_TABLET:
+			var rack := get_tree().get_first_node_in_group("tablet_rack") as TabletRack
+			if rack == null or not is_instance_valid(rack):
+				if held_item:
+					held_item.visible = false
+				state = State.IDLE
+				_cek_tugas_berikutnya()
+				return
+			if _move_toward(rack.get_stand_position(), delta):
+				rack.kembalikan_tablet()
+				AudioManager.play_sfx("dish_dropoff")
+				if held_item:
+					held_item.visible = false
 				state = State.IDLE
 				_cek_tugas_berikutnya()
 		State.RETURNING_HOME:
@@ -94,6 +142,36 @@ func _physics_process(delta: float) -> void:
 				state = State.IDLE
 				velocity = Vector2.ZERO
 				_play_anim("idle")
+
+
+func _selesaikan_tugas_di_meja() -> void:
+	var tbl := target_table
+	var ttype := current_task_type
+	if task_board and task_board.has_method("release_task"):
+		task_board.release_task(self)
+	target_table = null
+	current_task_type = -1
+
+	if tbl != null and is_instance_valid(tbl):
+		match ttype:
+			TaskBoard.TaskType.AMBIL_TABLET:
+				if tbl.ambil_tablet_oleh_robot():
+					var rack := get_tree().get_first_node_in_group("tablet_rack") as TabletRack
+					if rack:
+						if held_item:
+							held_item.visible = true
+						state = State.RETURNING_TABLET
+						_stuck_timer = 0.0
+						if nav_agent:
+							nav_agent.target_position = rack.get_stand_position()
+						return
+			TaskBoard.TaskType.AMBIL_UANG:
+				tbl.ambil_bayaran_oleh_robot()
+			TaskBoard.TaskType.BERSIHKAN_MEJA:
+				tbl.bersihkan_oleh_robot()
+
+	state = State.IDLE
+	_cek_tugas_berikutnya()
 
 
 func _move_toward(dest: Vector2, delta: float) -> bool:
