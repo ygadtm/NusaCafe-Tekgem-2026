@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dyin05ercnk1y"]
 
 [ext_resource type="Texture2D" uid="uid://cki37yev7dxcc" path="res://assets/items/Tablet.png" id="1_kex7e"]
-[ext_resource type="Script" path="res://scripts/objects/tablet_rack.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://bo7i42h27ptgh" path="res://scripts/objects/tablet_rack.gd" id="2_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1mtyb"]
 atlas = ExtResource("1_kex7e")
@@ -51,7 +51,7 @@ scale = Vector2(1.21875, 1.1875)
 sprite_frames = SubResource("SpriteFrames_h1kgk")
 
 [node name="StandPoint" type="Marker2D" parent="." unique_id=570803511]
-position = Vector2(0, 82)
+position = Vector2(0, 57)
 
 [node name="ClickArea" type="Area2D" parent="." unique_id=1745753618]
 collision_layer = 8
