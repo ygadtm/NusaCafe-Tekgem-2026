@@ -18,3 +18,4 @@ tekstur_sajian = ExtResource("2_tex")
 jumlah_frame = 6
 frame_makan_maks = 3
 frame_kotor = 4
+is_minuman = true

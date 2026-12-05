@@ -118,14 +118,14 @@ bbcode_enabled = true
 text = "[b]Tujuan:[/b] Capai target pendapatan setiap hari. Satu-satunya cara kalah adalah gagal target 2x seumur run.
 
 [ul]
-[li]Klik kiri lantai atau objek untuk bergerak. Tahan [b]Shift[/b] untuk Sprint.[/li]
-[li]Saat pelanggan minta tablet, ambil di [b]Rak Tablet[/b] lalu klik [b]Meja[/b] tujuan.[/li]
-[li]Setelah memesan, ambil tablet dari meja dan kembalikan ke rak (atau antar ke meja lain).[/li]
-[li]Pesanan dimasak Robot Koki. Ambil di [b]Konter[/b] lalu antar ke Meja.[/li]
-[li]Setelah pelanggan selesai makan (ikon koin emas), klik Meja untuk ambil bayaran lalu bersihkan piring.[/li]
-[li]Bintang memengaruhi bayaran: 5★ +20%, 3★ normal, 1★ -20%. Terlambat -15%.[/li]
-[li]Gagal target = [color=#ff5d7a]WARNING DAY[/color] (nyawa kedua). Hari bagus tidak menghapus warning. Gagal lagi = Game Over.[/li]
-[li]Di antara hari: Ringkasan -> [b]LANJUT[/b] -> Shop. Beli upgrade, lalu tekan [b]MULAI HARI[/b] berikutnya.[/li]
+Klik kiri lantai atau objek untuk bergerak. Tahan [b]Shift[/b] untuk Sprint.
+Saat pelanggan minta tablet, ambil di [b]Rak Tablet[/b] lalu klik [b]Meja[/b] tujuan.
+Setelah memesan, ambil tablet dari meja dan kembalikan ke rak (atau antar ke meja lain).
+Pesanan dimasak Robot Koki. Ambil di [b]Konter[/b] lalu antar ke Meja.
+Setelah pelanggan selesai makan (ikon koin emas), klik Meja untuk ambil bayaran lalu bersihkan piring.
+Bintang memengaruhi bayaran: 5★ +20%, 3★ normal, 1★ -20%. Terlambat -15%.
+Gagal target = [color=#ff5d7a]WARNING DAY[/color] (nyawa kedua). Hari bagus tidak menghapus warning. Gagal lagi = Game Over.
+Di antara hari: Ringkasan -> [b]LANJUT[/b] -> Shop. Beli upgrade, lalu tekan [b]MULAI HARI[/b] berikutnya.
 [/ul]"
 fit_content = true
 scroll_active = false

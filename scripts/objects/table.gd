@@ -14,7 +14,7 @@ enum State {
 
 const MENU_READ_TIME := 2.5
 const EAT_DURATION := 6.0
-const ORDER_GRACE_TIME := -15.0
+const ORDER_GRACE_TIME := 0.0
 const PAY_ICON_TEX := preload("res://assets/ui/pay_icon.png")
 const PIXEL_FONT := preload("res://assets/fonts/HS_LunaObscura.otf")
 
@@ -52,11 +52,19 @@ var diklaim_robot: bool = false
 var _pay_icon: Sprite2D
 var _table_badge: Label
 var _order_label: Label
+var _order_bar_default_top: float = 20.0
+var _order_bar_default_bottom: float = 29.0
 
 
 func _ready() -> void:
 	add_to_group("tables")
 	kapasitas = seats_container.get_child_count()
+	if _order_bar:
+		_order_bar_default_top = _order_bar.offset_top
+		_order_bar_default_bottom = _order_bar.offset_bottom
+		_order_bar.z_index = 10
+	if request_bub:
+		request_bub.z_index = 10
 	_setup_visual_helpers()
 	_reset_visual()
 
@@ -67,7 +75,7 @@ func _setup_visual_helpers() -> void:
 	_pay_icon.texture = PAY_ICON_TEX
 	_pay_icon.position = Vector2(160, 44)
 	_pay_icon.scale = Vector2(1.25, 1.25)
-	_pay_icon.z_index = 4
+	_pay_icon.z_index = 10
 	_pay_icon.visible = false
 	add_child(_pay_icon)
 
@@ -90,7 +98,7 @@ func _setup_visual_helpers() -> void:
 	_order_label.position = Vector2(80, 8)
 	_order_label.size = Vector2(160, 16)
 	_order_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_order_label.z_index = 4
+	_order_label.z_index = 10
 	_order_label.visible = false
 	_order_label.add_theme_font_override("font", PIXEL_FONT)
 	_order_label.add_theme_font_size_override("font_size", 10)
@@ -114,6 +122,25 @@ func get_stand_position(from_pos: Vector2 = Vector2.INF) -> Vector2:
 	return stand_point.global_position if d1 <= d2 else stand_point_2.global_position
 
 
+func get_seat_entry_position(seat: Node2D) -> Vector2:
+	if seat == null:
+		return get_stand_position()
+	var is_left := seat.global_position.x < get_stand_position().x
+	var entry_x := global_position.x + (104.0 if is_left else 216.0)
+	return Vector2(entry_x, seat.global_position.y)
+
+
+func _update_order_bar_color(rasio: float) -> void:
+	if _order_bar == null:
+		return
+	if rasio < 0.25:
+		_order_bar.modulate = Color("ff5d7a")
+	elif rasio < 0.50:
+		_order_bar.modulate = Color("ffd94d")
+	else:
+		_order_bar.modulate = Color.WHITE
+
+
 func _reset_visual() -> void:
 	if dirty_icon:
 		dirty_icon.visible = false
@@ -135,6 +162,7 @@ func _reset_visual() -> void:
 		_order_label.visible = false
 	if _order_bar:
 		_order_bar.visible = false
+		_order_bar.modulate = Color.WHITE
 	if plates_container:
 		plates_container.visible = true
 		for piring in plates_container.get_children():
@@ -145,7 +173,11 @@ func _process(delta: float) -> void:
 	match state:
 		State.MENUNGGU_TABLET:
 			sisa_waktu -= delta
-			_update_jam_holo(sisa_waktu / maxf(waktu_sabar_maks, 1.0))
+			var ratio := clampf(sisa_waktu / maxf(waktu_sabar_maks, 1.0), 0.0, 1.0)
+			_update_jam_holo(ratio)
+			if _order_bar:
+				_order_bar.value = ratio
+				_update_order_bar_color(ratio)
 			if sisa_waktu <= 0.0:
 				_pelanggan_menyerah()
 		State.MEMILIH_MENU:
@@ -154,10 +186,11 @@ func _process(delta: float) -> void:
 				_kirim_pesanan_otomatis()
 		State.MENUNGGU_MAKANAN:
 			if pesanan_aktif != null:
-				var ratio := maxf(pesanan_aktif.time_left, 0.0) / Order.SERVICE_TIME
+				var ratio := clampf(maxf(pesanan_aktif.time_left, 0.0) / Order.SERVICE_TIME, 0.0, 1.0)
 				_update_jam_holo(ratio)
 				if _order_bar:
-					_order_bar.value = clampf(ratio, 0.0, 1.0)
+					_order_bar.value = ratio
+					_update_order_bar_color(ratio)
 		State.MAKAN:
 			_sub_timer -= delta
 			var max_eat := _dish_aktif.frame_makan_maks if _dish_aktif else 2
@@ -265,7 +298,7 @@ func reservasi_dan_dudukkan(grup_pelanggan: Array) -> void:
 		var cust = pelanggan_aktif[i]
 		if cust and cust.has_method("jalan_ke_kursi"):
 			var seat_idx := kursi_asli.find(seat)
-			cust.jalan_ke_kursi(get_stand_position(seat.global_position), seat.global_position, self, seat_idx)
+			cust.jalan_ke_kursi(get_seat_entry_position(seat), seat.global_position, self, seat_idx)
 
 
 func _cari_piring_untuk_kursi(seat: Node2D, dipakai: Array[Sprite2D]) -> Sprite2D:
@@ -313,11 +346,20 @@ func konfirmasi_duduk(customer: Node, seat_idx: int) -> void:
 		if holo_clock:
 			holo_clock.visible = false
 			_update_jam_holo(1.0)
+		if _order_bar:
+			_order_bar.offset_top = 4.0
+			_order_bar.offset_bottom = 13.0
+			_order_bar.value = 1.0
+			_order_bar.modulate = Color.WHITE
+			_order_bar.visible = true
 
 
 func _terima_tablet() -> void:
 	tablet_terpasang = true
 	tablet_siap_diambil = false
+	if _order_bar:
+		_order_bar.visible = false
+		_order_bar.modulate = Color.WHITE
 	if request_bub:
 		request_bub.visible = false
 		request_bub.stop()
@@ -353,7 +395,10 @@ func _kirim_pesanan_otomatis() -> void:
 		_order_label.text = dish.nama
 		_order_label.visible = true
 	if _order_bar:
+		_order_bar.offset_top = _order_bar_default_top
+		_order_bar.offset_bottom = _order_bar_default_bottom
 		_order_bar.value = 1.0
+		_order_bar.modulate = Color.WHITE
 		_order_bar.visible = true
 	# Pelanggan selesai memesan: tablet tetap di meja dan perlu diambil manual oleh pemain atau robot.
 	tablet_siap_diambil = true
@@ -390,6 +435,7 @@ func _sajikan_makanan(order: Order) -> void:
 		_order_label.visible = false
 	if _order_bar:
 		_order_bar.visible = false
+		_order_bar.modulate = Color.WHITE
 	if holo_clock:
 		holo_clock.visible = false
 	if request_bub:

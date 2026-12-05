@@ -2,6 +2,7 @@ class_name KitchenWindow
 extends Node2D
 
 const MAX_SLOTS := 3
+const DRINK_SFX_INTERVAL := 3.5
 
 @onready var chefbot: AnimatedSprite2D = $chefbot
 @onready var progress_container: Node2D = $progresbar
@@ -11,6 +12,7 @@ const MAX_SLOTS := 3
 var _bars: Array[ProgressBar] = []
 var _active_slots: Array = [null, null, null]
 var _pending_queue: Array[Order] = []
+var _drink_sfx_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -43,6 +45,9 @@ func _mulai_di_slot(slot_idx: int, order: Order) -> void:
 	if slot_idx < _bars.size():
 		_bars[slot_idx].value = 0.0
 		_bars[slot_idx].visible = true
+	if order.dish and order.dish.is_minuman:
+		AudioManager.play_sfx("make_drink", 0.04, -2.0)
+		_drink_sfx_timer = DRINK_SFX_INTERVAL
 	_update_cooking_visuals()
 
 
@@ -60,16 +65,27 @@ func batalkan_pesanan(order: Order) -> void:
 
 
 func _process(delta: float) -> void:
+	var buat_minuman := false
 	for i in range(MAX_SLOTS):
 		var ord: Order = _active_slots[i]
 		if ord == null:
 			continue
+		if ord.dish and ord.dish.is_minuman:
+			buat_minuman = true
 		ord.cook_time_elapsed += delta
 		var ratio := clampf(ord.cook_time_elapsed / maxf(ord.cook_time_total, 0.1), 0.0, 1.0)
 		if i < _bars.size():
 			_bars[i].value = ratio
 		if ord.cook_time_elapsed >= ord.cook_time_total:
 			_selesaikan_slot(i, true)
+
+	if buat_minuman:
+		_drink_sfx_timer -= delta
+		if _drink_sfx_timer <= 0.0:
+			AudioManager.play_sfx("make_drink", 0.05, -4.0)
+			_drink_sfx_timer = DRINK_SFX_INTERVAL
+	else:
+		_drink_sfx_timer = 0.0
 
 
 func _selesaikan_slot(slot_idx: int, emit_ready: bool) -> void:

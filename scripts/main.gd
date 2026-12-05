@@ -41,13 +41,13 @@ func _bake_navigation_mesh() -> void:
 	var poly := NavigationPolygon.new()
 	poly.agent_radius = 10.0
 
-	# Batas luar lantai yang dapat dilewati + celah pintu masuk
+	# Batas luar lantai yang dapat dilewati + celah pintu masuk (DoorPoint ~ x=330, y=131)
 	var outer := PackedVector2Array([
 		Vector2(24, 174),
-		Vector2(166, 174),
-		Vector2(166, 132),
-		Vector2(220, 132),
-		Vector2(220, 174),
+		Vector2(296, 174),
+		Vector2(296, 120),
+		Vector2(364, 120),
+		Vector2(364, 174),
 		Vector2(1128, 174),
 		Vector2(1128, 632),
 		Vector2(24, 632),
@@ -61,16 +61,16 @@ func _bake_navigation_mesh() -> void:
 		Vector2(440, 266),
 	]))
 
-	# Lubang halangan semua Meja (meja tile local: 128..192, 48..112)
+	# Lubang halangan semua Meja (memberi ruang StandPoint atas & bawah serta sisi kursi)
 	for node in get_tree().get_nodes_in_group("tables"):
 		if node is Table:
 			var tbl := node as Table
 			var p: Vector2 = tbl.global_position
 			source_geom.add_obstruction_outline(PackedVector2Array([
-				p + Vector2(120, 40),
-				p + Vector2(200, 40),
-				p + Vector2(200, 120),
-				p + Vector2(120, 120),
+				p + Vector2(120, 44),
+				p + Vector2(200, 44),
+				p + Vector2(200, 116),
+				p + Vector2(120, 116),
 			]))
 
 	NavigationServer2D.bake_from_source_geometry_data(poly, source_geom)

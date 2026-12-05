@@ -31,6 +31,15 @@ const SFX_PATHS := {
 		"res://assets/audio/sfx/sfx_deliver_food_1_snd.mp3",
 		"res://assets/audio/sfx/sfx_deliver_food_2_snd.mp3",
 	],
+	"make_drink": [
+		"res://assets/audio/sfx/sfx_get_drinks_1_snd.mp3",
+		"res://assets/audio/sfx/sfx_get_drinks_2_snd.mp3",
+		"res://assets/audio/sfx/sfx_get_drinks_3_snd.mp3",
+	],
+	"deliver_drink": [
+		"res://assets/audio/sfx/sfx_dropoff_drinks_1_snd.mp3",
+		"res://assets/audio/sfx/sfx_dropoff_drinks_2_snd.mp3",
+	],
 	"done_eating": [
 		"res://assets/audio/sfx/sfx_done_eating_1_snd.mp3",
 		"res://assets/audio/sfx/sfx_done_eating_2_snd.mp3",
@@ -48,7 +57,7 @@ const SFX_PATHS := {
 	],
 	"upgrade_buy": ["res://assets/audio/sfx/sfx_build_rest.mp3"],
 	"day_start": ["res://assets/audio/sfx/sfx_diner.mp3"],
-	"day_end": ["res://assets/audio/sfx/sfx_goddess_appear.mp3"],
+	"day_end": ["res://assets/audio/sfx/sfx_success_menu.wav"],
 	"demo_win": ["res://assets/audio/sfx/sfx_goddess.mp3"],
 	"ui_hover": [
 		"res://assets/audio/sfx/sfx_rollover_1.mp3",
@@ -125,7 +134,12 @@ func _connect_game_events() -> void:
 	Events.tablet_diantar.connect(func(_t): play_sfx("tablet_drop"))
 	Events.pesanan_dibuat.connect(func(_o): play_sfx("order_placed"))
 	Events.makanan_siap.connect(func(_o): play_sfx("food_ready"))
-	Events.makanan_diantar.connect(func(_o): play_sfx("deliver_food"))
+	Events.makanan_diantar.connect(func(order):
+		if order != null and order.dish != null and order.dish.is_minuman:
+			play_sfx("deliver_drink")
+		else:
+			play_sfx("deliver_food")
+	)
 	Events.bintang_diterima.connect(func(bintang: int, _bayaran: int, _terlambat: bool):
 		play_sfx("collect_pay")
 		play_sfx("gain_star" if bintang >= 3 else "lose_star")
@@ -133,8 +147,9 @@ func _connect_game_events() -> void:
 	Events.pelanggan_menyerah.connect(func(_c): play_sfx("lose_star"))
 	Events.meja_bersih.connect(func(_t): play_sfx("clear_dishes"))
 	Events.upgrade_dibeli.connect(func(_u): play_sfx("upgrade_buy"))
+	Events.resep_dibuka.connect(func(_d): play_sfx("upgrade_buy"))
 	Events.hari_mulai.connect(func(_h): play_sfx("day_start"))
-	Events.hari_selesai.connect(func(_r): play_sfx("day_end"))
+	Events.hari_selesai.connect(func(_r): play_sfx("day_end", 0.0))
 	Events.demo_selesai.connect(func(): play_sfx("demo_win"))
 	Events.game_over.connect(func(): play_sfx("lose_star"))
 

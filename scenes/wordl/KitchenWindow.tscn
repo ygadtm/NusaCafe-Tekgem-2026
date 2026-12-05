@@ -139,6 +139,7 @@ frame = 1
 frame_progress = 0.7940388
 
 [node name="progresbar" type="Node2D" parent="." unique_id=1412104748]
+z_index = 10
 
 [node name="bar1" type="ProgressBar" parent="progresbar" unique_id=472537488]
 visible = false

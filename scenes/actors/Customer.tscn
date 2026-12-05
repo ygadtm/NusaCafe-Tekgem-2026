@@ -62,7 +62,7 @@ region_rect = Rect2(126.84885, 95.69482, 33.70642, 34.49642)
 
 [node name="TimerBar" type="ProgressBar" parent="." unique_id=881001007]
 visible = false
-z_index = 4
+z_index = 10
 offset_left = -22.0
 offset_top = -30.0
 offset_right = 22.0

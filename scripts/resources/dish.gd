@@ -14,3 +14,4 @@ extends Resource
 @export var jumlah_frame: int = 4
 @export var frame_makan_maks: int = 2
 @export var frame_kotor: int = 3
+@export var is_minuman: bool = false

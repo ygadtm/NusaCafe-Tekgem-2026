@@ -724,6 +724,7 @@ shape = SubResource("RectangleShape2D_m4xf3")
 
 [node name="OrderBar" type="ProgressBar" parent="." unique_id=23903618]
 visible = false
+z_index = 10
 offset_left = 136.0
 offset_top = 20.0
 offset_right = 184.0

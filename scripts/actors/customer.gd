@@ -28,6 +28,7 @@ var _exit_pos: Vector2
 
 var _waypoints: Array[Vector2] = []
 var _use_nav: bool = false
+var _leaving_seat_hop: bool = false
 var _arrival_callback: Callable = Callable()
 var _dir_name: String = "front"
 var _sit_anim: String = "sit"
@@ -93,8 +94,9 @@ func jalan_ke_kursi(stand_pos: Vector2, seat_pos: Vector2, table: Node, seat_idx
 		_waypoints.append(_door_pos)
 	_waypoints.append(stand_pos)
 	_waypoints.append(seat_pos)
-	_sit_anim = "sit_right" if seat_pos.x < stand_pos.x else "sit_left"
+	_sit_anim = "sit_right" if seat_pos.x < _table_center_x(table, stand_pos) else "sit_left"
 	_use_nav = true
+	_leaving_seat_hop = false
 	_mulai_nav_ke(_waypoints[0])
 	_arrival_callback = func():
 		state = State.SEATED
@@ -147,13 +149,21 @@ func keluar_kafe(puas: bool = true) -> void:
 	_mulai_keluar(puas)
 
 
+func _table_center_x(table: Node, fallback_pos: Vector2) -> float:
+	if table and table.has_method("get_stand_position"):
+		return (table.get_stand_position() as Vector2).x
+	return fallback_pos.x
+
+
 func _mulai_keluar(_puas: bool) -> void:
 	var was_seated := (state == State.SEATED or state == State.WALKING_TO_SEAT)
 	state = State.LEAVING
 	z_index = 3
 	_waypoints.clear()
+	_leaving_seat_hop = false
 	if was_seated and _stand_pos != Vector2.ZERO:
 		_waypoints.append(_stand_pos)
+		_leaving_seat_hop = true
 	_waypoints.append(_door_pos)
 	_waypoints.append(_exit_pos)
 	_use_nav = true
@@ -183,11 +193,12 @@ func _process(delta: float) -> void:
 
 	var current_target := _waypoints[0]
 	var next_pos := current_target
+	var dist_to_target := global_position.distance_to(current_target)
 
-	# Untuk titik kursi terakhir atau saat keluar di luar area pintu, gerak langsung tanpa NavAgent
+	# Langkah pendek masuk/keluar kursi, keluar pintu, atau jarak sangat dekat tidak memakai NavAgent agar tidak muter
 	var is_seat_final := (state == State.WALKING_TO_SEAT and _waypoints.size() == 1)
 	var is_exit_final := (state == State.LEAVING and _waypoints.size() == 1)
-	if _use_nav and not is_seat_final and not is_exit_final and nav_agent:
+	if _use_nav and not is_seat_final and not is_exit_final and not _leaving_seat_hop and dist_to_target > 12.0 and nav_agent:
 		if NavigationServer2D.map_get_iteration_id(nav_agent.get_navigation_map()) > 0:
 			if not nav_agent.is_navigation_finished():
 				next_pos = nav_agent.get_next_path_position()
@@ -196,10 +207,10 @@ func _process(delta: float) -> void:
 	if to_next.length() < 2.0:
 		to_next = current_target - global_position
 
-	var dist_to_target := global_position.distance_to(current_target)
-	if dist_to_target <= 6.0:
+	if dist_to_target <= 8.0:
 		global_position = current_target
 		_waypoints.remove_at(0)
+		_leaving_seat_hop = false
 		if _waypoints.is_empty():
 			var cb := _arrival_callback
 			_arrival_callback = Callable()

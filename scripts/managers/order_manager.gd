@@ -1,7 +1,7 @@
 class_name OrderManager
 extends Node
 
-const ORDER_GRACE_LIMIT := -15.0
+const ORDER_GRACE_LIMIT := 0.0
 
 var pesanan_aktif: Array[Order] = []
 var _next_id: int = 1
