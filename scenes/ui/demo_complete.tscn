@@ -19,6 +19,30 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4e2v"]
+bg_color = Color(0.11, 0.16, 0.36, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.71, 0.19, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwt7n"]
+bg_color = Color(0.15, 0.22, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.29, 0.94, 0.91, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vafat"]
+bg_color = Color(0.15, 0.22, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.29, 0.94, 0.91, 1)
+
 [node name="DemoComplete" type="Control" unique_id=915001001]
 layout_mode = 3
 anchors_preset = 15
@@ -77,6 +101,9 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4e2v")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xwt7n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vafat")
 text = "LANJUT MAIN (ENDLESS)"
 
 [node name="MenuButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=915001010]
@@ -84,4 +111,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4e2v")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xwt7n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vafat")
 text = "MENU UTAMA"

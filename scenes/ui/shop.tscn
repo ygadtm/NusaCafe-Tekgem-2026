@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8sh0p5c3ne12"]
 
-[ext_resource type="Script" path="res://scripts/ui/shop.gd" id="1_shop"]
+[ext_resource type="Script" uid="uid://ccot6ovbpijof" path="res://scripts/ui/shop.gd" id="1_shop"]
 [ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="2_font"]
 
 [sub_resource type="Theme" id="Theme_shop"]
@@ -27,7 +27,23 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+border_color = Color(0.95, 0.71, 0.19, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8v20v"]
+bg_color = Color(0.15, 0.22, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.29, 0.94, 0.91, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_taknd"]
+bg_color = Color(0.15, 0.22, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.29, 0.94, 0.91, 1)
 
 [node name="Shop" type="Control" unique_id=913001001]
 layout_mode = 3
@@ -91,6 +107,8 @@ custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8v20v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_taknd")
 text = "ROBOT PELAYAN"
 
 [node name="TabSkillButton" type="Button" parent="CenterContainer/Panel/VBox/Tabs" unique_id=913001011]
@@ -99,6 +117,8 @@ custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8v20v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_taknd")
 text = "SKILL"
 
 [node name="TabRecipeButton" type="Button" parent="CenterContainer/Panel/VBox/Tabs" unique_id=913001012]
@@ -107,6 +127,8 @@ custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8v20v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_taknd")
 text = "RESEP NUSANTARA"
 
 [node name="ScrollRobot" type="ScrollContainer" parent="CenterContainer/Panel/VBox" unique_id=913001013]
@@ -152,4 +174,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8v20v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_taknd")
 text = "MULAI HARI 2"
