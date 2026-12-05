@@ -7,6 +7,6 @@ script = ExtResource("1_upgrade")
 id = &"player_speed"
 kategori = "skill"
 nama = "Kecepatan Player Lv. 3"
-deskripsi = "Kecepatan jalan & sprint +5 px/s (total 155/235 px/s)."
+deskripsi = "Player bergerak 1.11 kali lebih cepat (sprint 1.07 kali lebih cepat)."
 harga = 200000
 level = 3

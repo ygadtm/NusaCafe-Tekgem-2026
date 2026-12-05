@@ -27,7 +27,7 @@ func _ready() -> void:
 func setup(upgrade: Upgrade, current_level: int, max_level: int) -> void:
 	_upgrade = upgrade
 	name_label.text = _base_name(upgrade.nama)
-	desc_label.text = upgrade.deskripsi
+	desc_label.text = _format_deskripsi(upgrade)
 	price_label.text = "Harga: Rp %s" % GameHUD.format_rupiah(upgrade.harga)
 
 	var lv_text := "Lv. %d / %d" % [upgrade.level, max_level]
@@ -36,6 +36,17 @@ func setup(upgrade: Upgrade, current_level: int, max_level: int) -> void:
 	level_label.text = lv_text
 
 	refresh_status()
+
+
+func _format_deskripsi(upgrade: Upgrade) -> String:
+	if upgrade.id == &"robot_speed":
+		var mult := (Robot.BASE_SPEED + Robot.SPEED_PER_LEVEL * float(upgrade.level)) / Robot.BASE_SPEED
+		return "Robot bergerak %.2f kali lebih cepat." % mult
+	if upgrade.id == &"player_speed":
+		var walk_mult := (Player.WALK_BASE + Player.SPEED_PER_LEVEL * float(upgrade.level)) / Player.WALK_BASE
+		var sprint_mult := (Player.SPRINT_BASE + Player.SPEED_PER_LEVEL * float(upgrade.level)) / Player.SPRINT_BASE
+		return "Player bergerak %.2f kali lebih cepat (sprint %.2f kali lebih cepat)." % [walk_mult, sprint_mult]
+	return upgrade.deskripsi
 
 
 ## Hapus akhiran " Lv. N" dari nama resource agar level tampil di LevelLabel.

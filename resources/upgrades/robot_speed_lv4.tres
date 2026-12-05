@@ -7,6 +7,6 @@ script = ExtResource("1_upgrade")
 id = &"robot_speed"
 kategori = "robot"
 nama = "Kecepatan Robot Lv. 4"
-deskripsi = "Robot bergerak +4 px/s lebih cepat (total 86 px/s)."
+deskripsi = "Robot bergerak 1.23 kali lebih cepat."
 harga = 400000
 level = 4
