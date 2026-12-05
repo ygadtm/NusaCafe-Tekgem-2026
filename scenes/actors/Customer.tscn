@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://d4cust0m3rscn"]
 
-[ext_resource type="Script" path="res://scripts/actors/customer.gd" id="1_cust"]
-[ext_resource type="SpriteFrames" path="res://resources/customer_types/lokal_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://drvilkkvawd83" path="res://scripts/actors/customer.gd" id="1_cust"]
+[ext_resource type="SpriteFrames" uid="uid://bnewqxgq8xeqe" path="res://resources/customer_types/lokal_frames.tres" id="2_frames"]
 [ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="3_font"]
-[ext_resource type="Texture2D" path="res://assets/ui/pay_icon.png" id="4_pay"]
-[ext_resource type="Texture2D" path="res://assets/ui/pill_capsule.png" id="5_pill"]
+[ext_resource type="Texture2D" uid="uid://8rc1q6r2ps2j" path="res://assets/ui/pay_icon.png" id="4_pay"]
+[ext_resource type="Texture2D" uid="uid://c047kef2sb1ho" path="res://assets/environtment/furniture/dekor_dinding.png" id="5_xr24h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0.07, 0.08, 0.15, 0.85)
@@ -53,10 +53,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="GiveUpIcon" type="Sprite2D" parent="." unique_id=881001006]
-visible = false
 z_index = 4
 position = Vector2(0, -36)
-texture = ExtResource("5_pill")
+scale = Vector2(0.35606065, 0.36764705)
+texture = ExtResource("5_xr24h")
+region_enabled = true
+region_rect = Rect2(126.84885, 95.69482, 33.70642, 34.49642)
 
 [node name="TimerBar" type="ProgressBar" parent="." unique_id=881001007]
 visible = false

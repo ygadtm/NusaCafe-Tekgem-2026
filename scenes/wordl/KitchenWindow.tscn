@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bk3x6dkcuttdx"]
 
-[ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="1_dm60u"]
-[ext_resource type="Texture2D" uid="uid://dltdy14aoxy5t" path="res://assets/characters/robot/robot_masak.png" id="2_qjy0h"]
+[ext_resource type="Texture2D" uid="uid://c047kef2sb1ho" path="res://assets/environtment/furniture/dekor_dinding.png" id="2_enecu"]
+[ext_resource type="Texture2D" uid="uid://dt6p0g33j4ofc" path="res://assets/characters/robot/robot_masak.png" id="2_qjy0h"]
 [ext_resource type="Script" uid="uid://bp3qegn5coqyd" path="res://scripts/objects/kitchen_window.gd" id="3_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_enecu"]
@@ -127,9 +127,9 @@ bg_color = Color(0, 0.9607843, 0.83137256, 1)
 script = ExtResource("3_script")
 
 [node name="frame" type="Sprite2D" parent="." unique_id=733713659]
-texture = ExtResource("1_dm60u")
+texture = ExtResource("2_enecu")
 region_enabled = true
-region_rect = Rect2(2.084156, 97.10706, 487.3637, 131.21286)
+region_rect = Rect2(-0.31985855, 223.85898, 476.4866, 128.85056)
 
 [node name="chefbot" type="AnimatedSprite2D" parent="." unique_id=91456219]
 position = Vector2(186, 11)
@@ -171,6 +171,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_51gau")
 show_percentage = false
 
 [node name="Glass" type="ColorRect" parent="." unique_id=190244001]
+visible = false
 offset_left = 132.0
 offset_top = -48.0
 offset_right = 238.0

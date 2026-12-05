@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8d3m0c0mpl3t"]
 
-[ext_resource type="Script" path="res://scripts/ui/demo_complete.gd" id="1_dc"]
+[ext_resource type="Script" uid="uid://b1qwvlhwdedtx" path="res://scripts/ui/demo_complete.gd" id="1_dc"]
 [ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="2_font"]
 
 [sub_resource type="Theme" id="Theme_dc"]
@@ -59,7 +59,7 @@ theme_override_constants/separation = 14
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
 theme_override_font_sizes/font_size = 26
-text = "DEMO MVP SELESAI!"
+text = "DEMO SELESAI!"
 horizontal_alignment = 1
 
 [node name="DetailLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=915001007]
