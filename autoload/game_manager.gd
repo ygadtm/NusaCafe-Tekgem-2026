@@ -36,10 +36,14 @@ func _muat_semua_resource() -> void:
 		if fallback_dish:
 			menu.append(fallback_dish)
 
-	resep_terbuka.clear()
-	for d in menu:
-		if d.harga_buka == 0:
-			resep_terbuka.append(d)
+	menu.sort_custom(func(a: Dish, b: Dish) -> bool:
+		if a.harga_buka != b.harga_buka:
+			return a.harga_buka < b.harga_buka
+		if a.harga != b.harga:
+			return a.harga < b.harga
+		return a.nama < b.nama
+	)
+	_reset_resep_terbuka()
 
 	upgrades = _muat_upgrades("res://resources/upgrades/")
 	if upgrades.is_empty():
@@ -76,6 +80,36 @@ func pilih_menu() -> Dish:
 	if resep_terbuka.is_empty():
 		_muat_semua_resource()
 	return resep_terbuka.pick_random()
+
+
+func _reset_resep_terbuka() -> void:
+	resep_terbuka.clear()
+	for d in menu:
+		if d.harga_buka <= 0:
+			resep_terbuka.append(d)
+
+
+func is_resep_terbuka(dish: Dish) -> bool:
+	return dish != null and (dish.harga_buka <= 0 or resep_terbuka.has(dish))
+
+
+func bisa_beli_resep(dish: Dish) -> bool:
+	if dish == null or is_resep_terbuka(dish):
+		return false
+	if uang < dish.harga_buka or total_bintang < dish.butuh_bintang:
+		return false
+	return true
+
+
+func beli_resep(dish: Dish) -> bool:
+	if not bisa_beli_resep(dish):
+		return false
+	uang -= dish.harga_buka
+	resep_terbuka.append(dish)
+	Events.uang_berubah.emit(uang)
+	Events.resep_dibuka.emit(dish)
+	simpan_game()
+	return true
 
 
 func tambah_uang(jumlah: int) -> void:
@@ -159,6 +193,7 @@ func reset_game() -> void:
 	endless_mode = false
 	tutorial_selesai = false
 	level_upgrade = _level_upgrade_default()
+	_reset_resep_terbuka()
 	ringkasan_terakhir = {}
 	Events.uang_berubah.emit(uang)
 	Events.bad_day_berubah.emit(bad_days)
@@ -172,6 +207,11 @@ func simpan_game() -> void:
 	cfg.set_value("progress", "bad_days", bad_days)
 	cfg.set_value("progress", "endless_mode", endless_mode)
 	cfg.set_value("progress", "tutorial_selesai", tutorial_selesai)
+	var unlocked_ids: Array[String] = []
+	for d in resep_terbuka:
+		if d:
+			unlocked_ids.append(String(d.id))
+	cfg.set_value("progress", "resep_terbuka", unlocked_ids)
 	# Simpan SEMUA level upgrade (generalisasi, bukan hanya robot).
 	for id in level_upgrade.keys():
 		cfg.set_value("level_upgrade", String(id), int(level_upgrade[id]))
@@ -188,6 +228,14 @@ func muat_game() -> bool:
 	bad_days = int(cfg.get_value("progress", "bad_days", 0))
 	endless_mode = bool(cfg.get_value("progress", "endless_mode", false))
 	tutorial_selesai = bool(cfg.get_value("progress", "tutorial_selesai", false))
+
+	_reset_resep_terbuka()
+	var saved_recipes: Array = cfg.get_value("progress", "resep_terbuka", [])
+	for raw_id in saved_recipes:
+		var dish_id := StringName(str(raw_id))
+		for d in menu:
+			if d.id == dish_id and not resep_terbuka.has(d):
+				resep_terbuka.append(d)
 
 	level_upgrade = _level_upgrade_default()
 	if cfg.has_section("level_upgrade"):

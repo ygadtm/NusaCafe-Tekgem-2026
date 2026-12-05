@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Dish" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dish.gd" id="1_dish"]
+[ext_resource type="Texture2D" path="res://assets/food/RawonDarkMatter.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_dish")
+id = &"rawon_dark_matter"
+nama = "Rawon Dark Matter"
+asal_daerah = "Jawa Timur"
+deskripsi = "Rawon kluwek hitam pekat berkilau kosmik dengan daging empuk premium."
+waktu_masak = 18.0
+harga = 60000
+bonus_bintang = 0
+butuh_bintang = 0
+harga_buka = 350000
+tekstur_sajian = ExtResource("2_tex")
+jumlah_frame = 8
+frame_makan_maks = 5
+frame_kotor = 6

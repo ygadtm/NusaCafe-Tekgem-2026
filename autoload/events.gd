@@ -15,6 +15,7 @@ signal pelanggan_menyerah(customer)
 signal meja_kotor(table)
 signal meja_bersih(table)
 signal upgrade_dibeli(upgrade)
+signal resep_dibuka(dish)
 signal hari_mulai(hari)
 signal hari_selesai(ringkasan)
 signal game_over

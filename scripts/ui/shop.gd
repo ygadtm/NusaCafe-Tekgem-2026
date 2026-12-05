@@ -15,10 +15,12 @@ const URUTAN_ID: Array[StringName] = [
 @onready var scroll_skill: ScrollContainer = %ScrollSkill
 @onready var robot_list: VBoxContainer = %RobotList
 @onready var skill_list: VBoxContainer = %SkillList
-@onready var recipe_box: VBoxContainer = %RecipeBox
+@onready var scroll_recipe: ScrollContainer = %ScrollRecipe
+@onready var recipe_list: VBoxContainer = %RecipeList
 @onready var close_button: Button = %CloseButton
 
 var _cards: Array = []
+var _recipe_cards: Array = []
 var _by_id: Dictionary = {}
 var _card_id: Dictionary = {}
 
@@ -40,7 +42,9 @@ func _bersihkan(container: Node) -> void:
 func _bangun_daftar() -> void:
 	_bersihkan(robot_list)
 	_bersihkan(skill_list)
+	_bersihkan(recipe_list)
 	_cards.clear()
+	_recipe_cards.clear()
 	_by_id.clear()
 	_card_id.clear()
 
@@ -61,6 +65,14 @@ func _bangun_daftar() -> void:
 	for id in _by_id.keys():
 		if not _card_id.values().has(id):
 			_buat_kartu(id)
+
+	# Daftar resep menu Nusantara pada tab RESEP NUSANTARA.
+	for dish in GameManager.menu:
+		var card := SHOP_CARD_SCENE.instantiate()
+		recipe_list.add_child(card)
+		card.setup_dish(dish)
+		card.resep_diklik.connect(_on_resep_diklik)
+		_recipe_cards.append(card)
 
 
 func _buat_kartu(id: StringName) -> void:
@@ -120,12 +132,20 @@ func buka() -> void:
 func _pilih_tab(nama: String) -> void:
 	scroll_robot.visible = nama == "robot"
 	scroll_skill.visible = nama == "skill"
-	recipe_box.visible = nama == "recipe"
+	scroll_recipe.visible = nama == "recipe"
 
 
 func _on_beli_diklik(upgrade: Upgrade) -> void:
 	if GameManager.beli_upgrade(upgrade):
 		Events.toast_tampil.emit("%s berhasil dibeli!" % upgrade.nama, Color("5dff9a"))
+	else:
+		Events.toast_tampil.emit("Pembelian gagal.", Color("ff5d7a"))
+	_refresh_semua()
+
+
+func _on_resep_diklik(dish: Dish) -> void:
+	if GameManager.beli_resep(dish):
+		Events.toast_tampil.emit("Resep %s berhasil dibuka!" % dish.nama, Color("5dff9a"))
 	else:
 		Events.toast_tampil.emit("Pembelian gagal.", Color("ff5d7a"))
 	_refresh_semua()
@@ -139,3 +159,6 @@ func _refresh_semua() -> void:
 			var id: StringName = _card_id.get(card, &"")
 			if _by_id.has(id):
 				_apply_card(card, id)
+	for card in _recipe_cards:
+		if is_instance_valid(card):
+			card.refresh_status()

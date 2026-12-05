@@ -1,6 +1,7 @@
 extends PanelContainer
 
 signal beli_diklik(upgrade: Upgrade)
+signal resep_diklik(dish: Dish)
 
 const C_GREEN := Color("5dff9a")
 const C_RED := Color("ff5d7a")
@@ -15,16 +16,23 @@ const C_TEXT_MUTED := Color(0.62, 0.66, 0.78, 1)
 @onready var buy_button: Button = %BuyButton
 
 var _upgrade: Upgrade
+var _dish: Dish
+var _icon_rect: TextureRect
 
 
 func _ready() -> void:
 	buy_button.pressed.connect(func():
 		if _upgrade:
 			beli_diklik.emit(_upgrade)
+		elif _dish:
+			resep_diklik.emit(_dish)
 	)
 
 
 func setup(upgrade: Upgrade, current_level: int, max_level: int) -> void:
+	_dish = null
+	if _icon_rect:
+		_icon_rect.visible = false
 	_upgrade = upgrade
 	name_label.text = _base_name(upgrade.nama)
 	desc_label.text = _format_deskripsi(upgrade)
@@ -36,6 +44,49 @@ func setup(upgrade: Upgrade, current_level: int, max_level: int) -> void:
 	level_label.text = lv_text
 
 	refresh_status()
+
+
+func setup_dish(dish: Dish) -> void:
+	_upgrade = null
+	_dish = dish
+	_tampilkan_ikon_dish(dish)
+	name_label.text = dish.nama
+	level_label.text = "%s  •  Rp %s / porsi  •  %ds masak" % [
+		dish.asal_daerah,
+		GameHUD.format_rupiah(dish.harga),
+		int(round(dish.waktu_masak)),
+	]
+	desc_label.text = dish.deskripsi
+	if dish.harga_buka <= 0:
+		price_label.text = "Resep Awal (Gratis)"
+	else:
+		price_label.text = "Buka Resep: Rp %s" % GameHUD.format_rupiah(dish.harga_buka)
+	refresh_status()
+
+
+func _tampilkan_ikon_dish(dish: Dish) -> void:
+	if dish == null or dish.tekstur_sajian == null:
+		if _icon_rect:
+			_icon_rect.visible = false
+		return
+	if _icon_rect == null:
+		_icon_rect = TextureRect.new()
+		_icon_rect.name = "DishIcon"
+		_icon_rect.custom_minimum_size = Vector2(48, 48)
+		_icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_icon_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var hbox := get_node_or_null("HBox")
+		if hbox:
+			hbox.add_child(_icon_rect)
+			hbox.move_child(_icon_rect, 0)
+	var tex := dish.tekstur_sajian
+	var frame_w := int(tex.get_width() / maxi(dish.jumlah_frame, 1))
+	var atlas := AtlasTexture.new()
+	atlas.atlas = tex
+	atlas.region = Rect2(0, 0, frame_w, tex.get_height())
+	_icon_rect.texture = atlas
+	_icon_rect.visible = true
 
 
 func _format_deskripsi(upgrade: Upgrade) -> String:
@@ -84,6 +135,20 @@ func _apply_buy_style(bg: Color, font_col: Color) -> void:
 
 
 func refresh_status() -> void:
+	if _dish != null:
+		if GameManager.is_resep_terbuka(_dish):
+			buy_button.text = "TERBUKA"
+			buy_button.disabled = true
+			_apply_buy_style(C_RED, C_TEXT_DARK)
+		elif GameManager.bisa_beli_resep(_dish):
+			buy_button.text = "BELI"
+			buy_button.disabled = false
+			_apply_buy_style(C_GREEN, C_TEXT_DARK)
+		else:
+			buy_button.text = "UANG KURANG"
+			buy_button.disabled = true
+			_apply_buy_style(C_DARK, C_TEXT_MUTED)
+		return
 	if _upgrade == null:
 		return
 	var lvl := GameManager.get_level_upgrade(_upgrade.id)

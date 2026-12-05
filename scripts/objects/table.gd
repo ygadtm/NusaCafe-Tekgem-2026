@@ -38,6 +38,8 @@ var _pelanggan_tiba: int = 0
 var tablet_terpasang: bool = false
 var tablet_siap_diambil: bool = false
 var pesanan_aktif: Order = null
+var _dish_aktif: Dish = null
+var _piring_aktif: Array[Sprite2D] = []
 var sisa_waktu: float = 0.0
 var _sub_timer: float = 0.0
 
@@ -84,8 +86,8 @@ func _setup_visual_helpers() -> void:
 
 	_order_label = Label.new()
 	_order_label.name = "OrderLabel"
-	_order_label.position = Vector2(96, 8)
-	_order_label.size = Vector2(128, 16)
+	_order_label.position = Vector2(80, 8)
+	_order_label.size = Vector2(160, 16)
 	_order_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_order_label.z_index = 4
 	_order_label.visible = false
@@ -153,11 +155,11 @@ func _process(delta: float) -> void:
 					_order_bar.value = clampf(ratio, 0.0, 1.0)
 		State.MAKAN:
 			_sub_timer -= delta
-			var ratio := clampf(_sub_timer / EAT_DURATION, 0.0, 1.0)
-			var piring_list := plates_container.get_children()
-			var frame_idx := 0 if ratio > 0.6 else (1 if ratio > 0.25 else 2)
-			for i in mini(pelanggan_aktif.size(), piring_list.size()):
-				piring_list[i].frame = frame_idx
+			var max_eat := _dish_aktif.frame_makan_maks if _dish_aktif else 2
+			var progress := clampf(1.0 - (_sub_timer / EAT_DURATION), 0.0, 1.0)
+			var frame_idx := mini(int(floor(progress * float(max_eat + 1))), max_eat)
+			for piring in _get_piring_terpakai():
+				piring.frame = frame_idx
 			if _sub_timer <= 0.0:
 				_selesai_makan()
 
@@ -234,6 +236,8 @@ func reservasi_dan_dudukkan(grup_pelanggan: Array) -> void:
 	tablet_terpasang = false
 	tablet_siap_diambil = false
 	pesanan_aktif = null
+	_dish_aktif = null
+	_piring_aktif.clear()
 	diklaim_robot = false
 	tagihan_akhir = 0
 	state = State.RESERVED
@@ -244,12 +248,49 @@ func reservasi_dan_dudukkan(grup_pelanggan: Array) -> void:
 			min_sabar = minf(min_sabar, float(p.kesabaran))
 	waktu_sabar_maks = min_sabar
 
-	var kursi_list := seats_container.get_children()
+	var kursi_asli := seats_container.get_children()
+	var kursi_list := kursi_asli.duplicate()
 	kursi_list.shuffle()
 	for i in range(mini(pelanggan_aktif.size(), kursi_list.size())):
+		var seat := kursi_list[i] as Node2D
+		var piring := _cari_piring_untuk_kursi(seat, _piring_aktif)
+		if piring != null:
+			_piring_aktif.append(piring)
 		var cust = pelanggan_aktif[i]
 		if cust and cust.has_method("jalan_ke_kursi"):
-			cust.jalan_ke_kursi(get_stand_position(), kursi_list[i].global_position, self, i)
+			var seat_idx := kursi_asli.find(seat)
+			cust.jalan_ke_kursi(get_stand_position(), seat.global_position, self, seat_idx)
+
+
+func _cari_piring_untuk_kursi(seat: Node2D, dipakai: Array[Sprite2D]) -> Sprite2D:
+	if seat == null or plates_container == null:
+		return null
+	var best: Sprite2D = null
+	var min_dist := INF
+	for child in plates_container.get_children():
+		if not (child is Sprite2D):
+			continue
+		var piring := child as Sprite2D
+		if dipakai.has(piring):
+			continue
+		var d := piring.global_position.distance_squared_to(seat.global_position)
+		if d < min_dist:
+			min_dist = d
+			best = piring
+	return best
+
+
+func _get_piring_terpakai() -> Array[Sprite2D]:
+	if not _piring_aktif.is_empty():
+		return _piring_aktif
+	var fallback: Array[Sprite2D] = []
+	if plates_container == null:
+		return fallback
+	var anak := plates_container.get_children()
+	for i in range(mini(pelanggan_aktif.size(), anak.size())):
+		if anak[i] is Sprite2D:
+			fallback.append(anak[i] as Sprite2D)
+	return fallback
 
 
 func konfirmasi_duduk(customer: Node, seat_idx: int) -> void:
@@ -348,13 +389,18 @@ func _sajikan_makanan(order: Order) -> void:
 	if request_bub:
 		request_bub.visible = false
 
+	_dish_aktif = order.dish
 	state = State.MAKAN
 	_sub_timer = EAT_DURATION
 	plates_container.visible = true
-	var piring_list := plates_container.get_children()
-	for i in range(mini(pelanggan_aktif.size(), piring_list.size())):
-		piring_list[i].visible = true
-		piring_list[i].frame = 0
+	for child in plates_container.get_children():
+		child.visible = false
+	for piring in _get_piring_terpakai():
+		if _dish_aktif and _dish_aktif.tekstur_sajian:
+			piring.texture = _dish_aktif.tekstur_sajian
+			piring.hframes = maxi(_dish_aktif.jumlah_frame, 1)
+		piring.visible = true
+		piring.frame = 0
 
 	pesanan_aktif = null
 	Events.makanan_diantar.emit(order)
@@ -436,10 +482,10 @@ func _ambil_bayaran() -> void:
 		if holo_anim:
 			holo_anim.visible = false
 			holo_anim.stop()
-	var piring_list := plates_container.get_children()
-	for i in range(mini(pelanggan_aktif.size(), piring_list.size())):
-		piring_list[i].visible = true
-		piring_list[i].frame = 3 # Piring kotor / sisa makan
+	var dirty_frame := _dish_aktif.frame_kotor if _dish_aktif else 3
+	for piring in _get_piring_terpakai():
+		piring.visible = true
+		piring.frame = dirty_frame # Piring kotor / sisa makan
 
 	for p in pelanggan_aktif:
 		if is_instance_valid(p):
@@ -462,6 +508,8 @@ func _bersihkan_meja() -> void:
 	if ada_tablet:
 		Events.tablet_diambil.emit(self)
 	state = State.KOSONG
+	_dish_aktif = null
+	_piring_aktif.clear()
 	diklaim_robot = false
 	_reset_visual()
 	Events.meja_bersih.emit(self)
@@ -494,6 +542,8 @@ func _pelanggan_menyerah() -> void:
 	pelanggan_aktif.clear()
 	tagihan_akhir = 0
 	state = State.KOSONG
+	_dish_aktif = null
+	_piring_aktif.clear()
 	diklaim_robot = false
 	_reset_visual()
 	Events.meja_bersih.emit(self)

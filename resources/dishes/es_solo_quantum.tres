@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Dish" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dish.gd" id="1_dish"]
+[ext_resource type="Texture2D" path="res://assets/food/EsSoloQuantum.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_dish")
+id = &"es_solo_quantum"
+nama = "Es Solo Quantum"
+asal_daerah = "Solo"
+deskripsi = "Es dawet & sirup khas Solo dengan inti energi quantum dingin."
+waktu_masak = 12.0
+harga = 45000
+bonus_bintang = 0
+butuh_bintang = 0
+harga_buka = 220000
+tekstur_sajian = ExtResource("2_tex")
+jumlah_frame = 7
+frame_makan_maks = 4
+frame_kotor = 5

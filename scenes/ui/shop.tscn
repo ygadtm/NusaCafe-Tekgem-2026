@@ -130,22 +130,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="RecipeBox" type="VBoxContainer" parent="CenterContainer/Panel/VBox" unique_id=913001017]
+[node name="ScrollRecipe" type="ScrollContainer" parent="CenterContainer/Panel/VBox" unique_id=913001017]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="RecipeList" type="VBoxContainer" parent="CenterContainer/Panel/VBox/ScrollRecipe" unique_id=913001018]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
-
-[node name="UnlockedDish" type="Label" parent="CenterContainer/Panel/VBox/RecipeBox" unique_id=913001018]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
-text = "✓ Terbuka: Nasi Goreng Neon (Rp 35.000 • 15 detik)"
-
-[node name="ComingSoon" type="Label" parent="CenterContainer/Panel/VBox/RecipeBox" unique_id=913001019]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.78, 0.88, 1)
-text = "Resep Nusantara tambahan — Coming Soon (Pasca-MVP)!"
 
 [node name="CloseButton" type="Button" parent="CenterContainer/Panel/VBox" unique_id=913001020]
 unique_name_in_owner = true

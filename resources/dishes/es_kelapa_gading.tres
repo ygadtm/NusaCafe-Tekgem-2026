@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Dish" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dish.gd" id="1_dish"]
+[ext_resource type="Texture2D" path="res://assets/food/EsKelapaGading.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_dish")
+id = &"es_kelapa_gading"
+nama = "Es Kelapa Gading"
+asal_daerah = "Jakarta"
+deskripsi = "Es kelapa muda segar berkilau emas gading, cepat disajikan."
+waktu_masak = 10.0
+harga = 38000
+bonus_bintang = 0
+butuh_bintang = 0
+harga_buka = 120000
+tekstur_sajian = ExtResource("2_tex")
+jumlah_frame = 6
+frame_makan_maks = 3
+frame_kotor = 4
