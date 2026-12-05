@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8da1ly5ummry"]
 
-[ext_resource type="Script" path="res://scripts/ui/daily_summary.gd" id="1_ds"]
+[ext_resource type="Script" uid="uid://day2mvc7opwbd" path="res://scripts/ui/daily_summary.gd" id="1_ds"]
 [ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="2_font"]
 
 [sub_resource type="Theme" id="Theme_ds"]
@@ -20,20 +20,20 @@ border_width_bottom = 3
 border_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-bg_color = Color(0.11, 0.16, 0.36, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
+bg_color = Color(0.10980392, 0.16078432, 0.36078432, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.9490196, 0.70980394, 0.1882353, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
-bg_color = Color(0.16, 0.24, 0.5, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+bg_color = Color(0.14901961, 0.21960784, 0.47843137, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.2901961, 0.9411765, 0.9098039, 1)
 
 [node name="DailySummary" type="Control" unique_id=911001001]
 layout_mode = 3
@@ -121,8 +121,8 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 text = "TOKO (SHOP)"
 
 [node name="NextDayButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=911001015]
@@ -131,6 +131,6 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 text = "LANJUT HARI"
