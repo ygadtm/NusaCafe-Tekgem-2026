@@ -4,10 +4,10 @@
 [ext_resource type="FontFile" uid="uid://ckhibypvthxeh" path="res://assets/fonts/HS_LunaObscura.otf" id="2_font"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
 bg_color = Color(0.09, 0.11, 0.22, 1)
 border_width_left = 2
 border_width_top = 2
@@ -16,12 +16,13 @@ border_width_bottom = 2
 border_color = Color(0.8784314, 0.1882353, 0.61960787, 1)
 
 [node name="ShopCard" type="PanelContainer" unique_id=912001001]
+size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 script = ExtResource("1_sc")
 
 [node name="HBox" type="HBoxContainer" parent="." unique_id=912001002]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="Info" type="VBoxContainer" parent="HBox" unique_id=912001003]
 layout_mode = 2
@@ -33,38 +34,41 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 text = "Robot Pelayan"
+autowrap_mode = 3
 
 [node name="LevelLabel" type="Label" parent="HBox/Info" unique_id=912001008]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 text = "Lv. 1 / 5"
+autowrap_mode = 3
 
 [node name="DescLabel" type="Label" parent="HBox/Info" unique_id=912001005]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 text = "Otomatis membersihkan meja kotor."
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="PriceLabel" type="Label" parent="HBox/Info" unique_id=912001006]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "Harga: Rp 100.000"
+autowrap_mode = 3
 
 [node name="BuyButton" type="Button" parent="HBox" unique_id=912001007]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(130, 40)
+custom_minimum_size = Vector2(124, 38)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 11
 text = "BELI"

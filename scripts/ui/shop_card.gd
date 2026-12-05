@@ -51,7 +51,7 @@ func setup_dish(dish: Dish) -> void:
 	_dish = dish
 	_tampilkan_ikon_dish(dish)
 	name_label.text = dish.nama
-	level_label.text = "%s  •  Rp %s / porsi  •  %ds masak" % [
+	level_label.text = "%s • Rp %s/porsi • %ds" % [
 		dish.asal_daerah,
 		GameHUD.format_rupiah(dish.harga),
 		int(round(dish.waktu_masak)),
@@ -72,7 +72,8 @@ func _tampilkan_ikon_dish(dish: Dish) -> void:
 	if _icon_rect == null:
 		_icon_rect = TextureRect.new()
 		_icon_rect.name = "DishIcon"
-		_icon_rect.custom_minimum_size = Vector2(48, 48)
+		_icon_rect.custom_minimum_size = Vector2(44, 44)
+		_icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_icon_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER

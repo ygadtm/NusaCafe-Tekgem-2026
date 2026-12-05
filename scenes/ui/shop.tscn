@@ -20,6 +20,8 @@ border_width_bottom = 3
 border_color = Color(0.8784314, 0.1882353, 0.61960787, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+content_margin_left = 8.0
+content_margin_right = 8.0
 bg_color = Color(0.11, 0.16, 0.36, 1)
 border_width_left = 2
 border_width_top = 2
@@ -55,7 +57,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=913001004]
-custom_minimum_size = Vector2(600, 480)
+custom_minimum_size = Vector2(680, 500)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
@@ -111,6 +113,7 @@ text = "RESEP NUSANTARA"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
 [node name="RobotList" type="VBoxContainer" parent="CenterContainer/Panel/VBox/ScrollRobot" unique_id=913001014]
 unique_name_in_owner = true
@@ -123,6 +126,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
 [node name="SkillList" type="VBoxContainer" parent="CenterContainer/Panel/VBox/ScrollSkill" unique_id=913001016]
 unique_name_in_owner = true
@@ -135,6 +139,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
 [node name="RecipeList" type="VBoxContainer" parent="CenterContainer/Panel/VBox/ScrollRecipe" unique_id=913001018]
 unique_name_in_owner = true
