@@ -733,7 +733,10 @@ texture = ExtResource("6_63kry")
 hframes = 5
 
 [node name="StandPoint" type="Marker2D" parent="." unique_id=1770817973]
-position = Vector2(159, 24)
+position = Vector2(158, 30)
+
+[node name="StandPoint2" type="Marker2D" parent="." unique_id=511771313]
+position = Vector2(159, 121)
 
 [node name="ClickArea" type="Area2D" parent="." unique_id=195928367]
 collision_layer = 8

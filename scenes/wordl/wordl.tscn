@@ -2337,13 +2337,13 @@ region_enabled = true
 region_rect = Rect2(583.16943, 62.886993, 82.69916, 30.966621)
 
 [node name="paint3" type="Sprite2D" parent="." unique_id=510791965]
-position = Vector2(90, 89)
+position = Vector2(88, 48)
 texture = ExtResource("1_xrack")
 region_enabled = true
 region_rect = Rect2(585.2185, 93.4846, 82.69916, 36.208076)
 
 [node name="paint4" type="Sprite2D" parent="." unique_id=997405964]
-position = Vector2(86, 48)
+position = Vector2(86, 88)
 texture = ExtResource("1_xrack")
 region_enabled = true
 region_rect = Rect2(404.55267, -2.36158, 82.69916, 36.208076)

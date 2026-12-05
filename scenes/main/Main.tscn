@@ -28,7 +28,6 @@ script = ExtResource("1_main")
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="Wordl" unique_id=702149501]
 
 [node name="Object" parent="." unique_id=1112189555 instance=ExtResource("5_object")]
-position = Vector2(-2, 5)
 
 [node name="MC" parent="Object" unique_id=752723497 instance=ExtResource("2_player")]
 position = Vector2(435, 168)

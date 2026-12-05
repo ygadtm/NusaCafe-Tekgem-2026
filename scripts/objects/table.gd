@@ -29,6 +29,7 @@ const PIXEL_FONT := preload("res://assets/fonts/HS_LunaObscura.otf")
 @onready var request_bub: AnimatedSprite2D = $RequestBub
 @onready var holo_clock: Sprite2D = $RequestBub/HoloClock
 @onready var stand_point: Marker2D = $StandPoint
+@onready var stand_point_2: Marker2D = get_node_or_null("stand point 2") if has_node("stand point 2") else get_node_or_null("StandPoint2")
 @onready var _order_bar: ProgressBar = $OrderBar
 
 var state: State = State.KOSONG
@@ -105,8 +106,12 @@ func set_table_number(num: int) -> void:
 		_table_badge.text = "M%d" % table_number
 
 
-func get_stand_position() -> Vector2:
-	return stand_point.global_position
+func get_stand_position(from_pos: Vector2 = Vector2.INF) -> Vector2:
+	if stand_point_2 == null or not from_pos.is_finite():
+		return stand_point.global_position
+	var d1 := from_pos.distance_squared_to(stand_point.global_position)
+	var d2 := from_pos.distance_squared_to(stand_point_2.global_position)
+	return stand_point.global_position if d1 <= d2 else stand_point_2.global_position
 
 
 func _reset_visual() -> void:
@@ -185,7 +190,8 @@ func _update_jam_holo(rasio: float) -> void:
 
 func diklik(player: Node) -> void:
 	if player and player.has_method("pergi_ke"):
-		player.pergi_ke(get_stand_position(), func(): _aksi_pemain(player))
+		var target_pos := get_stand_position(player.global_position) if player is Node2D else get_stand_position()
+		player.pergi_ke(target_pos, func(): _aksi_pemain(player))
 
 
 func _aksi_pemain(player: Node) -> void:
@@ -259,7 +265,7 @@ func reservasi_dan_dudukkan(grup_pelanggan: Array) -> void:
 		var cust = pelanggan_aktif[i]
 		if cust and cust.has_method("jalan_ke_kursi"):
 			var seat_idx := kursi_asli.find(seat)
-			cust.jalan_ke_kursi(get_stand_position(), seat.global_position, self, seat_idx)
+			cust.jalan_ke_kursi(get_stand_position(seat.global_position), seat.global_position, self, seat_idx)
 
 
 func _cari_piring_untuk_kursi(seat: Node2D, dipakai: Array[Sprite2D]) -> Sprite2D:
