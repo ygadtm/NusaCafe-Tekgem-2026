@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_upgrade")
 id = &"robot"
+kategori = "robot"
 nama = "Robot Pelayan Lv. 1"
-deskripsi = "Otomatis mengambil tablet dari meja, mengambil bayaran, dan membersihkan piring kotor (kecepatan 70 px/s)."
+deskripsi = "Otomatis mengambil tablet dari meja, mengambil bayaran, dan membersihkan piring kotor."
 harga = 500000
 level = 1

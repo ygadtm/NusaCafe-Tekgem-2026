@@ -4,10 +4,15 @@ const SAVE_PATH := "user://savegame.cfg"
 const MAX_WARNING_DAYS := 1
 const MAX_BAD_DAYS := MAX_WARNING_DAYS + 1
 
+# Semua id upgrade yang dilacak (generalisasi simpan/muat).
+const UPGRADE_IDS: Array[StringName] = [
+	&"robot", &"robot_speed", &"player_speed", &"cook_speed", &"menu_price",
+]
+
 var menu: Array[Dish] = []
 var resep_terbuka: Array[Dish] = []
 var upgrades: Array[Upgrade] = []
-var level_upgrade: Dictionary = {&"robot": 0}
+var level_upgrade: Dictionary = {}
 
 var uang: int = 0
 var hari_sekarang: int = 1
@@ -19,6 +24,8 @@ var ringkasan_terakhir: Dictionary = {}
 
 
 func _ready() -> void:
+	if level_upgrade.is_empty():
+		level_upgrade = _level_upgrade_default()
 	_muat_semua_resource()
 
 
@@ -76,16 +83,43 @@ func tambah_uang(jumlah: int) -> void:
 	Events.uang_berubah.emit(uang)
 
 
+func _level_upgrade_default() -> Dictionary:
+	var hasil: Dictionary = {}
+	for id in UPGRADE_IDS:
+		hasil[id] = 0
+	return hasil
+
+
 func get_level_upgrade(id: StringName) -> int:
 	return int(level_upgrade.get(id, 0))
 
 
-func beli_upgrade(upgrade: Upgrade) -> bool:
+## Bonus harga menu dari upgrade (1.0 base, +5% per level menu_price).
+func faktor_harga_menu() -> float:
+	return 1.0 + 0.05 * float(get_level_upgrade(&"menu_price"))
+
+
+## Pengali waktu masak dari upgrade (turun 5% per level cook_speed, minimal 0.5).
+func faktor_waktu_masak() -> float:
+	return clampf(1.0 - 0.05 * float(get_level_upgrade(&"cook_speed")), 0.5, 1.0)
+
+
+func bisa_beli_upgrade(upgrade: Upgrade) -> bool:
 	if upgrade == null:
 		return false
-	if get_level_upgrade(upgrade.id) >= upgrade.level:
+	# Beli berurutan: level sebelumnya harus sudah dimiliki.
+	if get_level_upgrade(upgrade.id) != upgrade.level - 1:
+		return false
+	# Kecepatan robot hanya bisa dibeli setelah robot dimiliki.
+	if upgrade.id == &"robot_speed" and get_level_upgrade(&"robot") < 1:
 		return false
 	if uang < upgrade.harga:
+		return false
+	return true
+
+
+func beli_upgrade(upgrade: Upgrade) -> bool:
+	if not bisa_beli_upgrade(upgrade):
 		return false
 
 	uang -= upgrade.harga
@@ -96,16 +130,19 @@ func beli_upgrade(upgrade: Upgrade) -> bool:
 	return true
 
 
-func catat_hasil_hari(rata_bintang: float, ada_pelanggan: bool) -> Dictionary:
-	if ada_pelanggan and rata_bintang < 2.5:
+## Satu-satunya kondisi kalah adalah target pendapatan harian tidak tercapai.
+## Hari bagus TIDAK menghapus warning (bad_days tidak di-reset).
+func catat_hasil_hari(rata_bintang: float, _ada_pelanggan: bool, pendapatan: int = 0, target: int = 0) -> Dictionary:
+	if pendapatan < target:
 		bad_days += 1
-	else:
-		bad_days = 0
 	Events.bad_day_berubah.emit(bad_days)
 	return {
 		"hari": hari_sekarang,
 		"rata_bintang": rata_bintang,
 		"bad_days": bad_days,
+		"pendapatan": pendapatan,
+		"target": target,
+		"lolos": pendapatan >= target,
 	}
 
 
@@ -121,7 +158,7 @@ func reset_game() -> void:
 	bad_days = 0
 	endless_mode = false
 	tutorial_selesai = false
-	level_upgrade = {&"robot": 0}
+	level_upgrade = _level_upgrade_default()
 	ringkasan_terakhir = {}
 	Events.uang_berubah.emit(uang)
 	Events.bad_day_berubah.emit(bad_days)
@@ -135,7 +172,9 @@ func simpan_game() -> void:
 	cfg.set_value("progress", "bad_days", bad_days)
 	cfg.set_value("progress", "endless_mode", endless_mode)
 	cfg.set_value("progress", "tutorial_selesai", tutorial_selesai)
-	cfg.set_value("progress", "robot_level", get_level_upgrade(&"robot"))
+	# Simpan SEMUA level upgrade (generalisasi, bukan hanya robot).
+	for id in level_upgrade.keys():
+		cfg.set_value("level_upgrade", String(id), int(level_upgrade[id]))
 	cfg.save(SAVE_PATH)
 
 
@@ -149,7 +188,15 @@ func muat_game() -> bool:
 	bad_days = int(cfg.get_value("progress", "bad_days", 0))
 	endless_mode = bool(cfg.get_value("progress", "endless_mode", false))
 	tutorial_selesai = bool(cfg.get_value("progress", "tutorial_selesai", false))
-	level_upgrade = {&"robot": int(cfg.get_value("progress", "robot_level", 0))}
+
+	level_upgrade = _level_upgrade_default()
+	if cfg.has_section("level_upgrade"):
+		for key in cfg.get_section_keys("level_upgrade"):
+			level_upgrade[StringName(key)] = int(cfg.get_value("level_upgrade", key, 0))
+	# Kompatibilitas save lama (hanya menyimpan robot_level).
+	if cfg.has_section_key("progress", "robot_level"):
+		level_upgrade[&"robot"] = int(cfg.get_value("progress", "robot_level", 0))
+
 	Events.uang_berubah.emit(uang)
 	Events.bad_day_berubah.emit(bad_days)
 	return true

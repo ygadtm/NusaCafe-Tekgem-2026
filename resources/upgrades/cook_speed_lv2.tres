@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"cook_speed"
+kategori = "skill"
+nama = "Pengurangan Waktu Masak Lv. 2"
+deskripsi = "Waktu masak -5% per level (total -10%, maks -25%)."
+harga = 200000
+level = 2

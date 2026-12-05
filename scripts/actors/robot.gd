@@ -3,7 +3,8 @@ extends CharacterBody2D
 
 enum State { IDLE, MOVING_TO_TABLE, WORKING, RETURNING_TABLET, RETURNING_HOME }
 
-const SPEED := 70.0
+const BASE_SPEED := 70.0
+const SPEED_PER_LEVEL := 4.0
 const CLEAN_DURATION := 2.0
 const PICKUP_DURATION := 0.5
 const ARRIVAL_DIST := 14.0
@@ -21,9 +22,13 @@ var current_task_type: int = -1
 var _work_timer: float = 0.0
 var _dir_name: String = "front"
 var _stuck_timer: float = 0.0
+var speed: float = BASE_SPEED
 
 
 func _ready() -> void:
+	_hitung_kecepatan()
+	if not Events.upgrade_dibeli.is_connected(_on_upgrade_dibeli):
+		Events.upgrade_dibeli.connect(_on_upgrade_dibeli)
 	if held_item:
 		var atlas := AtlasTexture.new()
 		atlas.atlas = TABLET_SHEET
@@ -45,6 +50,14 @@ func setup(board: Node, home_pos: Vector2) -> void:
 	task_board = board
 	home_position = home_pos
 	global_position = home_pos
+
+
+func _hitung_kecepatan() -> void:
+	speed = BASE_SPEED + SPEED_PER_LEVEL * float(GameManager.get_level_upgrade(&"robot_speed"))
+
+
+func _on_upgrade_dibeli(_upgrade: Upgrade) -> void:
+	_hitung_kecepatan()
 
 
 func _on_tugas_baru(_table: Node) -> void:
@@ -188,7 +201,7 @@ func _move_toward(dest: Vector2, delta: float) -> bool:
 	if dir.length() < 2.0:
 		dir = dest - global_position
 
-	var step_speed := minf(SPEED, maxf(dir.length(), 1.0) / maxf(delta, 0.001))
+	var step_speed := minf(speed, maxf(dir.length(), 1.0) / maxf(delta, 0.001))
 	velocity = dir.normalized() * step_speed
 
 	var prev := global_position

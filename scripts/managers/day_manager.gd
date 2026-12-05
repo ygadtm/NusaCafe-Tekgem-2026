@@ -2,6 +2,8 @@ class_name DayManager
 extends Node
 
 const SPAWN_INTERVAL_PER_HARI: Array[float] = [20.0, 17.5, 15.5, 13.5, 12.0]
+# Harga dasar dish (JANGAN pakai harga setelah upgrade) untuk hitung target.
+const HARGA_BASE := 35000
 
 @export var durasi_hari: float = 90.0
 @export var target_hari_demo: int = 5
@@ -19,6 +21,8 @@ var pelanggan_dilayani: int = 0
 var pelanggan_menyerah: int = 0
 var pendapatan_hari: int = 0
 var daftar_bintang: Array[int] = []
+var target_harian: int = 0
+var _plan_grup: Array[int] = []
 
 
 func _ready() -> void:
@@ -40,10 +44,57 @@ func _ready() -> void:
 
 func hitung_interval_spawn(hari: int) -> float:
 	var idx := maxi(hari, 1) - 1
+	var interval := 0.0
 	if idx < SPAWN_INTERVAL_PER_HARI.size():
-		return SPAWN_INTERVAL_PER_HARI[idx]
-	var ekstra_hari := idx - (SPAWN_INTERVAL_PER_HARI.size() - 1)
-	return maxf(8.5, SPAWN_INTERVAL_PER_HARI.back() - float(ekstra_hari) * 1.0)
+		interval = SPAWN_INTERVAL_PER_HARI[idx]
+	else:
+		var ekstra_hari := idx - (SPAWN_INTERVAL_PER_HARI.size() - 1)
+		interval = maxf(8.5, SPAWN_INTERVAL_PER_HARI.back() - float(ekstra_hari) * 1.0)
+	# Endless (opsional): floor interval turun pelan setelah hari 10.
+	if hari > 10:
+		interval = minf(interval, maxf(6.5, 8.5 - 0.15 * float(hari - 10)))
+	return interval
+
+
+## Jumlah grup yang dijadwalkan hari ini: 1 + int(durasi_hari / interval_spawn).
+func jumlah_grup_hari(hari: int) -> int:
+	return 1 + int(durasi_hari / hitung_interval_spawn(hari))
+
+
+## Pre-roll plan ukuran grup memakai RNG pelanggan hari itu.
+func _susun_plan_grup(hari: int) -> void:
+	_plan_grup.clear()
+	if _seating_manager == null:
+		return
+	var jumlah := jumlah_grup_hari(hari)
+	for i in range(jumlah):
+		_plan_grup.append(_seating_manager.roll_ukuran_grup(hari))
+
+
+func _hitung_target_harian() -> int:
+	var total_serving := 0
+	for size in _plan_grup:
+		total_serving += size
+	var potensi := total_serving * HARGA_BASE
+	var persen := clampf(0.45 + 0.01 * float(GameManager.hari_sekarang - 1), 0.45, 0.65)
+	return int(potensi * persen)
+
+
+func _rata_bintang() -> float:
+	if daftar_bintang.is_empty():
+		return 0.0
+	var jumlah := 0
+	for b in daftar_bintang:
+		jumlah += b
+	return float(jumlah) / float(daftar_bintang.size())
+
+
+func _emit_rata_bintang() -> void:
+	Events.rata_bintang_berubah.emit(_rata_bintang(), daftar_bintang.size())
+
+
+func _emit_pendapatan() -> void:
+	Events.pendapatan_harian_berubah.emit(pendapatan_hari, target_harian)
 
 
 func mulai_hari() -> void:
@@ -53,6 +104,10 @@ func mulai_hari() -> void:
 	pelanggan_menyerah = 0
 	pendapatan_hari = 0
 	daftar_bintang.clear()
+
+	# Susun rencana grup & target harian dari RNG pelanggan hari ini.
+	_susun_plan_grup(GameManager.hari_sekarang)
+	target_harian = _hitung_target_harian()
 
 	if _day_timer:
 		_day_timer.one_shot = true
@@ -67,12 +122,14 @@ func mulai_hari() -> void:
 
 	Events.hari_mulai.emit(GameManager.hari_sekarang)
 	Events.hari_progress_berubah.emit(1.0)
+	_emit_pendapatan()
+	_emit_rata_bintang()
 
 	# Hari awal mulai lebih santai namun pelanggan pertama tetap datang cukup cepat
 	var delay_awal := clampf(2.5 - float(GameManager.hari_sekarang - 1) * 0.2, 1.5, 2.5)
 	get_tree().create_timer(delay_awal, false).timeout.connect(func():
-		if hari_aktif and not menunggu_tutup and _seating_manager:
-			_seating_manager.spawn_grup_pelanggan()
+		if hari_aktif and not menunggu_tutup:
+			_coba_spawn_dari_plan()
 	)
 
 
@@ -89,8 +146,22 @@ func _process(_delta: float) -> void:
 
 
 func _on_spawn_timeout() -> void:
-	if hari_aktif and not menunggu_tutup and _seating_manager:
-		_seating_manager.spawn_grup_pelanggan()
+	if hari_aktif and not menunggu_tutup:
+		_coba_spawn_dari_plan()
+
+
+## Coba spawn grup terdepan dari plan. Bila meja/antrean penuh, grup TIDAK dibuang
+## dan akan dicoba lagi pada tick berikutnya.
+func _coba_spawn_dari_plan() -> bool:
+	if _seating_manager == null:
+		return false
+	if _plan_grup.is_empty():
+		return false
+	var jumlah := _plan_grup[0]
+	if _seating_manager.spawn_grup_pelanggan(jumlah):
+		_plan_grup.remove_at(0)
+		return true
+	return false
 
 
 func _on_day_timeout() -> void:
@@ -111,6 +182,8 @@ func _on_bintang_diterima(bintang: int, bayaran: int, _terlambat: bool) -> void:
 	pendapatan_hari += bayaran
 	daftar_bintang.append(bintang)
 	GameManager.total_bintang += bintang
+	_emit_pendapatan()
+	_emit_rata_bintang()
 
 
 func _on_pelanggan_menyerah(_customer: Node) -> void:
@@ -119,6 +192,7 @@ func _on_pelanggan_menyerah(_customer: Node) -> void:
 	pelanggan_menyerah += 1
 	daftar_bintang.append(1)
 	GameManager.total_bintang += 1
+	_emit_rata_bintang()
 
 
 func _akhiri_hari() -> void:
@@ -131,19 +205,17 @@ func _akhiri_hari() -> void:
 	if _day_timer:
 		_day_timer.stop()
 
-	var rata_bintang := 5.0
-	if not daftar_bintang.is_empty():
-		var jumlah := 0
-		for b in daftar_bintang:
-			jumlah += b
-		rata_bintang = float(jumlah) / float(daftar_bintang.size())
+	var rata_bintang := 5.0 if daftar_bintang.is_empty() else _rata_bintang()
+	var lolos := pendapatan_hari >= target_harian
 
-	var hasil := GameManager.catat_hasil_hari(rata_bintang, not daftar_bintang.is_empty())
+	var hasil := GameManager.catat_hasil_hari(rata_bintang, not daftar_bintang.is_empty(), pendapatan_hari, target_harian)
 	var ringkasan := {
 		"hari": hasil["hari"],
 		"pelanggan_dilayani": pelanggan_dilayani,
 		"pelanggan_menyerah": pelanggan_menyerah,
 		"pendapatan": pendapatan_hari,
+		"target": target_harian,
+		"lolos": lolos,
 		"rata_bintang": rata_bintang,
 		"bad_days": hasil["bad_days"],
 		"uang_total": GameManager.uang,

@@ -3,8 +3,9 @@ extends CharacterBody2D
 
 signal benda_berubah(membawa: Variant)
 
-const SPEED := 140.0
-const SPRINT_SPEED := 220.0
+const WALK_BASE := 140.0
+const SPRINT_BASE := 220.0
+const SPEED_PER_LEVEL := 5.0
 const ARRIVAL_DIST := 14.0
 const STUCK_TRIGGER_DIST := 44.0
 const STUCK_TIMEOUT := 0.35
@@ -20,14 +21,29 @@ var dir_name: String = "front"
 var membawa: Variant = null # null, "tablet", atau Order
 var aksi_setelah_sampai: Callable = Callable()
 var _stuck_timer: float = 0.0
+var walk_speed: float = WALK_BASE
+var sprint_speed: float = SPRINT_BASE
 
 
 func _ready() -> void:
 	target_position = global_position
 	add_to_group("player")
+	_hitung_kecepatan()
+	if not Events.upgrade_dibeli.is_connected(_on_upgrade_dibeli):
+		Events.upgrade_dibeli.connect(_on_upgrade_dibeli)
 	if held_item:
 		held_item.visible = false
 	_update_animasi(false)
+
+
+func _hitung_kecepatan() -> void:
+	var bonus := SPEED_PER_LEVEL * float(GameManager.get_level_upgrade(&"player_speed"))
+	walk_speed = WALK_BASE + bonus
+	sprint_speed = SPRINT_BASE + bonus
+
+
+func _on_upgrade_dibeli(_upgrade: Upgrade) -> void:
+	_hitung_kecepatan()
 
 
 func pergi_ke(tujuan: Vector2, aksi: Callable = Callable()) -> void:
@@ -77,7 +93,7 @@ func _physics_process(delta: float) -> void:
 	if dir.length() < 2.0:
 		dir = target_position - global_position
 
-	var current_speed := SPRINT_SPEED if Input.is_action_pressed("Sprint") else SPEED
+	var current_speed := sprint_speed if Input.is_action_pressed("Sprint") else walk_speed
 	var step_speed := minf(current_speed, maxf(dir.length(), 1.0) / maxf(delta, 0.001))
 	velocity = dir.normalized() * step_speed
 

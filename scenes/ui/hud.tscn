@@ -26,7 +26,20 @@ bg_color = Color(0, 0, 0, 0)
 bg_color = Color(0.8784314, 0.1882353, 0.61960787, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmx7s"]
-bg_color = Color(0, 0, 0, 0)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07058824, 0.078431375, 0.14901961, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="HUD" type="CanvasLayer" unique_id=773526092]
 layer = 10
@@ -43,15 +56,15 @@ mouse_filter = 2
 theme = SubResource("Theme_id6wp")
 
 [node name="TopRight" type="VBoxContainer" parent="Root" unique_id=135498066]
-custom_minimum_size = Vector2(250, 0)
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -266.0
+offset_left = -336.0
 offset_top = 12.0
 offset_right = -16.0
-offset_bottom = 96.0
+offset_bottom = 140.0
 grow_horizontal = 0
 theme_override_constants/separation = 8
 
@@ -71,10 +84,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.8784314, 0.1882353, 0.61960787, 1)
 
-[node name="MoneyLabel" type="Label" parent="Root/TopRight/StatusPanel/StatusBox/Row" unique_id=589971770]
+[node name="IncomeLabel" type="Label" parent="Root/TopRight/StatusPanel/StatusBox/Row" unique_id=589971770]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 2
+text = "Rp 0 / Rp 0"
+
+[node name="RatingLabel" type="Label" parent="Root/TopRight/StatusPanel/StatusBox" unique_id=589971771]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
+text = "★ —"
 
 [node name="StatusLabel" type="Label" parent="Root/TopRight/StatusPanel/StatusBox" unique_id=1277950034]
 unique_name_in_owner = true
@@ -108,9 +128,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -220.0
+offset_left = -340.0
 offset_top = -52.0
-offset_right = 220.0
+offset_right = 340.0
 offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -120,6 +140,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_vmx7s")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 
 [node name="ToastLabel" type="Label" parent="Root" unique_id=1196876443]
@@ -141,3 +162,22 @@ grow_vertical = 0
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Root" unique_id=1196876444]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -30.0
+offset_right = -16.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.75, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "Esc → Pause"
+horizontal_alignment = 2

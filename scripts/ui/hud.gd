@@ -16,7 +16,8 @@ const DISPLAY_TIME := 5.0
 const NOTIF_DISPLAY_TIME := 5.0
 
 @onready var day_label: Label = %DayLabel
-@onready var money_label: Label = %MoneyLabel
+@onready var income_label: Label = %IncomeLabel
+@onready var rating_label: Label = %RatingLabel
 @onready var status_label: Label = %StatusLabel
 @onready var day_bar: ProgressBar = %DayBar
 @onready var order_queue: Control = %OrderQueue
@@ -35,14 +36,16 @@ var _notif_seq: int = 0
 
 
 func _ready() -> void:
-	set_money(GameManager.uang)
+	set_income(0, 0)
+	set_rating(0.0, 0)
 	set_day(GameManager.hari_sekarang)
 	set_bad_days(GameManager.bad_days)
 	set_day_progress(1.0)
 	set_board([])
 	_update_prompt_benda(null)
 
-	Events.uang_berubah.connect(set_money)
+	Events.pendapatan_harian_berubah.connect(set_income)
+	Events.rata_bintang_berubah.connect(set_rating)
 	Events.bad_day_berubah.connect(set_bad_days)
 	Events.hari_mulai.connect(func(hari: int): set_day(hari))
 	Events.hari_progress_berubah.connect(set_day_progress)
@@ -72,8 +75,15 @@ func _update_prompt_benda(membawa: Variant) -> void:
 		show_interact_prompt("Membawa: %s (Meja %d) — Klik Meja %d" % [ord.dish.nama, ord.table_number, ord.table_number])
 
 
-func set_money(amount: int) -> void:
-	money_label.text = "Rp %s" % format_rupiah(amount)
+func set_income(pendapatan: int, target: int) -> void:
+	income_label.text = "Rp %s / Rp %s" % [format_rupiah(pendapatan), format_rupiah(target)]
+
+
+func set_rating(rata: float, jumlah: int) -> void:
+	if jumlah <= 0:
+		rating_label.text = "★ —"
+	else:
+		rating_label.text = "★ %.1f" % rata
 
 
 func set_day(day: int) -> void:

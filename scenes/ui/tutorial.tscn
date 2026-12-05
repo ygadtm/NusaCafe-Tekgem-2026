@@ -95,7 +95,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=916001004]
-custom_minimum_size = Vector2(540, 0)
+custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
@@ -110,16 +110,25 @@ theme_override_font_sizes/font_size = 20
 text = "PANDUAN CEPAT NUSA CAFE"
 horizontal_alignment = 1
 
-[node name="Steps" type="Label" parent="CenterContainer/Panel/VBox" unique_id=916001007]
+[node name="Steps" type="RichTextLabel" parent="CenterContainer/Panel/VBox" unique_id=916001007]
 layout_mode = 2
-text = "1. Klik kiri lantai atau objek untuk bergerak (tahan Shift untuk Sprint).
-2. Saat pelanggan meminta tablet, klik Rak Tablet di konter lalu klik Meja tujuan.
-3. Setelah pelanggan memesan, ambil manual tablet dari Meja (kembalikan ke Rak Tablet atau antar ke meja lain).
-4. Pesanan Nasi Goreng Neon dimasak Robot Koki (15 detik). Ambil di Konter lalu antar ke Meja!
-5. Setelah pelanggan selesai makan (ikon koin emas), klik Meja untuk ambil bayaran lalu bersihkan piring kotor.
-6. Beli Robot Pelayan di Toko untuk otomatis mengambil tablet, bayaran, dan membersihkan piring kotor.
-   * Jaga rata-rata bintang >= 2.5 ★ (kuota Warning Day 1 hari; gagal lagi = Game Over)."
-autowrap_mode = 2
+theme_override_constants/line_separation = 6
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "[b]Tujuan:[/b] Capai target pendapatan setiap hari. Satu-satunya cara kalah adalah gagal target 2x seumur run.
+
+[ul]
+[li]Klik kiri lantai atau objek untuk bergerak. Tahan [b]Shift[/b] untuk Sprint.[/li]
+[li]Saat pelanggan minta tablet, ambil di [b]Rak Tablet[/b] lalu klik [b]Meja[/b] tujuan.[/li]
+[li]Setelah memesan, ambil tablet dari meja dan kembalikan ke rak (atau antar ke meja lain).[/li]
+[li]Pesanan dimasak Robot Koki. Ambil di [b]Konter[/b] lalu antar ke Meja.[/li]
+[li]Setelah pelanggan selesai makan (ikon koin emas), klik Meja untuk ambil bayaran lalu bersihkan piring.[/li]
+[li]Bintang memengaruhi bayaran: 5★ +20%, 3★ normal, 1★ -20%. Terlambat -15%.[/li]
+[li]Gagal target = [color=#ff5d7a]WARNING DAY[/color] (nyawa kedua). Hari bagus tidak menghapus warning. Gagal lagi = Game Over.[/li]
+[li]Di antara hari: Ringkasan -> [b]LANJUT[/b] -> Shop. Beli upgrade, lalu tekan [b]MULAI HARI[/b] berikutnya.[/li]
+[/ul]"
+fit_content = true
+scroll_active = false
 
 [node name="StartButton" type="Button" parent="CenterContainer/Panel/VBox" unique_id=916001008]
 unique_name_in_owner = true

@@ -297,7 +297,7 @@ func _kirim_pesanan_otomatis() -> void:
 	order.table_number = table_number
 	order.dish = dish
 	order.servings = maxi(pelanggan_aktif.size(), 1)
-	order.cook_time_total = dish.waktu_masak
+	order.cook_time_total = dish.waktu_masak * GameManager.faktor_waktu_masak()
 	order.time_left = Order.SERVICE_TIME
 	pesanan_aktif = order
 
@@ -331,8 +331,10 @@ func _sajikan_makanan(order: Order) -> void:
 	var pengali_bayar := 1.0
 	if pelanggan_aktif.size() > 0 and is_instance_valid(pelanggan_aktif[0]) and pelanggan_aktif[0].customer_type:
 		pengali_bayar = pelanggan_aktif[0].customer_type.pengali_bayar
-	var multiplier := (0.85 if terlambat_akhir else 1.0) * pengali_bayar
-	tagihan_akhir = int(round(order.dish.harga * order.servings * multiplier))
+	var multiplier := _star_multiplier(bintang_akhir) * (0.85 if terlambat_akhir else 1.0) * pengali_bayar
+	tagihan_akhir = int(round(
+		float(order.dish.harga) * GameManager.faktor_harga_menu() * float(order.servings) * multiplier
+	))
 
 	for p in pelanggan_aktif:
 		if is_instance_valid(p):
@@ -356,6 +358,20 @@ func _sajikan_makanan(order: Order) -> void:
 
 	pesanan_aktif = null
 	Events.makanan_diantar.emit(order)
+
+
+func _star_multiplier(bintang: int) -> float:
+	match clampi(bintang, 1, 5):
+		1:
+			return 0.8
+		2:
+			return 0.9
+		3:
+			return 1.0
+		4:
+			return 1.1
+		_:
+			return 1.2
 
 
 func _selesai_makan() -> void:

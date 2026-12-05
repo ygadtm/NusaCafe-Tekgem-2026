@@ -22,6 +22,8 @@ signal demo_selesai
 
 # Sinyal helper UI & sinkronisasi HUD
 signal uang_berubah(uang_baru: int)
+signal pendapatan_harian_berubah(pendapatan: int, target: int)
+signal rata_bintang_berubah(rata: float, jumlah: int)
 signal bad_day_berubah(jumlah_bad_day: int)
 signal hari_progress_berubah(rasio: float)
 signal papan_pesanan_berubah(daftar_tiket: Array)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"robot_speed"
+kategori = "robot"
+nama = "Kecepatan Robot Lv. 4"
+deskripsi = "Robot bergerak +4 px/s lebih cepat (total 86 px/s)."
+harga = 400000
+level = 4

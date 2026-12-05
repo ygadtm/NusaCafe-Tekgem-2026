@@ -93,7 +93,7 @@ text = "Pelanggan Menyerah: 0"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3647059, 1, 0.6039216, 1)
-text = "Pendapatan Hari Ini: Rp 0"
+text = "Pendapatan: Rp 0 / Rp 0 (target)"
 
 [node name="StarLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001010]
 unique_name_in_owner = true
@@ -109,13 +109,20 @@ text = "Saldo Kas: Rp 0"
 [node name="StatusLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001012]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Status Kafe: NORMAL DAY"
+text = "TARGET TERCAPAI"
+
+[node name="WarningLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=911001016]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3647059, 0.47843137, 1)
+text = "WARNING DAY — sisa 1 kesempatan"
 
 [node name="Buttons" type="HBoxContainer" parent="CenterContainer/Panel/VBox" unique_id=911001013]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="ShopButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=911001014]
+[node name="LanjutButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=911001014]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -123,9 +130,9 @@ size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
-text = "TOKO (SHOP)"
+text = "LANJUT"
 
-[node name="NextDayButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=911001015]
+[node name="MenuButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=911001015]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -133,4 +140,4 @@ size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
-text = "LANJUT HARI"
+text = "MENU UTAMA"

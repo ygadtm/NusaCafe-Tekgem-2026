@@ -1,6 +1,7 @@
 extends Node2D
 
 const ROBOT_SCENE := preload("res://scenes/actors/Robot.tscn")
+const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 
 @onready var nav_region: NavigationRegion2D = $Wordl/NavigationRegion2D
 @onready var objects_container: Node2D = $Object
@@ -90,10 +91,10 @@ func _hubungkan_sinyal() -> void:
 
 	if tutorial_panel.has_signal("tutorial_selesai"):
 		tutorial_panel.tutorial_selesai.connect(_on_tutorial_selesai)
-	if daily_summary.has_signal("buka_shop"):
-		daily_summary.buka_shop.connect(_on_buka_shop)
-	if daily_summary.has_signal("lanjut_hari"):
-		daily_summary.lanjut_hari.connect(_on_lanjut_hari)
+	if daily_summary.has_signal("lanjut_ke_shop"):
+		daily_summary.lanjut_ke_shop.connect(_on_summary_lanjut)
+	if daily_summary.has_signal("menu_utama"):
+		daily_summary.menu_utama.connect(_on_summary_menu)
 	if shop_panel.has_signal("shop_ditutup"):
 		shop_panel.shop_ditutup.connect(_on_shop_ditutup)
 
@@ -131,18 +132,22 @@ func _on_hari_selesai(ringkasan: Dictionary) -> void:
 	daily_summary.tampilkan(ringkasan)
 
 
-func _on_buka_shop() -> void:
+## Summary [LANJUT] -> tampilkan Shop (mode antar-hari).
+func _on_summary_lanjut() -> void:
 	daily_summary.visible = false
 	shop_panel.buka()
 
 
+## Summary [MENU UTAMA] -> simpan progres lalu kembali ke menu utama.
+func _on_summary_menu() -> void:
+	# Maju satu hari agar "Lanjutkan" tidak mengulang hari yang sudah selesai.
+	GameManager.lanjut_hari_berikutnya()
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+
+## Shop [MULAI HARI X] -> mulai hari berikutnya.
 func _on_shop_ditutup() -> void:
 	shop_panel.visible = false
-	daily_summary.tampilkan(GameManager.ringkasan_terakhir)
-
-
-func _on_lanjut_hari() -> void:
-	daily_summary.visible = false
 	GameManager.lanjut_hari_berikutnya()
 	click_manager.input_blocked = false
 	day_manager.mulai_hari()

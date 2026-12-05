@@ -90,9 +90,17 @@ func spawn_grup_pelanggan(jumlah: int = -1) -> bool:
 	return true
 
 
+## Dipakai DayManager untuk menyusun plan grup harian.
+func roll_ukuran_grup(hari: int) -> int:
+	return _pilih_ukuran_grup_untuk(hari)
+
+
 func _pilih_ukuran_grup() -> int:
+	return _pilih_ukuran_grup_untuk(GameManager.hari_sekarang)
+
+
+func _pilih_ukuran_grup_untuk(hari: int) -> int:
 	var roll := randf()
-	var hari := GameManager.hari_sekarang
 	if hari <= 1:
 		return 1 if roll < 0.70 else 2
 	if hari == 2:

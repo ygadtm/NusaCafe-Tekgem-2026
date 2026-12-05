@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"player_speed"
+kategori = "skill"
+nama = "Kecepatan Player Lv. 5"
+deskripsi = "Kecepatan jalan & sprint +5 px/s (total 165/245 px/s)."
+harga = 480000
+level = 5

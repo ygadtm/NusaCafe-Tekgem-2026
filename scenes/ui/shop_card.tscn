@@ -34,7 +34,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.3019608, 0.9411765, 0.9019608, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 16
-text = "Robot Pelayan Lv. 1"
+text = "Robot Pelayan"
+
+[node name="LevelLabel" type="Label" parent="HBox/Info" unique_id=912001008]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "Lv. 1 / 5"
 
 [node name="DescLabel" type="Label" parent="HBox/Info" unique_id=912001005]
 unique_name_in_owner = true
