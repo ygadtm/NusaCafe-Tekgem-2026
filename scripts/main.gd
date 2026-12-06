@@ -17,6 +17,7 @@ const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 @onready var demo_complete_panel: Control = $UI/DemoComplete
 @onready var tutorial_panel: Control = $UI/Tutorial
 @onready var pause_menu: Control = $UI/PauseMenu
+@onready var hud: GameHUD = $HUD
 
 var _robot_instance: Robot = null
 
@@ -88,6 +89,8 @@ func _hubungkan_sinyal() -> void:
 	Events.game_over.connect(_on_game_over)
 	Events.demo_selesai.connect(_on_demo_selesai)
 	Events.upgrade_dibeli.connect(_on_upgrade_dibeli)
+
+	hud.pause_pressed.connect(_on_pause_button)
 
 	if tutorial_panel.has_signal("tutorial_selesai"):
 		tutorial_panel.tutorial_selesai.connect(_on_tutorial_selesai)
@@ -163,9 +166,18 @@ func _on_demo_selesai() -> void:
 	demo_complete_panel.tampilkan(GameManager.ringkasan_terakhir)
 
 
+func _boleh_pause() -> bool:
+	return not (tutorial_panel.visible or daily_summary.visible or shop_panel.visible or game_over_panel.visible or demo_complete_panel.visible)
+
+
+func _on_pause_button() -> void:
+	if _boleh_pause():
+		pause_menu.toggle_pause()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		if tutorial_panel.visible or daily_summary.visible or shop_panel.visible or game_over_panel.visible or demo_complete_panel.visible:
+		if not _boleh_pause():
 			return
 		pause_menu.toggle_pause()
 		get_viewport().set_input_as_handled()

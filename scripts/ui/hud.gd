@@ -1,6 +1,8 @@
 class_name GameHUD
 extends CanvasLayer
 
+signal pause_pressed
+
 const MAX_QUEUE_VISIBLE := 3
 const C_TEXT := Color("e8f7ff")
 const C_GOOD := Color("5dff9a")
@@ -24,6 +26,7 @@ const NOTIF_DISPLAY_TIME := 5.0
 @onready var prompt_panel: PanelContainer = %PromptPanel
 @onready var prompt_label: Label = %PromptLabel
 @onready var toast_label: Label = %ToastLabel
+@onready var pause_button: Button = %PauseButton
 
 var _toast_tween: Tween
 var _queue_cards: Array[Control] = []
@@ -53,6 +56,8 @@ func _ready() -> void:
 	Events.makanan_siap.connect(_on_makanan_siap)
 	Events.bintang_diterima.connect(show_rating)
 	Events.toast_tampil.connect(func(teks: String, warna: Color): show_toast(teks, warna, 2.2))
+
+	pause_button.pressed.connect(func(): pause_pressed.emit())
 
 	call_deferred("_hubungkan_player")
 
