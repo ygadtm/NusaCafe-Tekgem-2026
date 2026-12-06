@@ -48,6 +48,22 @@ func setup(board: Node, home_pos: Vector2) -> void:
 	global_position = home_pos
 
 
+## Kembali ke titik home (dipanggil tiap awal hari). Lepas tugas yang diklaim
+## lalu cari tugas baru bila ada.
+func kembali_ke_home() -> void:
+	if task_board and task_board.has_method("release_task"):
+		task_board.release_task(self)
+	target_table = null
+	current_task_type = -1
+	_stuck_timer = 0.0
+	velocity = Vector2.ZERO
+	global_position = home_position
+	state = State.IDLE
+	_pakai_skin_tablet(false)
+	_play_anim("idle")
+	_cek_tugas_berikutnya()
+
+
 func _hitung_kecepatan() -> void:
 	speed = BASE_SPEED + SPEED_PER_LEVEL * float(GameManager.get_level_upgrade(&"robot_speed"))
 

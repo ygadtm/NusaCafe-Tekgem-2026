@@ -73,6 +73,18 @@ func taruh_benda() -> void:
 	benda_berubah.emit(membawa)
 
 
+func kembali_ke(pos: Vector2) -> void:
+	global_position = pos
+	target_position = pos
+	velocity = Vector2.ZERO
+	is_moving = false
+	aksi_setelah_sampai = Callable()
+	_stuck_timer = 0.0
+	if nav_agent:
+		nav_agent.target_position = pos
+	_update_animasi(false)
+
+
 func _physics_process(delta: float) -> void:
 	if not is_moving:
 		velocity = Vector2.ZERO

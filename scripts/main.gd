@@ -17,6 +17,7 @@ const SLOT_RAK_TABLET: Vector2 = Vector2(530, 203)
 @onready var nav_region: NavigationRegion2D = $Wordl/NavigationRegion2D
 @onready var objects_container: Node2D = $Object
 @onready var robot_home_point: Marker2D = $Markers/RobotHomePoint
+@onready var player: Player = $Object/MC
 
 @onready var click_manager: ClickManager = $Managers/ClickManager
 @onready var task_board: TaskBoard = $Managers/TaskBoard
@@ -33,6 +34,7 @@ const SLOT_RAK_TABLET: Vector2 = Vector2(530, 203)
 
 var _robot_instance: Robot = null
 var _rak_tablet_extra: TabletRack = null
+var _player_spawn: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func _ready() -> void:
 	_cek_dan_spawn_robot()
 	_cek_dan_spawn_meja()
 	_cek_dan_spawn_rak_tablet()
+	_player_spawn = player.global_position
 	AudioManager.play_bgm("gameplay")
 
 	if not GameManager.tutorial_selesai and GameManager.hari_sekarang == 1:
@@ -104,6 +107,7 @@ func _hubungkan_sinyal() -> void:
 	Events.game_over.connect(_on_game_over)
 	Events.demo_selesai.connect(_on_demo_selesai)
 	Events.upgrade_dibeli.connect(_on_upgrade_dibeli)
+	Events.hari_mulai.connect(_on_hari_mulai)
 
 	hud.pause_pressed.connect(_on_pause_button)
 
@@ -212,6 +216,14 @@ func _on_tutorial_selesai() -> void:
 func _on_hari_selesai(ringkasan: Dictionary) -> void:
 	click_manager.input_blocked = true
 	daily_summary.tampilkan(ringkasan)
+
+
+## Tiap hari dimulai, MC dan robot kembali ke titik spawn/home.
+func _on_hari_mulai(_hari: int) -> void:
+	if player:
+		player.kembali_ke(_player_spawn)
+	if _robot_instance and is_instance_valid(_robot_instance):
+		_robot_instance.kembali_ke_home()
 
 
 ## Summary [LANJUT] -> tampilkan Shop (mode antar-hari).
