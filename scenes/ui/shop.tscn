@@ -119,7 +119,7 @@ size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_8v20v")
 theme_override_styles/hover = SubResource("StyleBoxFlat_taknd")
-text = "SKILL"
+text = "UPGRADE"
 
 [node name="TabRecipeButton" type="Button" parent="CenterContainer/Panel/VBox/Tabs" unique_id=913001012]
 unique_name_in_owner = true
