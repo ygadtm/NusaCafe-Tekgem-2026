@@ -253,10 +253,10 @@ func _aksi_pemain(player: Node) -> void:
 			if player.membawa == null and tablet_siap_diambil:
 				_ambil_tablet_oleh_pemain(player)
 		State.SIAP_BAYAR:
-			if player.membawa == null:
+			if player.membawa == null or (player.membawa is String and player.membawa == "tablet"):
 				_ambil_bayaran()
 			else:
-				Events.toast_tampil.emit("Kosongkan tangan untuk mengambil bayaran!", Color("ffd94d"))
+				Events.toast_tampil.emit("Taruh makanan dulu untuk mengambil bayaran!", Color("ffd94d"))
 		State.KOTOR:
 			if player.membawa == null:
 				if tablet_siap_diambil:
