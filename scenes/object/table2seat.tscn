@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dtnixflkv0rat" path="res://assets/environtment/furniture/kursimeja - Copy.png" id="1_jpd5f"]
 [ext_resource type="Texture2D" uid="uid://c5mhm5qm56r8e" path="res://assets/environtment/furniture/platesheet.png" id="2_6abj0"]
-[ext_resource type="Texture2D" uid="uid://8270duy0g28x" path="res://assets/environtment/furniture/DirtyIcon.png" id="3_anov1"]
 [ext_resource type="Texture2D" uid="uid://4duv6cwy5nfp" path="res://assets/items/TabletPelanggan.png" id="4_m4xf3"]
 [ext_resource type="Texture2D" uid="uid://myp4p0tgfniq" path="res://assets/items/bubble_tab.png" id="5_pbx2k"]
 [ext_resource type="Texture2D" uid="uid://ce3l70l1e5fyj" path="res://assets/items/Clock.png" id="6_gfdmc"]
@@ -674,13 +673,6 @@ position = Vector2(67, 39)
 scale = Vector2(0.5, 0.53125)
 texture = ExtResource("2_6abj0")
 hframes = 4
-
-[node name="dirtiicon" type="Sprite2D" parent="." unique_id=1050861095]
-visible = false
-z_index = 4
-position = Vector2(160, 70)
-scale = Vector2(0.5424805, 0.57275397)
-texture = ExtResource("3_anov1")
 
 [node name="TabletSpot" type="Marker2D" parent="." unique_id=718096848]
 visible = false

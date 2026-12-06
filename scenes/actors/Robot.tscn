@@ -347,7 +347,3 @@ shape = SubResource("RectangleShape2D_robot")
 [node name="NavAgent" type="NavigationAgent2D" parent="." unique_id=774400104]
 path_desired_distance = 6.0
 
-[node name="HeldItem" type="Sprite2D" parent="." unique_id=774400105]
-visible = false
-z_index = 1
-position = Vector2(0, -24)

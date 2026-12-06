@@ -8,11 +8,12 @@ const SPEED_PER_LEVEL := 4.0
 const CLEAN_DURATION := 2.0
 const PICKUP_DURATION := 0.5
 const ARRIVAL_DIST := 14.0
-const TABLET_SHEET := preload("res://assets/items/Tablet.png")
+const TABLET_FRAMES := preload("res://resources/robot_tablet_frames.tres")
 
 @onready var anim: AnimatedSprite2D = $Anim
 @onready var nav_agent: NavigationAgent2D = $NavAgent
-@onready var held_item: Sprite2D = $HeldItem
+
+var _base_frames: SpriteFrames = null
 
 var task_board: Node = null
 var home_position: Vector2 = Vector2(960, 290)
@@ -30,13 +31,7 @@ func _ready() -> void:
 	_hitung_kecepatan()
 	if not Events.upgrade_dibeli.is_connected(_on_upgrade_dibeli):
 		Events.upgrade_dibeli.connect(_on_upgrade_dibeli)
-	if held_item:
-		var atlas := AtlasTexture.new()
-		atlas.atlas = TABLET_SHEET
-		atlas.region = Rect2(64, 0, 32, 48)
-		held_item.texture = atlas
-		held_item.scale = Vector2(0.75, 0.75)
-		held_item.visible = false
+	_base_frames = anim.sprite_frames
 	if not Events.tablet_siap_diambil.is_connected(_on_tugas_baru):
 		Events.tablet_siap_diambil.connect(_on_tugas_baru)
 	if not Events.meja_siap_bayar.is_connected(_on_tugas_baru):
@@ -59,6 +54,16 @@ func _hitung_kecepatan() -> void:
 
 func _on_upgrade_dibeli(_upgrade: Upgrade) -> void:
 	_hitung_kecepatan()
+
+
+func _pakai_skin_tablet(aktif: bool) -> void:
+	if anim == null:
+		return
+	var frames: SpriteFrames = (TABLET_FRAMES if aktif else _base_frames) as SpriteFrames
+	if frames == null or anim.sprite_frames == frames:
+		return
+	anim.sprite_frames = frames
+	_play_anim("walk_" + _dir_name)
 
 
 func _on_tugas_baru(_table: Node) -> void:
@@ -142,8 +147,7 @@ func _physics_process(delta: float) -> void:
 				rack = TabletRack.cari_dengan_ruang(get_tree())
 			if rack == null or not is_instance_valid(rack):
 				_rak_tujuan = null
-				if held_item:
-					held_item.visible = false
+				_pakai_skin_tablet(false)
 				state = State.IDLE
 				_cek_tugas_berikutnya()
 				return
@@ -151,8 +155,7 @@ func _physics_process(delta: float) -> void:
 				rack.kembalikan_tablet()
 				_rak_tujuan = null
 				AudioManager.play_sfx("dish_dropoff")
-				if held_item:
-					held_item.visible = false
+				_pakai_skin_tablet(false)
 				state = State.IDLE
 				_cek_tugas_berikutnya()
 		State.RETURNING_HOME:
@@ -178,8 +181,7 @@ func _selesaikan_tugas_di_meja() -> void:
 					var rack := TabletRack.pilih_untuk_kembali(asal, get_tree())
 					_rak_tujuan = rack
 					if rack:
-						if held_item:
-							held_item.visible = true
+						_pakai_skin_tablet(true)
 						state = State.RETURNING_TABLET
 						_stuck_timer = 0.0
 						if nav_agent:

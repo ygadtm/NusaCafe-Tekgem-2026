@@ -4,6 +4,7 @@ extends Node
 const CUSTOMER_SCENE := preload("res://scenes/actors/Customer.tscn")
 const CUSTOMER_TYPES: Array[CustomerType] = [
 	preload("res://resources/customer_types/lokal.tres"),
+	preload("res://resources/customer_types/lokal2.tres"),
 	preload("res://resources/customer_types/preman.tres"),
 ]
 
@@ -22,6 +23,10 @@ var _queue_slots: Array[Marker2D] = []
 var tables: Array[Table] = []
 var antrean: Array[Dictionary] = [] # [{"customers": Array[Customer], "slot_idx": int}]
 var _pelanggan_di_kafe: Array[Customer] = []
+
+# Jamin tiap tipe pelanggan muncul minimal sekali per hari (termasuk Pemuda Lokal).
+var _tipe_wajib: Array[CustomerType] = []
+var _hari_tipe: int = -1
 
 
 func _ready() -> void:
@@ -128,6 +133,18 @@ func _pilih_ukuran_grup_untuk(hari: int) -> int:
 
 
 func _pilih_tipe_pelanggan() -> CustomerType:
+	# Di awal tiap hari, siapkan satu salinan tiap tipe lalu acak urutannya.
+	# Dengan begitu tiap tipe (termasuk Pemuda Lokal) pasti muncul sebelum berulang.
+	if _hari_tipe != GameManager.hari_sekarang:
+		_hari_tipe = GameManager.hari_sekarang
+		_tipe_wajib.clear()
+		for t in CUSTOMER_TYPES:
+			_tipe_wajib.append(t)
+		_tipe_wajib.shuffle()
+	if not _tipe_wajib.is_empty():
+		var tipe_wajib: CustomerType = _tipe_wajib.pop_back()
+		return tipe_wajib
+
 	var total_bobot := 0.0
 	for t in CUSTOMER_TYPES:
 		total_bobot += t.bobot_muncul

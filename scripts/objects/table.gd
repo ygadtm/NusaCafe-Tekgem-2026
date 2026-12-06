@@ -23,7 +23,6 @@ const PIXEL_FONT := preload("res://assets/fonts/HS_LunaObscura.otf")
 
 @onready var seats_container: Node2D = $seats
 @onready var plates_container: Node2D = $plate
-@onready var dirty_icon: Sprite2D = $dirtiicon
 @onready var tablet_spot: Marker2D = $TabletSpot
 @onready var holo_anim: AnimatedSprite2D = $TabletSpot/HoloAnim
 @onready var request_bub: AnimatedSprite2D = $RequestBub
@@ -143,8 +142,6 @@ func _update_order_bar_color(rasio: float) -> void:
 
 
 func _reset_visual() -> void:
-	if dirty_icon:
-		dirty_icon.visible = false
 	if tablet_spot:
 		tablet_spot.visible = false
 	if holo_anim:
@@ -551,8 +548,6 @@ func _ambil_bayaran() -> void:
 
 	state = State.KOTOR
 	diklaim_robot = false
-	if dirty_icon:
-		dirty_icon.visible = true
 	Events.meja_kotor.emit(self)
 
 
