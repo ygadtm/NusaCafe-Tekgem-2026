@@ -22,7 +22,7 @@ func _ready() -> void:
 
 func tampilkan(ringkasan: Dictionary) -> void:
 	var hari := int(ringkasan.get("hari", GameManager.hari_sekarang))
-	detail_label.text = "Selamat! Kamu berhasil menyelesaikan Demo MVP Nusa Cafe hingga Hari %d.\nTotal Bintang: %d ★ • Saldo Akhir: Rp %s" % [
+	detail_label.text = "Selamat! Kamu berhasil menyelesaikan Demo Nusa Cafe hingga Hari %d.\nTotal Bintang: %d ★ • Saldo Akhir: Rp %s" % [
 		hari,
 		GameManager.total_bintang,
 		GameHUD.format_rupiah(GameManager.uang),
