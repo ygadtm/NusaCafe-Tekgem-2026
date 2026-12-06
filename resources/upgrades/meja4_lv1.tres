@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"meja4"
+kategori = "skill"
+nama = "Tambah Meja 4 Kursi Lv. 1"
+deskripsi = "Menambah 1 meja 4 kursi di sisi kiri kafe."
+harga = 3250000
+level = 1
+butuh_hari = 9

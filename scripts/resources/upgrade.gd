@@ -7,3 +7,4 @@ extends Resource
 @export_multiline var deskripsi: String = ""
 @export var harga: int = 100000
 @export var level: int = 1
+@export var butuh_hari: int = 0

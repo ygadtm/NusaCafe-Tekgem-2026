@@ -7,6 +7,7 @@ const MAX_BAD_DAYS := MAX_WARNING_DAYS + 1
 # Semua id upgrade yang dilacak (generalisasi simpan/muat).
 const UPGRADE_IDS: Array[StringName] = [
 	&"robot", &"robot_speed", &"player_speed", &"cook_speed", &"menu_price",
+	&"meja2", &"meja4",
 ]
 
 var menu: Array[Dish] = []
@@ -146,6 +147,9 @@ func bisa_beli_upgrade(upgrade: Upgrade) -> bool:
 		return false
 	# Kecepatan robot hanya bisa dibeli setelah robot dimiliki.
 	if upgrade.id == &"robot_speed" and get_level_upgrade(&"robot") < 1:
+		return false
+	# Upgrade dengan syarat hari baru terbuka setelah hari tersebut selesai.
+	if upgrade.butuh_hari > 0 and hari_sekarang < upgrade.butuh_hari:
 		return false
 	if uang < upgrade.harga:
 		return false

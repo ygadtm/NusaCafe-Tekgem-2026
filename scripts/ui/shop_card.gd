@@ -161,6 +161,10 @@ func refresh_status() -> void:
 		buy_button.text = "BELI"
 		buy_button.disabled = false
 		_apply_buy_style(C_GREEN, C_TEXT_DARK)
+	elif _upgrade.butuh_hari > 0 and GameManager.hari_sekarang < _upgrade.butuh_hari:
+		buy_button.text = "TERKUNCI — SELESAI HARI %d" % _upgrade.butuh_hari
+		buy_button.disabled = true
+		_apply_buy_style(C_DARK, C_TEXT_MUTED)
 	elif GameManager.uang < _upgrade.harga:
 		buy_button.text = "UANG KURANG"
 		buy_button.disabled = true
