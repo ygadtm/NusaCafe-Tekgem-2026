@@ -38,6 +38,7 @@ var pelanggan_aktif: Array = []
 var _pelanggan_tiba: int = 0
 var tablet_terpasang: bool = false
 var tablet_siap_diambil: bool = false
+var tablet_asal_rak: TabletRack = null # rak asal tablet yang terpasang di meja ini
 var pesanan_aktif: Order = null
 var _dish_aktif: Dish = null
 var _piring_aktif: Array[Sprite2D] = []
@@ -231,6 +232,7 @@ func _aksi_pemain(player: Node) -> void:
 	match state:
 		State.MENUNGGU_TABLET:
 			if player.membawa is String and player.membawa == "tablet":
+				tablet_asal_rak = player.tablet_asal
 				player.taruh_benda()
 				_terima_tablet()
 			else:
@@ -274,6 +276,7 @@ func reservasi_dan_dudukkan(grup_pelanggan: Array) -> void:
 	_pelanggan_tiba = 0
 	tablet_terpasang = false
 	tablet_siap_diambil = false
+	tablet_asal_rak = null
 	pesanan_aktif = null
 	_dish_aktif = null
 	_piring_aktif.clear()
@@ -500,8 +503,10 @@ func _ambil_tablet_meja() -> bool:
 
 
 func _ambil_tablet_oleh_pemain(player: Node) -> void:
+	var asal := tablet_asal_rak
 	if _ambil_tablet_meja():
 		player.ambil_benda("tablet")
+		player.tablet_asal = asal
 
 
 func ambil_tablet_oleh_robot() -> bool:
@@ -605,6 +610,7 @@ func _kembalikan_tablet_ke_rak() -> void:
 	if not tablet_terpasang:
 		return
 	tablet_terpasang = false
-	var rack := get_tree().get_first_node_in_group("tablet_rack")
+	var rack := TabletRack.pilih_untuk_kembali(tablet_asal_rak, get_tree())
+	tablet_asal_rak = null
 	if rack and rack.has_method("kembalikan_tablet"):
 		rack.kembalikan_tablet()

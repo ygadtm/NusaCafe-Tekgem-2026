@@ -7,7 +7,7 @@ const MAX_BAD_DAYS := MAX_WARNING_DAYS + 1
 # Semua id upgrade yang dilacak (generalisasi simpan/muat).
 const UPGRADE_IDS: Array[StringName] = [
 	&"robot", &"robot_speed", &"player_speed", &"cook_speed", &"menu_price",
-	&"meja2", &"meja4",
+	&"meja2", &"meja4", &"rak_tablet",
 ]
 
 var menu: Array[Dish] = []

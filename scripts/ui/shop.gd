@@ -5,7 +5,7 @@ signal shop_ditutup
 const SHOP_CARD_SCENE := preload("res://scenes/ui/shop_card.tscn")
 const URUTAN_ID: Array[StringName] = [
 	&"robot", &"robot_speed", &"player_speed", &"cook_speed", &"menu_price",
-	&"meja2", &"meja4",
+	&"meja2", &"meja4", &"rak_tablet",
 ]
 
 @onready var money_label: Label = %MoneyLabel

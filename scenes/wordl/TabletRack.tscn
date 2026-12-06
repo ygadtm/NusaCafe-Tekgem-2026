@@ -40,7 +40,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1kgk"]
-size = Vector2(75, 75)
+size = Vector2(52, 75)
 
 [node name="TabletRack" type="Node2D" unique_id=2133340982]
 script = ExtResource("2_script")

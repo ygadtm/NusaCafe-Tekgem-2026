@@ -19,6 +19,7 @@ var is_moving: bool = false
 var dir_name: String = "front"
 
 var membawa: Variant = null # null, "tablet", atau Order
+var tablet_asal: TabletRack = null # rak asal tablet yang sedang dibawa (bila membawa "tablet")
 var aksi_setelah_sampai: Callable = Callable()
 var _stuck_timer: float = 0.0
 var walk_speed: float = WALK_BASE
@@ -65,6 +66,7 @@ func ambil_benda(benda: Variant) -> void:
 
 func taruh_benda() -> void:
 	membawa = null
+	tablet_asal = null
 	if held_item:
 		held_item.visible = false
 	_update_animasi(is_moving)

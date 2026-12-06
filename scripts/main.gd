@@ -3,6 +3,7 @@ extends Node2D
 const ROBOT_SCENE := preload("res://scenes/actors/Robot.tscn")
 const TABLE2_SCENE := preload("res://scenes/object/table2seat.tscn")
 const TABLE4_SCENE := preload("res://scenes/object/table4seat.tscn")
+const TABLET_RACK_SCENE := preload("res://scenes/wordl/TabletRack.tscn")
 const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 
 # Satu meja tambahan per tipe, di kolom kiri, sebaris dengan baris meja default.
@@ -10,6 +11,8 @@ const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 # (4) 4 2 2 4  -> meja 4 kursi upgrade di (34,445), sebaris baris bawah default.
 const SLOT_MEJA2: Array[Vector2] = [Vector2(34, 313)]
 const SLOT_MEJA4: Array[Vector2] = [Vector2(34, 445)]
+# Rak tablet tambahan, tepat di sebelah kanan rak tablet default pada konter (ada jarak tipis).
+const SLOT_RAK_TABLET: Vector2 = Vector2(530, 203)
 
 @onready var nav_region: NavigationRegion2D = $Wordl/NavigationRegion2D
 @onready var objects_container: Node2D = $Object
@@ -29,6 +32,7 @@ const SLOT_MEJA4: Array[Vector2] = [Vector2(34, 445)]
 @onready var hud: GameHUD = $HUD
 
 var _robot_instance: Robot = null
+var _rak_tablet_extra: TabletRack = null
 
 
 func _ready() -> void:
@@ -37,6 +41,7 @@ func _ready() -> void:
 	_sembunyikan_semua_panel()
 	_cek_dan_spawn_robot()
 	_cek_dan_spawn_meja()
+	_cek_dan_spawn_rak_tablet()
 	AudioManager.play_bgm("gameplay")
 
 	if not GameManager.tutorial_selesai and GameManager.hari_sekarang == 1:
@@ -133,6 +138,8 @@ func _on_upgrade_dibeli(upgrade: Upgrade) -> void:
 		_cek_dan_spawn_robot()
 	elif upgrade and (upgrade.id == &"meja2" or upgrade.id == &"meja4"):
 		_cek_dan_spawn_meja()
+	elif upgrade and upgrade.id == &"rak_tablet":
+		_cek_dan_spawn_rak_tablet()
 
 
 func _cek_dan_spawn_meja() -> void:
@@ -178,6 +185,21 @@ func _refresh_meja() -> void:
 	if seating_manager:
 		seating_manager.refresh_tables()
 	_bake_navigation_mesh()
+
+
+## Spawn rak tablet tambahan (1x) setelah dibeli di shop.
+func _cek_dan_spawn_rak_tablet() -> void:
+	if GameManager.get_level_upgrade(&"rak_tablet") < 1:
+		return
+	if is_instance_valid(_rak_tablet_extra):
+		return
+	# Tempelkan di node konter agar sebaris dengan rak tablet default.
+	var parent: Node = get_tree().get_first_node_in_group("counter")
+	if parent == null:
+		parent = objects_container
+	_rak_tablet_extra = TABLET_RACK_SCENE.instantiate() as TabletRack
+	parent.add_child(_rak_tablet_extra)
+	_rak_tablet_extra.position = SLOT_RAK_TABLET
 
 
 func _on_tutorial_selesai() -> void:

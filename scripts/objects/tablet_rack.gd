@@ -28,6 +28,7 @@ func _aksi_pemain(player: Node) -> void:
 		if stok > 0:
 			stok -= 1
 			player.ambil_benda("tablet")
+			player.tablet_asal = self
 			_update_visual()
 			AudioManager.play_sfx("tablet_pickup")
 		else:
@@ -44,6 +45,25 @@ func _aksi_pemain(player: Node) -> void:
 func kembalikan_tablet() -> void:
 	stok = mini(stok + 1, MAX_STOK)
 	_update_visual()
+
+
+## Rak yang masih punya ruang stok; bila semua penuh, pakai rak pertama.
+static func cari_dengan_ruang(tree: SceneTree) -> TabletRack:
+	var racks := tree.get_nodes_in_group("tablet_rack")
+	for node in racks:
+		var rack := node as TabletRack
+		if rack and rack.stok < MAX_STOK:
+			return rack
+	if racks.size() > 0:
+		return racks[0] as TabletRack
+	return null
+
+
+## Rak tujuan pengembalian: utamakan rak asal tablet, jika penuh pakai rak lain yang kosong.
+static func pilih_untuk_kembali(asal: TabletRack, tree: SceneTree) -> TabletRack:
+	if asal != null and is_instance_valid(asal) and asal.stok < MAX_STOK:
+		return asal
+	return cari_dengan_ruang(tree)
 
 
 func _update_visual() -> void:

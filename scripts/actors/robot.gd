@@ -19,6 +19,7 @@ var home_position: Vector2 = Vector2(960, 290)
 var state: State = State.IDLE
 var target_table: Table = null
 var current_task_type: int = -1
+var _rak_tujuan: TabletRack = null
 var _work_timer: float = 0.0
 var _dir_name: String = "front"
 var _stuck_timer: float = 0.0
@@ -136,8 +137,11 @@ func _physics_process(delta: float) -> void:
 			if _work_timer <= 0.0:
 				_selesaikan_tugas_di_meja()
 		State.RETURNING_TABLET:
-			var rack := get_tree().get_first_node_in_group("tablet_rack") as TabletRack
+			var rack: TabletRack = _rak_tujuan
 			if rack == null or not is_instance_valid(rack):
+				rack = TabletRack.cari_dengan_ruang(get_tree())
+			if rack == null or not is_instance_valid(rack):
+				_rak_tujuan = null
 				if held_item:
 					held_item.visible = false
 				state = State.IDLE
@@ -145,6 +149,7 @@ func _physics_process(delta: float) -> void:
 				return
 			if _move_toward(rack.get_stand_position(), delta):
 				rack.kembalikan_tablet()
+				_rak_tujuan = null
 				AudioManager.play_sfx("dish_dropoff")
 				if held_item:
 					held_item.visible = false
@@ -168,8 +173,10 @@ func _selesaikan_tugas_di_meja() -> void:
 	if tbl != null and is_instance_valid(tbl):
 		match ttype:
 			TaskBoard.TaskType.AMBIL_TABLET:
+				var asal := tbl.tablet_asal_rak
 				if tbl.ambil_tablet_oleh_robot():
-					var rack := get_tree().get_first_node_in_group("tablet_rack") as TabletRack
+					var rack := TabletRack.pilih_untuk_kembali(asal, get_tree())
+					_rak_tujuan = rack
 					if rack:
 						if held_item:
 							held_item.visible = true

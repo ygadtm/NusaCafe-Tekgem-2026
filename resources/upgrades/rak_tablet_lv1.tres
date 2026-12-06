@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Upgrade" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"rak_tablet"
+kategori = "skill"
+nama = "Tambah Rak Tablet Lv. 1"
+deskripsi = "Menambah 1 Rak Tablet"
+harga = 5000000
+level = 1
+butuh_hari = 10
