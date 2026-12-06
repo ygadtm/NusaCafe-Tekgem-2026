@@ -22,9 +22,13 @@ var bad_days: int = 0
 var endless_mode: bool = false
 var tutorial_selesai: bool = false
 var ringkasan_terakhir: Dictionary = {}
+## True bila game dijalankan dengan argumen --booth (mode pameran).
+var mode_pameran: bool = false
 
 
 func _ready() -> void:
+	# Deteksi mode pameran dari argumen command line --booth.
+	mode_pameran = "--booth" in OS.get_cmdline_args() or "--booth" in OS.get_cmdline_user_args()
 	if level_upgrade.is_empty():
 		level_upgrade = _level_upgrade_default()
 	_muat_semua_resource()

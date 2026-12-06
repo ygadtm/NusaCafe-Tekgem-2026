@@ -19,6 +19,9 @@ func _ready() -> void:
 	_quit_button.pressed.connect(_on_quit_pressed)
 
 	_load_button.disabled = not GameManager.ada_save()
+	# Mode pameran: selalu mulai bersih, sembunyikan "Load Game".
+	if GameManager.mode_pameran:
+		_load_button.visible = false
 	_apply_saved_volume()
 	AudioManager.play_bgm("menu")
 	_new_button.grab_focus()

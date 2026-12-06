@@ -83,7 +83,7 @@ theme_override_constants/separation = 14
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0.7137255, 0.1882353, 1)
 theme_override_font_sizes/font_size = 26
-text = "DEMO SELESAI!"
+text = "SELAMAT!"
 horizontal_alignment = 1
 
 [node name="DetailLabel" type="Label" parent="CenterContainer/Panel/VBox" unique_id=915001007]
@@ -104,7 +104,7 @@ size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_g4e2v")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_xwt7n")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vafat")
-text = "LANJUT MAIN (ENDLESS)"
+text = "MAIN MODE BEBAS"
 
 [node name="MenuButton" type="Button" parent="CenterContainer/Panel/VBox/Buttons" unique_id=915001010]
 unique_name_in_owner = true
