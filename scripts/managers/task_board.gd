@@ -87,11 +87,6 @@ func claim_next_task(robot: Node2D) -> Dictionary:
 	var origin := robot.global_position
 	var kandidats: Array[Dictionary] = [
 		{
-			"type": TaskType.AMBIL_TABLET,
-			"list": daftar_ambil_tablet,
-			"check": func(t: Table) -> bool: return t.tablet_terpasang and t.tablet_siap_diambil,
-		},
-		{
 			"type": TaskType.AMBIL_UANG,
 			"list": daftar_siap_bayar,
 			"check": func(t: Table) -> bool: return t.state == Table.State.SIAP_BAYAR,
@@ -100,6 +95,11 @@ func claim_next_task(robot: Node2D) -> Dictionary:
 			"type": TaskType.BERSIHKAN_MEJA,
 			"list": daftar_meja_kotor,
 			"check": func(t: Table) -> bool: return t.state == Table.State.KOTOR,
+		},
+		{
+			"type": TaskType.AMBIL_TABLET,
+			"list": daftar_ambil_tablet,
+			"check": func(t: Table) -> bool: return t.tablet_terpasang and t.tablet_siap_diambil,
 		},
 	]
 	for item in kandidats:
