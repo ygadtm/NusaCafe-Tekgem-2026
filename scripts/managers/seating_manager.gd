@@ -50,8 +50,13 @@ func _temukan_semua_meja() -> void:
 	for node in get_tree().get_nodes_in_group("tables"):
 		if node is Table:
 			tables.append(node)
-	# Urutkan konsisten berdasarkan baris Y lalu kolom X
+	# Urutkan konsisten: meja default dulu (M1..), lalu meja hasil upgrade (lanjut).
+	# Dalam tiap kelompok: baris Y lalu kolom X.
 	tables.sort_custom(func(a: Table, b: Table) -> bool:
+		var a_upg := a.has_meta("meja_id")
+		var b_upg := b.has_meta("meja_id")
+		if a_upg != b_upg:
+			return not a_upg
 		if absf(a.global_position.y - b.global_position.y) > 20.0:
 			return a.global_position.y < b.global_position.y
 		return a.global_position.x < b.global_position.x

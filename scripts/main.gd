@@ -5,9 +5,11 @@ const TABLE2_SCENE := preload("res://scenes/object/table2seat.tscn")
 const TABLE4_SCENE := preload("res://scenes/object/table4seat.tscn")
 const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 
-# Slot meja tambahan di sisi kiri kafe (2 kolom x 2 baris).
-const SLOT_MEJA2: Array[Vector2] = [Vector2(20, 210), Vector2(120, 210)]
-const SLOT_MEJA4: Array[Vector2] = [Vector2(20, 360), Vector2(120, 360)]
+# Satu meja tambahan per tipe, di kolom kiri, sebaris dengan baris meja default.
+# (2) 4 2 2 4  -> meja 2 kursi upgrade di (34,313), sebaris baris atas default.
+# (4) 4 2 2 4  -> meja 4 kursi upgrade di (34,445), sebaris baris bawah default.
+const SLOT_MEJA2: Array[Vector2] = [Vector2(34, 313)]
+const SLOT_MEJA4: Array[Vector2] = [Vector2(34, 445)]
 
 @onready var nav_region: NavigationRegion2D = $Wordl/NavigationRegion2D
 @onready var objects_container: Node2D = $Object
@@ -134,33 +136,42 @@ func _on_upgrade_dibeli(upgrade: Upgrade) -> void:
 
 
 func _cek_dan_spawn_meja() -> void:
+	var pool := _kumpulkan_meja_upgrade()
 	var spawned := 0
-	spawned += _spawn_meja(&"meja2", TABLE2_SCENE, SLOT_MEJA2)
-	spawned += _spawn_meja(&"meja4", TABLE4_SCENE, SLOT_MEJA4)
+	spawned += _susun_meja_id(&"meja4", TABLE4_SCENE, pool, SLOT_MEJA4)
+	spawned += _susun_meja_id(&"meja2", TABLE2_SCENE, pool, SLOT_MEJA2)
 	if spawned > 0:
 		_refresh_meja()
 
 
-## Spawn meja untuk satu id sampai sesuai level tersimpan (maks sejumlah slot).
-func _spawn_meja(id: StringName, scene: PackedScene, slots: Array[Vector2]) -> int:
-	var target := GameManager.get_level_upgrade(id)
-	var sudah := _jumlah_meja_id(id)
-	var spawned := 0
-	while sudah + spawned < target and sudah + spawned < slots.size():
-		var tbl := scene.instantiate() as Node2D
-		objects_container.add_child(tbl)
-		tbl.position = slots[sudah + spawned]
-		tbl.set_meta("meja_id", id)
-		spawned += 1
-	return spawned
-
-
-func _jumlah_meja_id(id: StringName) -> int:
-	var count := 0
+func _kumpulkan_meja_upgrade() -> Dictionary:
+	var pool: Dictionary = {}
 	for child in objects_container.get_children():
-		if child.get_meta("meja_id", &"") == id:
-			count += 1
-	return count
+		var id: Variant = child.get_meta("meja_id", null)
+		if id == null:
+			continue
+		if not pool.has(id):
+			pool[id] = []
+		pool[id].append(child)
+	return pool
+
+
+## Pakai ulang meja yang sudah ada atau spawn baru, tempatkan pada `slots` sesuai level.
+func _susun_meja_id(id: StringName, scene: PackedScene, pool: Dictionary, slots: Array[Vector2]) -> int:
+	var level := GameManager.get_level_upgrade(id)
+	var nodes: Array = pool.get(id, [])
+	var spawned := 0
+	for i in range(mini(level, slots.size())):
+		var tbl: Node2D = null
+		if i < nodes.size() and is_instance_valid(nodes[i]):
+			tbl = nodes[i]
+		else:
+			tbl = scene.instantiate() as Node2D
+			objects_container.add_child(tbl)
+			tbl.set_meta("meja_id", id)
+			spawned += 1
+		tbl.position = slots[i]
+	return spawned
 
 
 func _refresh_meja() -> void:
