@@ -13,7 +13,7 @@ config_version=5
 config/name="NusaCafe"
 run/main_scene="uid://b530uwj76cuk3"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://icon.png"
 
 [autoload]
 
