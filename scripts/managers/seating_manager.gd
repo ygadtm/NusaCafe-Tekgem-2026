@@ -41,6 +41,10 @@ func _ready() -> void:
 		Events.meja_bersih.connect(_on_meja_bersih)
 
 
+func refresh_tables() -> void:
+	_temukan_semua_meja()
+
+
 func _temukan_semua_meja() -> void:
 	tables.clear()
 	for node in get_tree().get_nodes_in_group("tables"):

@@ -1,7 +1,13 @@
 extends Node2D
 
 const ROBOT_SCENE := preload("res://scenes/actors/Robot.tscn")
+const TABLE2_SCENE := preload("res://scenes/object/table2seat.tscn")
+const TABLE4_SCENE := preload("res://scenes/object/table4seat.tscn")
 const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
+
+# Slot meja tambahan di sisi kiri kafe (2 kolom x 2 baris).
+const SLOT_MEJA2: Array[Vector2] = [Vector2(20, 210), Vector2(120, 210)]
+const SLOT_MEJA4: Array[Vector2] = [Vector2(20, 360), Vector2(120, 360)]
 
 @onready var nav_region: NavigationRegion2D = $Wordl/NavigationRegion2D
 @onready var objects_container: Node2D = $Object
@@ -10,6 +16,7 @@ const MAIN_MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 @onready var click_manager: ClickManager = $Managers/ClickManager
 @onready var task_board: TaskBoard = $Managers/TaskBoard
 @onready var day_manager: DayManager = $Managers/DayManager
+@onready var seating_manager: SeatingManager = $Managers/SeatingManager
 
 @onready var daily_summary: Control = $UI/DailySummary
 @onready var shop_panel: Control = $UI/Shop
@@ -27,6 +34,7 @@ func _ready() -> void:
 	_hubungkan_sinyal()
 	_sembunyikan_semua_panel()
 	_cek_dan_spawn_robot()
+	_cek_dan_spawn_meja()
 	AudioManager.play_bgm("gameplay")
 
 	if not GameManager.tutorial_selesai and GameManager.hari_sekarang == 1:
@@ -121,6 +129,44 @@ func _cek_dan_spawn_robot() -> void:
 func _on_upgrade_dibeli(upgrade: Upgrade) -> void:
 	if upgrade and upgrade.id == &"robot":
 		_cek_dan_spawn_robot()
+	elif upgrade and (upgrade.id == &"meja2" or upgrade.id == &"meja4"):
+		_cek_dan_spawn_meja()
+
+
+func _cek_dan_spawn_meja() -> void:
+	var spawned := 0
+	spawned += _spawn_meja(&"meja2", TABLE2_SCENE, SLOT_MEJA2)
+	spawned += _spawn_meja(&"meja4", TABLE4_SCENE, SLOT_MEJA4)
+	if spawned > 0:
+		_refresh_meja()
+
+
+## Spawn meja untuk satu id sampai sesuai level tersimpan (maks sejumlah slot).
+func _spawn_meja(id: StringName, scene: PackedScene, slots: Array[Vector2]) -> int:
+	var target := GameManager.get_level_upgrade(id)
+	var sudah := _jumlah_meja_id(id)
+	var spawned := 0
+	while sudah + spawned < target and sudah + spawned < slots.size():
+		var tbl := scene.instantiate() as Node2D
+		objects_container.add_child(tbl)
+		tbl.position = slots[sudah + spawned]
+		tbl.set_meta("meja_id", id)
+		spawned += 1
+	return spawned
+
+
+func _jumlah_meja_id(id: StringName) -> int:
+	var count := 0
+	for child in objects_container.get_children():
+		if child.get_meta("meja_id", &"") == id:
+			count += 1
+	return count
+
+
+func _refresh_meja() -> void:
+	if seating_manager:
+		seating_manager.refresh_tables()
+	_bake_navigation_mesh()
 
 
 func _on_tutorial_selesai() -> void:
